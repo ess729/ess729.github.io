@@ -363,6 +363,70 @@ main{max-width:860px;margin:0 auto;padding:12px 16px 0}
 .corr-chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (max-width:359px){.corridor{padding:0 12px}.corr-chip{padding:6px 11px;font-size:12.5px;gap:5px}}
 @media (prefers-reduced-motion:reduce){.corr-chip{transition:none}}
+
+/* ---------- v0.4: 명인관 초상 (해밀턴·케일리) ---------- */
+.masters{margin-bottom:12px}
+.masters-head{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap;margin-bottom:10px}
+.masters-head h3{margin:0;font-family:"Hahmlet",serif;font-size:17px;font-weight:800;line-height:1.3}
+.masters-head span{font-size:12.5px;color:var(--ink-2)}
+.masters-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.master{min-width:0;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:5px}
+.master-fig{position:relative;margin:0;border-radius:12px;overflow:hidden;border:1px solid rgba(200,147,32,.5);background:#0B1830;aspect-ratio:1/1}
+.master-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.master-fig figcaption{position:absolute;left:6px;bottom:6px;padding:3px 8px;border-radius:999px;background:rgba(7,15,30,.82);border:1px solid rgba(242,201,107,.55);color:#F2C96B;font-size:10px;font-weight:800;letter-spacing:.02em;line-height:1.4}
+.master-name{font-family:"Hahmlet",serif;font-weight:800;font-size:15px;line-height:1.3;margin-top:3px}
+.master-life{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-2);font-weight:700;line-height:1.35}
+.master-role{margin:2px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.master-role b{color:var(--ink)}
+.master-role code{font-family:"JetBrains Mono","Pretendard",monospace;font-size:.92em;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 4px}
+.ch-box{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--gold-soft);border:1px solid rgba(200,147,32,.4)}
+.ch-box .ch-title{display:block;font-family:"Hahmlet",serif;font-weight:800;font-size:14.5px;color:var(--gold);margin-bottom:4px;line-height:1.4}
+.ch-box p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.ch-box code{font-family:"JetBrains Mono","Pretendard",monospace;font-size:.92em;font-weight:800;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 4px}
+.ch-box .ch-eq{display:block;margin-top:6px;font-family:"JetBrains Mono","Pretendard",monospace;font-weight:800;font-size:12.5px;color:var(--gold);line-height:1.55;word-break:keep-all}
+.timeline3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px}
+.tl-item{position:relative;min-width:0;padding:9px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);text-align:center}
+.tl-year{display:block;font-family:"JetBrains Mono",monospace;font-weight:800;font-size:16px;color:var(--gold);line-height:1.2}
+.tl-what{display:block;margin-top:3px;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.tl-who{display:block;margin-top:2px;font-size:10.5px;color:var(--ink-2);line-height:1.4}
+.tl-item::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:12px;font-weight:800;z-index:1}
+.tl-item:last-child::after{display:none}
+@media (max-width:359px){.timeline3{grid-template-columns:1fr;gap:8px}.tl-item::after{display:none}}
+
+/* ---------- v0.4: 짐벌락(오일러 각) vs 사원수 SLERP ---------- */
+.g-wrap + .g-wrap{margin-top:16px}
+.g-sub{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin:0 0 8px}
+.g-sub h4{margin:0;font-family:"Hahmlet",serif;font-size:15px;font-weight:800;line-height:1.35}
+.g-badge{display:inline-flex;align-items:center;gap:4px;margin-left:auto;min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card-2);font-size:11.5px;font-weight:800;color:var(--jade);white-space:nowrap}
+.g-badge.lock{background:var(--verm-soft);border-color:var(--verm);color:var(--verm);animation:lockpulse .9s ease-in-out infinite alternate}
+@keyframes lockpulse{from{box-shadow:0 0 0 0 rgba(255,122,94,0)}to{box-shadow:0 0 0 5px rgba(255,122,94,.2)}}
+@media (prefers-reduced-motion:reduce){.g-badge.lock{animation:none}}
+#gimbalCanvas{height:clamp(300px,86vw,380px)}
+#slerpCanvas{height:clamp(230px,64vw,300px)}
+.ang-rows{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.ang-row{display:grid;grid-template-columns:52px minmax(0,1fr) 54px;align-items:center;gap:8px}
+.ang-row label{font-size:12.5px;font-weight:800;color:var(--ink)}
+.ang-row input[type="range"]{width:100%;min-width:0;height:44px;margin:0;accent-color:var(--gold-fill);background:transparent;cursor:pointer}
+.ang-row output{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:13px;text-align:right;color:var(--ink)}
+.ang-row.lockaxis label,.ang-row.lockaxis output{color:var(--verm)}
+.g-lockmsg{margin-top:8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.6}
+.g-lockmsg b{color:var(--ink);font-weight:800}
+.g-lockmsg.lock{border-color:var(--verm);background:var(--verm-soft);color:var(--ink)}
+.g-lockmsg.lock b{color:var(--verm)}
+.dot.verm{background:var(--verm)}
+.slerp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.sl-stat{padding:8px 10px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);min-width:0}
+.sl-stat .k{font-size:11.5px;font-weight:800;color:var(--ink-2);line-height:1.35}
+.sl-stat .v{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:16px;margin-top:2px;line-height:1.25}
+.sl-stat.bad .v{color:var(--verm)}
+.sl-stat.good .v{color:var(--jade)}
+.use-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.use-card{padding:10px;border-radius:13px;border:1px solid var(--line);background:var(--card-2);min-width:0}
+.use-card .u-ico{font-size:18px;line-height:1.2}
+.use-card b{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-top:3px;line-height:1.35}
+.use-card span{display:block;font-size:11.5px;color:var(--ink-2);line-height:1.5;margin-top:2px}
+.honest{margin:12px 0 0;padding:9px 12px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;font-size:12.5px;color:var(--ink);line-height:1.6}
+.honest b{color:var(--gold);font-weight:800}
 </style>
 </head>
 <body>
@@ -626,6 +690,51 @@ main{max-width:860px;margin:0 auto;padding:12px 16px 0}
         </div>
         <p class="hint">8점 나비를 사원수로 실제 회전시킨다. 두 결과는 ½ + ½i + ½j ± ½k — k의 부호만 다른 120° 회전이다. 화면을 끌면 시점을 돌릴 수 있다.</p>
       </div>
+
+      <!-- v0.4: 짐벌락(오일러 각) vs 사원수 SLERP -->
+      <div class="card" id="gimbalCard" style="margin-top:12px">
+        <div class="sub-head"><b>4-2 · 짐벌락 vs 사원수 SLERP</b><span>오일러 각의 구멍을 직접 만져 보기</span></div>
+        <div class="g-wrap">
+          <div class="g-sub"><h4>① 짐벌락 — 오일러 각 Yaw · Pitch · Roll</h4><span class="g-badge" id="gimbalBadge">자유도 3 · 정상</span></div>
+          <canvas id="gimbalCanvas" class="canvas" aria-label="짐벌 링 — Yaw·Pitch·Roll 슬라이더로 돌리고 Pitch 90도에서 짐벌락을 본다"></canvas>
+          <div class="ang-rows">
+            <div class="ang-row" id="rowYaw"><label for="yawR">Yaw</label><input id="yawR" type="range" min="-180" max="180" step="1" value="30"><output id="yawOut" for="yawR">30°</output></div>
+            <div class="ang-row" id="rowPitch"><label for="pitchR">Pitch</label><input id="pitchR" type="range" min="-90" max="90" step="1" value="25"><output id="pitchOut" for="pitchR">25°</output></div>
+            <div class="ang-row" id="rowRoll"><label for="rollR">Roll</label><input id="rollR" type="range" min="-180" max="180" step="1" value="0"><output id="rollOut" for="rollR">0°</output></div>
+          </div>
+          <div class="btnrow">
+            <button class="btn" id="gimbalLockBtn" type="button">⚡ Pitch 90° 짐벌락 재현</button>
+            <button class="btn ghost" id="gimbalResetBtn" type="button">⟲ 초기화</button>
+          </div>
+          <div class="g-lockmsg" id="gimbalMsg" aria-live="polite">세 고리가 각자 다른 축을 가진다 — Yaw축(금)과 Roll축(파랑)이 다른 방향이다. Pitch를 <b>90°</b>(또는 −90°)로 올리면 두 고리가 포개진다.</div>
+        </div>
+        <div class="g-wrap">
+          <div class="g-sub"><h4>② 같은 자세 A → B — 오일러 보간 vs 사원수 SLERP</h4><span class="g-badge" id="slerpBadge">▶ 재생 중</span></div>
+          <canvas id="slerpCanvas" class="canvas" aria-label="왼쪽 오일러 선형 보간과 오른쪽 사원수 SLERP로 드론 자세 A에서 B까지 나란히 비교하는 애니메이션"></canvas>
+          <div class="q-legend"><span><i class="dot verm"></i>오일러 선형 보간 (꼬임·긴 길)</span><span><i class="dot jade"></i>사원수 SLERP (최단 경로)</span></div>
+          <div class="slider-row">
+            <label for="slerpT" class="sr-label">진행</label>
+            <input id="slerpT" type="range" min="0" max="100" step="1" value="0">
+            <output id="slerpTOut" for="slerpT">0%</output>
+          </div>
+          <div class="btnrow">
+            <button class="btn" id="slerpPlay" type="button" aria-pressed="true">⏸ 일시정지</button>
+            <button class="btn ghost" id="slerpRestart" type="button">⟲ 처음부터</button>
+          </div>
+          <div class="slerp-stats">
+            <div class="sl-stat bad"><div class="k">오일러 보간 · 총 회전각</div><div class="v" id="eulerTotal">345.7°</div></div>
+            <div class="sl-stat good"><div class="k">사원수 SLERP · 총 회전각</div><div class="v" id="slerpTotal">80.2°</div></div>
+          </div>
+          <p class="hint">출발 A(Yaw −170° · Pitch 15° · Roll −30°) → 도착 B(Yaw +170° · Pitch −20° · Roll 40°). 오일러 각을 각각 직선 보간하면 Yaw가 −170°에서 +170°까지 <b>한 바퀴(약 346°)를 돌아</b> 목표에 닿는다. 사원수 SLERP는 두 자세 사이 <b>가장 짧은 약 80°</b> 길로 곧장 간다. 두 모델의 출발·도착 자세는 같다. 흐린 회색 드론은 도착 자세 B의 그림자다.</p>
+        </div>
+        <div class="use-grid" aria-label="사원수가 쓰이는 곳">
+          <div class="use-card"><div class="u-ico" aria-hidden="true">📱</div><b>스마트폰 기울기 센서 · AR/VR</b><span>자이로·가속도 센서를 합쳐 화면 자세를 계산할 때 사원수를 쓴다.</span></div>
+          <div class="use-card"><div class="u-ico" aria-hidden="true">🤖</div><b>드론 · 로봇 팔 자세제어 (ROS · 피지컬 AI)</b><span>자세 명령 사이를 SLERP로 이어 부드럽게 회전시킨다.</span></div>
+          <div class="use-card"><div class="u-ico" aria-hidden="true">🎮</div><b>3D 게임 엔진 (Unity · Unreal)</b><span>캐릭터·카메라 회전을 짐벌락 없는 사원수로 다룬다.</span></div>
+          <div class="use-card"><div class="u-ico" aria-hidden="true">🛰️</div><b>인공위성 · 우주선 자세제어</b><span>짐벌락 특이점이 없는 사원수 모델이 위성 자세 결정·제어의 표준이다.</span></div>
+        </div>
+        <p class="honest"><b>정직한 구분:</b> 로봇공학의 이중 사원수(4+4)와 이론물리의 진짜 팔원수(𝕆)는 이름이 비슷해도 다른 수학 도구입니다.</p>
+      </div>
     </div>
 
     <!-- 8 팔원수 -->
@@ -642,6 +751,42 @@ main{max-width:860px;margin:0 auto;padding:12px 16px 0}
         <div class="assoc-box" id="assocBox" hidden></div>
         <p class="hint">파노 평면의 일곱 점 e₁~e₇이 팔원수의 일곱 허수 단위다. 같은 점끼리는 −1, 다른 점끼리는 선 위의 순환 방향이 부호를 정한다. eᵢ² = −1, eᵢeⱼ = −eⱼeᵢ (교환법칙 ✗), (eᵢeⱼ)eₖ ≠ eᵢ(eⱼeₖ) (결합법칙 ✗).</p>
       </div>
+    </div>
+
+    <!-- v0.4: 19세기 두 거인 · 해밀턴 & 케일리 명인관 -->
+    <div class="card masters" id="mastersCard">
+      <div class="masters-head"><h3>19세기 두 거인 · 해밀턴 &amp; 케일리</h3><span>수학사 명인관 — 사원수 · 팔원수 · 행렬대수</span></div>
+      <div class="masters-grid">
+        <article class="master">
+          <figure class="master-fig">
+            <img src="hamilton.jpg" width="520" height="520" alt="윌리엄 로언 해밀턴 — AI 재현 초상화(19세기 유화풍)">
+            <figcaption>AI 재현 초상화</figcaption>
+          </figure>
+          <div class="master-name">윌리엄 로언 해밀턴</div>
+          <div class="master-life">William Rowan Hamilton · 1805–1865</div>
+          <p class="master-role"><b>사원수 ℍ 발명.</b> 1843년 10월 16일 더블린 브룸 다리에서 <code>i² = j² = k² = ijk = −1</code>을 떠올리고 다리에 새겼다고 전한다. 해밀턴 역학의 주인공.</p>
+        </article>
+        <article class="master">
+          <figure class="master-fig">
+            <img src="cayley.jpg" width="520" height="520" alt="아서 케일리 — AI 재현 초상화(19세기 유화풍)">
+            <figcaption>AI 재현 초상화</figcaption>
+          </figure>
+          <div class="master-name">아서 케일리</div>
+          <div class="master-life">Arthur Cayley · 1821–1895</div>
+          <p class="master-role"><b>팔원수 𝕆 독립 발견(1845) · 행렬 대수 창시.</b> 케일리–딕슨 구성으로 수 체계를 두 배씩 키우는 틀을 세웠고, 1858년 논문에서 케일리–해밀턴 정리를 발표했다.</p>
+        </article>
+      </div>
+      <div class="ch-box">
+        <span class="ch-title">케일리–해밀턴 정리 — 행렬은 자기 자신의 방정식을 스스로 만족한다</span>
+        <p>모든 정사각행렬 <code>A</code>는 자기 자신의 특성방정식 <code>p(A) = 0</code>을 만족한다. 2×2라면 <code>A² − (a+d)A + (ad−bc)E = O</code>.</p>
+        <span class="ch-eq">A¹⁰⁰ 같은 높은 차수도 A와 E만의 1차식으로 접힌다 → 로봇·드론 상태예측 e^(At)의 엔진!</span>
+      </div>
+      <div class="timeline3" aria-label="사원수·팔원수·행렬대수 연표">
+        <div class="tl-item"><span class="tl-year">1843</span><span class="tl-what">사원수 ℍ</span><span class="tl-who">해밀턴 · 브룸 다리</span></div>
+        <div class="tl-item"><span class="tl-year">1845</span><span class="tl-what">팔원수 𝕆</span><span class="tl-who">케일리 · 그레이브스와 독립 발견</span></div>
+        <div class="tl-item"><span class="tl-year">1858</span><span class="tl-what">행렬대수 · 케일리–해밀턴</span><span class="tl-who">케일리 《행렬 이론 소고》</span></div>
+      </div>
+      <p class="hint">두 초상은 실제 사진이 아니라 이 앱의 분위기에 맞춰 <b>AI로 새로 그린 재현 초상화</b>다.</p>
     </div>
   </section>
 
@@ -1120,7 +1265,7 @@ function selectSub(name,save){
   if(save) store.set('seojeopdo-lab/sub',name);
   if(name==='real') drawReal();
   else if(name==='complex') drawComplex();
-  else if(name==='quat') drawQuat();
+  else if(name==='quat'){ drawQuat(); drawGimbal(); drawSlerp(); startSlerpLoop(); }
 }
 SUBS.forEach(function(s){
   const btn=$('#subtab-'+s);
@@ -1537,6 +1682,271 @@ $('#quatReset').addEventListener('click',function(){
   cvs.addEventListener('pointerup',end); cvs.addEventListener('pointercancel',end);
 })();
 
+/* ================= v0.4: 짐벌락(오일러 각) vs 사원수 SLERP ================= */
+const DEG=Math.PI/180;
+/* 오일러 각(yaw Z → pitch X → roll Y)을 점에 적용. eulQuat()의 사원수와 같은 회전이다. */
+function eulRotVec(yawDeg,pitchDeg,rollDeg,v){
+  const Y=yawDeg*DEG, P=pitchDeg*DEG, R=rollDeg*DEG;
+  const cy=Math.cos(Y), sy=Math.sin(Y), cp=Math.cos(P), sp=Math.sin(P), cr=Math.cos(R), sr=Math.sin(R);
+  const x=v[0], y=v[1], z=v[2];
+  const x1=x*cr+z*sr, z1=-x*sr+z*cr;
+  const y2=y*cp-z1*sp, z2=y*sp+z1*cp;
+  return [x1*cy-y2*sy, x1*sy+y2*cy, z2];
+}
+function eulQuat(yawDeg,pitchDeg,rollDeg){
+  const hy=yawDeg*DEG/2, hp=pitchDeg*DEG/2, hr=rollDeg*DEG/2;
+  return qMul(qMul([Math.cos(hy),0,0,Math.sin(hy)],[Math.cos(hp),Math.sin(hp),0,0]),[Math.cos(hr),0,Math.sin(hr),0]);
+}
+function slerpQ(a,b,t){
+  let d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];
+  let bb=b;
+  if(d<0){ d=-d; bb=[-b[0],-b[1],-b[2],-b[3]]; }
+  if(d>0.9995){
+    const r=[a[0]+(bb[0]-a[0])*t,a[1]+(bb[1]-a[1])*t,a[2]+(bb[2]-a[2])*t,a[3]+(bb[3]-a[3])*t];
+    const n=Math.hypot(r[0],r[1],r[2],r[3])||1;
+    return [r[0]/n,r[1]/n,r[2]/n,r[3]/n];
+  }
+  const th=Math.acos(Math.min(1,d)), s=Math.sin(th);
+  const w1=Math.sin((1-t)*th)/s, w2=Math.sin(t*th)/s;
+  return [a[0]*w1+bb[0]*w2,a[1]*w1+bb[1]*w2,a[2]*w1+bb[2]*w2,a[3]*w1+bb[3]*w2];
+}
+function makeProj(cx0,cy0,scale,view){
+  const cyv=Math.cos(view.yaw), syv=Math.sin(view.yaw), cp=Math.cos(view.pitch), sp=Math.sin(view.pitch);
+  return function(p){
+    const x1=p[0]*cyv+p[2]*syv, z1=-p[0]*syv+p[2]*cyv;
+    const y2=p[1]*cp-z1*sp, z2=p[1]*sp+z1*cp;
+    const f=5/(5-z2);
+    return [cx0+x1*scale*f, cy0-y2*scale*f, z2];
+  };
+}
+function perpBasis(n){
+  const a=Math.abs(n[2])<0.9?[0,0,1]:[1,0,0];
+  let u=[n[1]*a[2]-n[2]*a[1], n[2]*a[0]-n[0]*a[2], n[0]*a[1]-n[1]*a[0]];
+  const ul=Math.hypot(u[0],u[1],u[2])||1; u=[u[0]/ul,u[1]/ul,u[2]/ul];
+  const w=[n[1]*u[2]-n[2]*u[1], n[2]*u[0]-n[0]*u[2], n[0]*u[1]-n[1]*u[0]];
+  return [u,w];
+}
+function drawRing(ctx,proj,n,r,color,lw,dash){
+  const b=perpBasis(n), u=b[0], w=b[1];
+  ctx.save();
+  if(dash) ctx.setLineDash(dash);
+  ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.lineJoin='round';
+  ctx.beginPath();
+  for(let i=0;i<=72;i++){
+    const a=i/72*Math.PI*2, c=Math.cos(a)*r, s=Math.sin(a)*r;
+    const p=proj([u[0]*c+w[0]*s, u[1]*c+w[1]*s, u[2]*c+w[2]*s]);
+    if(i) ctx.lineTo(p[0],p[1]); else ctx.moveTo(p[0],p[1]);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+function drawAxisLine(ctx,proj,n,len,color,lw,dash){
+  const a=proj([-n[0]*len,-n[1]*len,-n[2]*len]), b=proj([n[0]*len,n[1]*len,n[2]*len]);
+  ctx.save();
+  if(dash) ctx.setLineDash(dash);
+  ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.lineCap='round'; ctx.globalAlpha=.9;
+  ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle=color;
+  ctx.beginPath(); ctx.arc(b[0],b[1],3.4,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(a[0],a[1],2.4,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+const DRONE=(function(){
+  const arms=[[[0,0,0],[0.5,0,0.5]],[[0,0,0],[0.5,0,-0.5]],[[0,0,0],[-0.5,0,0.5]],[[0,0,0],[-0.5,0,-0.5]]];
+  const rotors=[];
+  [[0.5,0.5],[0.5,-0.5],[-0.5,0.5],[-0.5,-0.5]].forEach(function(c){
+    const pts=[];
+    for(let i=0;i<=20;i++){ const a=i/20*Math.PI*2; pts.push([c[0]+Math.cos(a)*0.2,0,c[1]+Math.sin(a)*0.2]); }
+    rotors.push(pts);
+  });
+  const body=[];
+  for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; body.push([Math.cos(a)*0.15,0.02,Math.sin(a)*0.15]); }
+  return {arms:arms,rotors:rotors,body:body,nose:[[0,0,0.1],[0,0,0.92]],mast:[[0,0,0],[0,0.5,0]]};
+})();
+function drawDrone(ctx,xf,proj,color,accent){
+  function P(v){ return proj(xf(v)); }
+  ctx.save();
+  ctx.lineCap='round';
+  ctx.strokeStyle=color; ctx.lineWidth=1.8;
+  DRONE.arms.forEach(function(sg){ const a=P(sg[0]), b=P(sg[1]); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); });
+  DRONE.rotors.forEach(function(pts){
+    const q=pts.map(P);
+    ctx.beginPath(); q.forEach(function(p,i){ if(i) ctx.lineTo(p[0],p[1]); else ctx.moveTo(p[0],p[1]); });
+    ctx.closePath(); ctx.fillStyle=hexA(color,.2); ctx.fill(); ctx.strokeStyle=color; ctx.lineWidth=1.4; ctx.stroke();
+  });
+  const bp=DRONE.body.map(P);
+  ctx.beginPath(); bp.forEach(function(p,i){ if(i) ctx.lineTo(p[0],p[1]); else ctx.moveTo(p[0],p[1]); });
+  ctx.closePath(); ctx.fillStyle=color; ctx.fill();
+  ctx.strokeStyle=accent; ctx.lineWidth=3.2;
+  const n0=P(DRONE.nose[0]), n1=P(DRONE.nose[1]);
+  ctx.beginPath(); ctx.moveTo(n0[0],n0[1]); ctx.lineTo(n1[0],n1[1]); ctx.stroke();
+  ctx.fillStyle=accent; ctx.beginPath(); ctx.arc(n1[0],n1[1],4.2,0,Math.PI*2); ctx.fill();
+  ctx.lineWidth=2;
+  const m0=P(DRONE.mast[0]), m1=P(DRONE.mast[1]);
+  ctx.beginPath(); ctx.moveTo(m0[0],m0[1]); ctx.lineTo(m1[0],m1[1]); ctx.stroke();
+  ctx.beginPath(); ctx.arc(m1[0],m1[1],3.2,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+/* ---- ① 짐벌락 ---- */
+const gim={yaw:30,pitch:25,roll:0,cam:{yaw:-0.62,pitch:0.46}};
+function gimbalLocked(){ return Math.abs(gim.pitch)>=89.5; }
+function drawGimbal(){
+  const cvs=$('#gimbalCanvas'); const d=sizeCanvas(cvs); if(!d) return;
+  const ctx=d.ctx, w=d.w, h=d.h; if(!w||!h) return;
+  ctx.clearRect(0,0,w,h);
+  const pal=palette();
+  const locked=gimbalLocked();
+  const proj=makeProj(w/2, h/2+14, Math.min(w,h)*0.275, gim.cam);
+  const nYaw=[0,0,1];
+  const nPitch=eulRotVec(gim.yaw,0,0,[1,0,0]);
+  const nRoll=eulRotVec(gim.yaw,gim.pitch,0,[0,1,0]);
+  const cYaw=pal.gold, cPitch=pal.jade, cRoll=locked?pal.verm:'#6FA5EC';
+  drawRing(ctx,proj,nYaw,1.34,cYaw,locked?4.4:3);
+  drawRing(ctx,proj,nPitch,1.04,cPitch,3);
+  drawRing(ctx,proj,nRoll,0.74,cRoll,locked?4.6:3,locked?[7,5]:null);
+  drawAxisLine(ctx,proj,nYaw,1.62,cYaw,2,[5,4]);
+  drawAxisLine(ctx,proj,nRoll,1.2,cRoll,locked?3.2:2,[5,4]);
+  drawDrone(ctx,function(v){ return eulRotVec(gim.yaw,gim.pitch,gim.roll,v); },proj,pal.ink,pal.gold);
+  ctx.font='700 12px Pretendard, sans-serif'; ctx.textBaseline='top'; ctx.textAlign='left';
+  ctx.fillStyle=cYaw; ctx.fillText('Yaw 고리·축', 12, 10);
+  ctx.fillStyle=cPitch; ctx.fillText('Pitch 고리', 12, 28);
+  ctx.fillStyle=cRoll; ctx.fillText(locked?'Roll 고리 = Yaw 고리':'Roll 고리·축', 12, 46);
+  if(locked){
+    ctx.textAlign='right';
+    ctx.font='800 13px Pretendard, sans-serif'; ctx.fillStyle=pal.verm;
+    ctx.fillText('⚠ 짐벌락', w-12, 10);
+    ctx.font='700 11.5px Pretendard, sans-serif';
+    ctx.fillText('Yaw축 = Roll축', w-12, 29);
+    ctx.fillText('자유도 3 → 2', w-12, 46);
+  }
+}
+const gimSliders={yaw:null,pitch:null,roll:null};
+function updateGimbalUI(){
+  if(!gimSliders.yaw){ gimSliders.yaw=$('#yawR'); gimSliders.pitch=$('#pitchR'); gimSliders.roll=$('#rollR'); }
+  $('#yawOut').textContent=Math.round(gim.yaw)+'°';
+  $('#pitchOut').textContent=Math.round(gim.pitch)+'°';
+  $('#rollOut').textContent=Math.round(gim.roll)+'°';
+  const locked=gimbalLocked();
+  const badge=$('#gimbalBadge'), msg=$('#gimbalMsg');
+  badge.textContent=locked?'⚠ 짐벌락 · 자유도 2':'자유도 3 · 정상';
+  badge.classList.toggle('lock',locked);
+  $('#rowYaw').classList.toggle('lockaxis',locked);
+  $('#rowRoll').classList.toggle('lockaxis',locked);
+  msg.classList.toggle('lock',locked);
+  if(locked){
+    msg.innerHTML='<b>짐벌락!</b> Pitch '+Math.round(gim.pitch)+'° — 바깥 <b>Yaw 고리</b>와 안쪽 <b>Roll 고리</b>가 같은 평면에 포개졌다(두 회전축이 같은 직선). 이제 <b>Yaw를 올려도 Roll을 올려도 똑같이 돈다</b> — 회전 자유도가 3개에서 2개로 줄어 세 번째 축을 지정할 수 없다.';
+  } else {
+    msg.innerHTML='세 고리가 각자 다른 축을 가진다 — Yaw축(금)과 Roll축(파랑)이 다른 방향이다. Pitch를 <b>90°</b>(또는 −90°)로 올리면 두 고리가 포개진다.';
+  }
+  drawGimbal();
+}
+gimSliders.yaw=$('#yawR'); gimSliders.pitch=$('#pitchR'); gimSliders.roll=$('#rollR');
+gimSliders.yaw.addEventListener('input',function(){ gim.yaw=+this.value; updateGimbalUI(); });
+gimSliders.pitch.addEventListener('input',function(){ gim.pitch=+this.value; updateGimbalUI(); });
+gimSliders.roll.addEventListener('input',function(){ gim.roll=+this.value; updateGimbalUI(); });
+$('#gimbalLockBtn').addEventListener('click',function(){
+  gim.yaw=35; gim.pitch=90; gim.roll=35;
+  gimSliders.yaw.value=35; gimSliders.pitch.value=90; gimSliders.roll.value=35;
+  updateGimbalUI();
+});
+$('#gimbalResetBtn').addEventListener('click',function(){
+  gim.yaw=30; gim.pitch=25; gim.roll=0;
+  gimSliders.yaw.value=30; gimSliders.pitch.value=25; gimSliders.roll.value=0;
+  updateGimbalUI();
+});
+/* ---- ② 사원수 SLERP ---- */
+const SLERP_A={yaw:-170,pitch:15,roll:-30};
+const SLERP_B={yaw:170,pitch:-20,roll:40};
+const SLERP_QA=eulQuat(SLERP_A.yaw,SLERP_A.pitch,SLERP_A.roll);
+const SLERP_QB=eulQuat(SLERP_B.yaw,SLERP_B.pitch,SLERP_B.roll);
+const SLERP_GEO=(function(){ const d=Math.abs(SLERP_QA[0]*SLERP_QB[0]+SLERP_QA[1]*SLERP_QB[1]+SLERP_QA[2]*SLERP_QB[2]+SLERP_QA[3]*SLERP_QB[3]); return 2*Math.acos(Math.min(1,d))/DEG; })();
+const SLERP_EULER_TOTAL=(function(){
+  const N=360; let prev=SLERP_QA, sum=0;
+  for(let i=1;i<=N;i++){
+    const t=i/N;
+    const q=eulQuat(SLERP_A.yaw+(SLERP_B.yaw-SLERP_A.yaw)*t, SLERP_A.pitch+(SLERP_B.pitch-SLERP_A.pitch)*t, SLERP_A.roll+(SLERP_B.roll-SLERP_A.roll)*t);
+    const d=Math.abs(prev[0]*q[0]+prev[1]*q[1]+prev[2]*q[2]+prev[3]*q[3]);
+    sum+=2*Math.acos(Math.min(1,d))/DEG; prev=q;
+  }
+  return sum;
+})();
+const SLERP_DUR=3400;
+const sler={t:0,dir:1,playing:!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches),holdUntil:0,raf:0,last:0,cam:{yaw:-0.62,pitch:0.44}};
+function slerpEulerAt(t){
+  return {yaw:SLERP_A.yaw+(SLERP_B.yaw-SLERP_A.yaw)*t, pitch:SLERP_A.pitch+(SLERP_B.pitch-SLERP_A.pitch)*t, roll:SLERP_A.roll+(SLERP_B.roll-SLERP_A.roll)*t};
+}
+function drawSlerp(){
+  const cvs=$('#slerpCanvas'); const d=sizeCanvas(cvs); if(!d) return;
+  const ctx=d.ctx, w=d.w, h=d.h; if(!w||!h) return;
+  ctx.clearRect(0,0,w,h);
+  const pal=palette();
+  const t=sler.t, half=w/2;
+  ctx.save(); ctx.strokeStyle=pal.line; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(half,12); ctx.lineTo(half,h-12); ctx.stroke(); ctx.restore();
+  const e=slerpEulerAt(t);
+  const qS=slerpQ(SLERP_QA,SLERP_QB,t);
+  const sc=Math.min(half,h)*0.46;
+  const projL=makeProj(half/2,h/2+8,sc,sler.cam);
+  const projR=makeProj(half+half/2,h/2+8,sc,sler.cam);
+  const ghost=function(v){ return eulRotVec(SLERP_B.yaw,SLERP_B.pitch,SLERP_B.roll,v); };
+  drawDrone(ctx,ghost,projL,hexA(pal.ink2,.3),hexA(pal.ink2,.3));
+  drawDrone(ctx,ghost,projR,hexA(pal.ink2,.3),hexA(pal.ink2,.3));
+  drawDrone(ctx,function(v){ return eulRotVec(e.yaw,e.pitch,e.roll,v); },projL,pal.verm,pal.gold);
+  drawDrone(ctx,function(v){ return qRotVec(qS,v); },projR,pal.jade,pal.gold);
+  ctx.font='800 12px Pretendard, sans-serif'; ctx.textBaseline='top'; ctx.textAlign='left';
+  ctx.fillStyle=pal.verm; ctx.fillText('오일러 선형 보간', 10, 10);
+  ctx.fillStyle=pal.jade; ctx.fillText('사원수 SLERP', half+10, 10);
+  ctx.font='700 11px "JetBrains Mono", monospace'; ctx.fillStyle=pal.ink2; ctx.textAlign='right';
+  ctx.fillText('Yaw '+Math.round(e.yaw)+'°', half-10, h-22);
+  ctx.fillText('회전 '+Math.round(SLERP_GEO*t)+'° / '+Math.round(SLERP_GEO)+'°', w-10, h-22);
+}
+function syncSlerpUI(){
+  const pct=Math.round(sler.t*100);
+  $('#slerpT').value=pct;
+  $('#slerpTOut').textContent=pct+'%';
+  const b=$('#slerpPlay');
+  b.textContent=sler.playing?'⏸ 일시정지':'▶ 재생';
+  b.setAttribute('aria-pressed',sler.playing?'true':'false');
+  $('#slerpBadge').textContent=sler.playing?'▶ 재생 중':'⏸ 멈춤';
+  $('#eulerTotal').textContent=SLERP_EULER_TOTAL.toFixed(1)+'°';
+  $('#slerpTotal').textContent=SLERP_GEO.toFixed(1)+'°';
+}
+function slerpTick(now){
+  sler.raf=0;
+  if(!sler.playing || activeTab!=='numbers' || sub!=='quat') return;
+  if(!sler.last) sler.last=now;
+  const dt=Math.min(80, Math.max(0, now-sler.last)); sler.last=now;
+  if(sler.holdUntil>now){ sler.raf=requestAnimationFrame(slerpTick); return; }
+  sler.holdUntil=0;
+  sler.t+=sler.dir*dt/SLERP_DUR;
+  if(sler.t>=1){ sler.t=1; sler.dir=-1; sler.holdUntil=now+600; }
+  else if(sler.t<=0){ sler.t=0; sler.dir=1; sler.holdUntil=now+350; }
+  syncSlerpUI(); drawSlerp();
+  sler.raf=requestAnimationFrame(slerpTick);
+}
+function startSlerpLoop(){
+  if(sler.raf){ cancelAnimationFrame(sler.raf); sler.raf=0; }
+  sler.last=0;
+  if(sler.playing && activeTab==='numbers' && sub==='quat') sler.raf=requestAnimationFrame(slerpTick);
+}
+$('#slerpPlay').addEventListener('click',function(){
+  sler.playing=!sler.playing;
+  if(sler.playing) startSlerpLoop();
+  else if(sler.raf){ cancelAnimationFrame(sler.raf); sler.raf=0; }
+  syncSlerpUI();
+});
+$('#slerpRestart').addEventListener('click',function(){
+  sler.t=0; sler.dir=1; sler.holdUntil=0;
+  syncSlerpUI(); drawSlerp();
+  if(sler.playing) startSlerpLoop();
+});
+$('#slerpT').addEventListener('input',function(){
+  sler.t=clamp(+this.value,0,100)/100;
+  sler.holdUntil=0;
+  syncSlerpUI(); drawSlerp();
+});
+
 /* ================= 2-8 팔원수 (파노 평면) ================= */
 const FANO_LINES=[[1,2,3],[1,4,5],[1,7,6],[2,4,6],[2,5,7],[3,4,7],[3,6,5]];
 const FANO_POS={1:[170,60],2:[66.1,240],4:[273.9,240],3:[118.05,150],5:[221.95,150],6:[170,240],7:[170,180]};
@@ -1918,7 +2328,7 @@ function redrawActive(){
   else if(activeTab==='numbers'){
     if(sub==='real') drawReal();
     else if(sub==='complex') drawComplex();
-    else if(sub==='quat') drawQuat();
+    else if(sub==='quat'){ drawQuat(); drawGimbal(); drawSlerp(); }
   } else if(activeTab==='torus') drawTorus();
 }
 window.addEventListener('resize',function(){ redrawActive(); });
@@ -2187,6 +2597,26 @@ window.__lab={
     $('#torusOut').textContent=tor.s+'%';
     updateMorphLabels(); drawTorus();
   },
+  v04:{
+    eulQuat:eulQuat, eulRotVec:eulRotVec, slerpQ:slerpQ,
+    gimbal:{
+      get:function(){ return {yaw:gim.yaw,pitch:gim.pitch,roll:gim.roll,locked:gimbalLocked()}; },
+      set:function(o){
+        o=o||{};
+        if(o.yaw!=null) gim.yaw=clamp(+o.yaw,-180,180);
+        if(o.pitch!=null) gim.pitch=clamp(+o.pitch,-90,90);
+        if(o.roll!=null) gim.roll=clamp(+o.roll,-180,180);
+        gimSliders.yaw.value=gim.yaw; gimSliders.pitch.value=gim.pitch; gimSliders.roll.value=gim.roll;
+        updateGimbalUI();
+      }
+    },
+    slerp:{
+      geo:SLERP_GEO, eulerTotal:SLERP_EULER_TOTAL,
+      get:function(){ return {t:sler.t,dir:sler.dir,playing:sler.playing}; },
+      setT:function(v){ sler.t=clamp(+v,0,1); sler.holdUntil=0; syncSlerpUI(); drawSlerp(); },
+      quatAt:function(t){ return slerpQ(SLERP_QA,SLERP_QB,clamp(+t,0,1)); }
+    }
+  },
   bgm:bgmHook
 };
 
@@ -2201,6 +2631,8 @@ renderFano(); updateOctFormula();
 $('#torusOut').textContent='0%';
 updateMorphLabels();
 applyTheme();
+syncSlerpUI();
+updateGimbalUI();
 selectSub(sub,false);
 selectTab(store.get('seojeopdo-lab/tab','convert'),false);
 })();
