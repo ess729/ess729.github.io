@@ -212,6 +212,17 @@ main{max-width:860px;margin:0 auto;padding:12px 16px 0}
 .poem-sign{display:flex;align-items:flex-end;gap:10px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--gold-hair)}
 .poem-aphorism{flex:1;min-width:0;margin:0;text-align:left;font-family:"Hahmlet",serif;font-weight:700;font-size:clamp(13px,3.8vw,15.5px);line-height:1.5;color:var(--gold);letter-spacing:.01em;text-wrap:balance}
 .poem-aphorism .q{font-weight:800;opacity:.85}
+/* v0.5 — 28자 주문 듣기 (mantra.mp3) */
+.mantra-row{position:relative;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--gold-hair);display:flex;flex-direction:column;align-items:center;gap:7px}
+.mantra-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;max-width:300px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--gold-fill);background:linear-gradient(180deg,var(--gold-soft),var(--card) 72%);color:var(--gold);font-weight:800;font-size:14.5px;letter-spacing:.02em;box-shadow:0 0 0 1px var(--gold-hair),0 6px 16px rgba(0,0,0,.12);transition:transform .12s,background .2s,color .2s,box-shadow .2s,border-color .2s}
+.mantra-btn:active{transform:scale(.97)}
+.mantra-btn[aria-pressed="true"]{background:var(--gold-fill);color:var(--on-gold);border-color:var(--gold-fill);box-shadow:0 0 20px var(--gold-glow)}
+.mantra-ico{font-size:16px;line-height:1}
+.mantra-meter{width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mantra-track{width:100%;height:4px;border-radius:999px;background:var(--gold-hair);overflow:hidden}
+.mantra-fill{height:100%;width:0%;border-radius:999px;background:var(--gold-fill);transition:width .2s linear}
+.mantra-time{font-family:"JetBrains Mono","Pretendard",monospace;font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.01em}
+.mantra-note{margin:0;font-size:11.5px;font-weight:600;color:var(--ink-2);text-align:center;line-height:1.45;max-width:300px}
 .seal{padding:0;border:0;background:transparent;display:grid;place-items:center;position:relative;flex:none;color:var(--gold);cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .seal .seal-svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 5px var(--gold-glow));transition:transform .16s ease}
 .seal:active .seal-svg{transform:scale(.93)}
@@ -608,6 +619,18 @@ main{max-width:860px;margin:0 auto;padding:12px 16px 0}
         <div class="poem-sign">
           <p class="poem-aphorism"><span class="q" aria-hidden="true">“</span>자연수로 우주의 문을 열고, 십육수로 우주의 문을 닫네<span class="q" aria-hidden="true">”</span></p>
           <button class="seal seal-plaque" id="sealPlaque" type="button" aria-label="사팔나비 시그니처 낙관 — 누르면 안내"></button>
+        </div>
+        <!-- v0.5: 28자 주문 듣기 (mantra.mp3) -->
+        <div class="mantra-row" id="mantraRow">
+          <button class="mantra-btn" id="mantraBtn" type="button" aria-pressed="false" aria-label="28자 주문 듣기">
+            <span class="mantra-ico" id="mantraIco" aria-hidden="true">🔊</span><span id="mantraLabel">28자 주문 듣기</span>
+          </button>
+          <div class="mantra-meter" id="mantraMeter" hidden>
+            <div class="mantra-track" aria-hidden="true"><div class="mantra-fill" id="mantraFill"></div></div>
+            <span class="mantra-time" id="mantraTime">재생 중 · 0:00 / 1:16</span>
+          </div>
+          <p class="mantra-note" id="mantraNote" role="status" hidden></p>
+          <audio id="mantraAudio" src="mantra.mp3" preload="metadata"></audio>
         </div>
       </div>
       <button class="stairs-head" id="stairsToggle" type="button" aria-expanded="true" aria-controls="stairsBody">
@@ -2472,13 +2495,19 @@ function bgmPause(){
 }
 function bgmResume(){
   if(!bgm.ctx || !bgm.on || !bgm.paused) return;
+  if(mantra.playing) return;
   bgm.paused=false;
   clearTimeout(bgm.suspendTimer);
   try{ const p=bgm.ctx.resume(); if(p && typeof p.catch==='function') p.catch(function(){}); }catch(e){}
   bgmSetMaster(bgm.vol*0.85,0.35);
   bgm.nextBellAt=bgm.ctx.currentTime+2.5+Math.random()*3.5;
 }
-musicBtn.addEventListener('click',function(){ if(!bgm.supported) return; if(bgm.on) bgmOff(); else bgmOn(); });
+musicBtn.addEventListener('click',function(){
+  if(!bgm.supported) return;
+  if(bgm.on){ bgmOff(); return; }
+  bgmOn();
+  if(mantra.playing){ bgmPause(); mantra.bgmWasOn=true; mantraNoteShow('주문이 재생 중이라 배경음악은 주문이 끝난 뒤에 이어집니다.',0); }
+});
 bgmModeBtns.forEach(function(b){
   b.addEventListener('click',function(){
     const m=b.getAttribute('data-bgm-mode');
@@ -2570,6 +2599,106 @@ $$('.seal').forEach(function(btn){
 });
 
 /* ================= 검증용 훅 ================= */
+/* ================= v0.5: 28자 주문 듣기 (mantra.mp3) ================= */
+const mantraAudio=$('#mantraAudio'), mantraBtn=$('#mantraBtn'), mantraLabel=$('#mantraLabel'),
+      mantraIco=$('#mantraIco'), mantraMeter=$('#mantraMeter'), mantraFill=$('#mantraFill'),
+      mantraTime=$('#mantraTime'), mantraNote=$('#mantraNote');
+const mantra={playing:false, bgmWasOn:false, noteTimer:0, dur:75.5};
+function mantraFmt(sec){
+  sec=Math.max(0,Math.round(sec||0));
+  return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+}
+function mantraNoteShow(txt,hold){
+  clearTimeout(mantra.noteTimer);
+  if(!txt){ mantraNote.hidden=true; mantraNote.textContent=''; return; }
+  mantraNote.textContent=txt; mantraNote.hidden=false;
+  if(hold) mantra.noteTimer=setTimeout(function(){ if(!mantra.playing){ mantraNote.hidden=true; } },hold);
+}
+function mantraDuration(){
+  const d=mantraAudio.duration;
+  return (isFinite(d)&&d>0)?d:mantra.dur;
+}
+function mantraPaint(){
+  const dur=mantraDuration(), cur=mantraAudio.currentTime||0;
+  const pct=Math.max(0,Math.min(100, dur>0?cur/dur*100:0));
+  mantraFill.style.width=pct.toFixed(1)+'%';
+  mantraTime.textContent='재생 중 · '+mantraFmt(cur)+' / '+mantraFmt(dur);
+}
+function mantraSync(){
+  mantraBtn.setAttribute('aria-pressed', mantra.playing?'true':'false');
+  mantraBtn.setAttribute('aria-label', mantra.playing?'28자 주문 멈춤':'28자 주문 듣기');
+  mantraLabel.textContent= mantra.playing?'멈춤':'28자 주문 듣기';
+  mantraIco.textContent= mantra.playing?'⏹\uFE0F':'🔊';
+  mantraMeter.hidden=!mantra.playing;
+  if(mantra.playing) mantraPaint();
+}
+function mantraResumeBgm(){
+  if(!mantra.bgmWasOn) return false;
+  mantra.bgmWasOn=false;
+  if(bgm.on && bgm.paused && !document.hidden){ bgmResume(); return true; }
+  return false;
+}
+function mantraStart(){
+  if(mantra.playing) return;
+  if(bgm.on && !bgm.paused){
+    bgmPause();
+    mantra.bgmWasOn=true;
+    mantraNoteShow('배경음악은 잠시 멈췄어요 — 주문이 끝나거나 멈추면 다시 이어집니다.',0);
+  } else {
+    mantra.bgmWasOn=false;
+    mantraNoteShow('',0);
+  }
+  try{ mantraAudio.currentTime=0; }catch(e){}
+  let p=null;
+  try{ p=mantraAudio.play(); }catch(e){}
+  if(p && typeof p.then==='function'){
+    p.catch(function(){
+      mantra.playing=false;
+      mantra.bgmWasOn=false;
+      mantraResumeBgm();
+      mantraSync();
+      mantraNoteShow('음원을 재생하지 못했어요. 잠시 뒤 다시 눌러 주세요.',4000);
+    });
+  }
+  mantra.playing=true;
+  mantraSync();
+}
+function mantraStop(fromEnd){
+  if(!mantra.playing && !fromEnd) return;
+  mantra.playing=false;
+  if(!fromEnd){ try{ mantraAudio.pause(); }catch(e){} }
+  try{ mantraAudio.currentTime=0; }catch(e){}
+  mantraSync();
+  const resumed=mantraResumeBgm();
+  if(fromEnd){
+    mantraNoteShow(resumed?'주문이 끝났어요. 배경음악을 다시 이어 틀어요.':'주문이 끝났어요.', resumed?4000:2600);
+  } else {
+    mantraNoteShow(resumed?'멈췄어요. 배경음악을 다시 이어 틀어요.':'', 2600);
+  }
+}
+mantraAudio.addEventListener('timeupdate',function(){ if(mantra.playing) mantraPaint(); });
+mantraAudio.addEventListener('loadedmetadata',function(){ if(isFinite(mantraAudio.duration)&&mantraAudio.duration>0) mantra.dur=mantraAudio.duration; if(mantra.playing) mantraPaint(); });
+mantraAudio.addEventListener('ended',function(){ mantraStop(true); });
+mantraAudio.addEventListener('error',function(){
+  if(mantra.playing){ mantra.playing=false; mantra.bgmWasOn=false; mantraResumeBgm(); }
+  mantraSync();
+  mantraNoteShow('음원(mantra.mp3)을 불러오지 못했어요.',4000);
+});
+mantraBtn.addEventListener('click',function(){ if(mantra.playing) mantraStop(false); else mantraStart(); });
+mantraSync();
+const mantraHook={
+  state:function(){
+    return { playing:mantra.playing, bgmWasOn:mantra.bgmWasOn, paused:mantraAudio.paused, ended:mantraAudio.ended,
+      currentTime:mantraAudio.currentTime, duration:mantraAudio.duration, readyState:mantraAudio.readyState,
+      networkState:mantraAudio.networkState, error:mantraAudio.error?mantraAudio.error.code:0,
+      btnLabel:mantraLabel.textContent, pressed:mantraBtn.getAttribute('aria-pressed'),
+      meterHidden:mantraMeter.hidden, timeText:mantraTime.textContent, note:mantraNote.hidden?'':mantraNote.textContent,
+      fill:mantraFill.style.width };
+  },
+  toggle:function(){ if(mantra.playing) mantraStop(false); else mantraStart(); }
+};
+
+/* ================= 검증용 훅 ================= */
 window.__lab={
   stages:STAGES.map(function(b){return b.map(function(r){return r.slice();});}),
   stage:function(){
@@ -2617,7 +2746,8 @@ window.__lab={
       quatAt:function(t){ return slerpQ(SLERP_QA,SLERP_QB,clamp(+t,0,1)); }
     }
   },
-  bgm:bgmHook
+  bgm:bgmHook,
+  mantra:mantraHook
 };
 
 /* ================= 시작 ================= */
