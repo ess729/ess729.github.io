@@ -1,0 +1,3090 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#ECF2EF" media="(prefers-color-scheme: light)">
+<title>옥경대 · 미래 진괘(震 ☳) 디지털 산사</title>
+<meta name="description" content="《천보진경》 부록 〈옥경금궐주련시〉 공개 판독본 기반 2.5D 디지털 산사 · 4-7-8 호흡 · 명상 타이머 · 오음계 소리 · 성찰 기록">
+<meta property="og:type" content="website">
+<meta property="og:title" content="옥경대 · 미래 진괘(震 ☳) 디지털 산사">
+<meta property="og:description" content="《천보진경》 부록 〈옥경금궐주련시〉 공개 판독본 기반 2.5D 디지털 산사 · 4-7-8 호흡 · 명상 타이머 · 오음계 소리 · 성찰 기록">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1A33'/%3E%3Crect x='10' y='15.5' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='35' y='15.5' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='10' y='28' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='35' y='28' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='10' y='40.5' width='44' height='8' rx='2.5' fill='%23F2D180'/%3E%3C/svg%3E">
+<style>
+/* =======================================================================
+   옥경대 · 디지털 산사 — 화면의 결
+   재료: 깊은 쪽빛 밤하늘 + 백옥·청옥 + 은은한 황동 금빛.
+   밤 모드(기본): 쪽빛 밤 #081022 위에 백옥 빛 글, 청옥 #BFE6D8, 황동 금 #F2D180.
+   낮 모드(밝은 설정): 백옥 한지 #ECF2EF 위에 먹빛 글 #14233A, 짙은 청옥 #1C6B5C, 상아 금 #8A6210.
+   글자 대비(4.5:1 이상): 밤 본문 15.9 · 보조 9.2 / 낮 본문 13.4 · 보조 7.0 / 금 밤 13.0 · 낮 5.0.
+   배치도(2.5D SVG)는 화면 테마와 따로, 시간대 3종(새벽 曉 · 한낮 晝 · 달빛 夜) 팔레트를 스스로 가진다.
+   ======================================================================= */
+:root{
+  color-scheme: dark;
+  --sans: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --serif: Hahmlet, 'Nanum Myeongjo', Batang, serif;
+  --bg: #081022;
+  --bg-glow: radial-gradient(900px 520px at 50% -10%, rgba(62,116,196,.32), transparent 68%), radial-gradient(760px 480px at 105% 104%, rgba(242,209,128,.09), transparent 70%);
+  --ink: #EDF3FC;
+  --ink-2: #A9BCD8;
+  --ink-3: #8EA2C2;
+  --jade: #BFE6D8;
+  --jade-2: #7CC7B6;
+  --gold: #F2D180;
+  --gold-2: #E0B95F;
+  --gold-soft: rgba(242,209,128,.14);
+  --gold-line: rgba(242,209,128,.38);
+  --line: rgba(191,230,216,.18);
+  --card: rgba(255,255,255,.055);
+  --card-2: rgba(255,255,255,.085);
+  --input-bg: rgba(255,255,255,.06);
+  --nav-bg: rgba(7,14,30,.86);
+  --sheet-bg: #0E1B36;
+  --track: rgba(255,255,255,.13);
+  --jade-track: rgba(124,199,182,.5);
+  --orb-core: #F7FBFF; --orb-rim: rgba(242,209,128,.55); --orb-shadow: rgba(242,209,128,.35); --petal: #BFE6D8;
+  --ring-bg: rgba(255,255,255,.12);
+  --empty-bg: repeating-linear-gradient(135deg, rgba(191,230,216,.05) 0 10px, rgba(191,230,216,0) 10px 20px);
+  --jeongbon-bg: linear-gradient(180deg, rgba(242,209,128,.12), rgba(242,209,128,.02));
+  --seal-bg: linear-gradient(155deg, #F2D180, #C9953E);
+  --on-seal: #17130A;
+  --on-accent: #1A1406;
+  --danger: #FF9F90;
+  --toast-bg: #F2D180; --toast-ink: #1A1406;
+  --shadow: 0 16px 40px rgba(0,0,0,.42);
+  --lamp-glow: rgba(242,209,128,.62);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    color-scheme: light;
+    --bg: #ECF2EF;
+    --bg-glow: radial-gradient(900px 520px at 50% -10%, rgba(120,180,168,.35), transparent 68%), radial-gradient(760px 480px at 105% 104%, rgba(242,209,128,.22), transparent 70%);
+    --ink: #14233A;
+    --ink-2: #41546C;
+    --ink-3: #566982;
+    --jade: #1C6B5C;
+    --jade-2: #2A8A77;
+    --gold: #8A6210;
+    --gold-2: #6F4E0A;
+    --gold-soft: rgba(160,115,25,.12);
+    --gold-line: rgba(138,98,16,.35);
+    --line: rgba(20,35,56,.16);
+    --card: rgba(255,255,255,.72);
+    --card-2: rgba(255,255,255,.92);
+    --input-bg: #FFFFFF;
+    --nav-bg: rgba(250,252,250,.88);
+    --sheet-bg: #F7FAF8;
+    --track: rgba(20,35,56,.14);
+    --jade-track: rgba(28,107,92,.45);
+    --orb-core: #FFFFFF; --orb-rim: rgba(138,98,16,.35); --orb-shadow: rgba(138,98,16,.18); --petal: #1C6B5C;
+    --ring-bg: rgba(20,35,56,.12);
+    --empty-bg: repeating-linear-gradient(135deg, rgba(28,107,92,.06) 0 10px, rgba(28,107,92,0) 10px 20px);
+    --jeongbon-bg: linear-gradient(180deg, #FFFFFF, #F1F6F3);
+    --seal-bg: linear-gradient(155deg, #237567, #134F45);
+    --on-seal: #FFFFFF;
+    --on-accent: #FFFFFF;
+    --danger: #A33327;
+    --toast-bg: #14233A; --toast-ink: #F4F7FF;
+    --shadow: 0 12px 30px rgba(20,35,56,.10);
+    --lamp-glow: rgba(160,115,25,.34);
+  }
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+body{
+  margin:0; font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:16px; line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent; min-height:100vh;
+}
+body::before{content:""; position:fixed; inset:0; z-index:-1; background:var(--bg-glow), var(--bg); pointer-events:none}
+body.no-scroll{overflow:hidden}
+button{font-family:inherit}
+
+/* ---------- 윗머리 ---------- */
+.top{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:var(--nav-bg); backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand > div{min-width:0}
+.seal{
+  flex:none; width:40px; height:40px; border-radius:12px; display:grid; place-items:center;
+  font-family:var(--serif); font-weight:700; font-size:19px; color:var(--on-seal); background:var(--seal-bg);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.12), 0 4px 14px rgba(0,0,0,.28);
+}
+/* 진괘(震 ☳) 옥새 — 흑옥 바탕 · 금테 · 위 2효 끊김 · 아래 1효 통 */
+.seal.jin{
+  background:linear-gradient(160deg, #1B3560 0%, #0B1A33 62%, #081022 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(242,209,128,.66), inset 0 0 0 3.2px rgba(8,16,34,.72), 0 4px 14px rgba(0,0,0,.32);
+}
+.seal.jin svg{display:block; width:100%; height:100%}
+.seal.jin rect{fill:#F2D180}
+.brand h1{margin:0; font-family:var(--serif); font-size:20px; letter-spacing:.08em; line-height:1.15; font-weight:700}
+.brand p{margin:0; font-size:12px; color:var(--ink-2); letter-spacing:.02em; line-height:1.32; white-space:normal; word-break:keep-all; overflow-wrap:anywhere}
+.top-side{flex:none; display:flex; flex-direction:column-reverse; align-items:flex-end; gap:2px}
+.top-stat{flex:none; font-size:11.5px; color:var(--ink-2); border:1px solid var(--line); border-radius:999px; padding:4px 10px; background:var(--card); white-space:nowrap; line-height:1.35}
+/* KO / EN 알약 토글 — 44px 손가락 자리, 알약은 30px */
+.lang-btn{appearance:none; position:relative; width:80px; height:44px; padding:0; border:0; background:transparent; cursor:pointer; display:grid; place-items:center; -webkit-tap-highlight-color:transparent}
+.lang-track{display:flex; width:100%; height:30px; border-radius:999px; border:1px solid var(--gold-line); background:var(--card-2); padding:2px; gap:2px}
+.lang-track span{flex:1; display:grid; place-items:center; font-size:11px; font-weight:700; letter-spacing:.07em; color:var(--ink-3); border-radius:999px; line-height:1; transition:background .2s ease, color .2s ease}
+.lang-btn[data-lang="ko"] .lt-ko, .lang-btn[data-lang="en"] .lt-en{background:var(--gold); color:var(--on-accent)}
+@media (min-width:620px){
+  .top-side{flex-direction:row; align-items:center; gap:10px}
+}
+
+/* ---------- 본문 ---------- */
+.wrap{width:100%; max-width:880px; margin:0 auto; padding:14px 14px calc(98px + env(safe-area-inset-bottom))}
+.panel{display:flex; flex-direction:column; gap:14px; animation:panelIn .3s ease}
+@keyframes panelIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:16px; box-shadow:var(--shadow); min-width:0}
+.card-h{margin:0 0 4px; font-family:var(--serif); font-size:18px; font-weight:700; letter-spacing:.03em}
+.card-sub{margin:0 0 12px; font-size:13.5px; color:var(--ink-2); line-height:1.55}
+.tiny{margin:10px 0 0; font-size:12.5px; color:var(--ink-2); line-height:1.5}
+.foot-note{margin:6px 4px 0; text-align:center; font-size:11.5px; color:var(--ink-3); letter-spacing:.02em}
+
+.grid-2{display:grid; grid-template-columns:1fr; gap:14px}
+.span-2{grid-column:1 / -1}
+@media (min-width:880px){
+  .grid-2{grid-template-columns:1fr 1fr; align-items:start}
+  .slot-jin .expo-frame, .slot-tongchal .expo-frame{max-width:340px; margin-left:auto; margin-right:auto}
+  .timer-card{grid-column:1 / -1}
+  .timer-card .preset-row{justify-content:center}
+  .timer-card .btn-row{max-width:440px; margin-left:auto; margin-right:auto}
+  .grid-sansa .scene-card{grid-column:2; grid-row:1 / span 2}
+  .grid-sansa .pano{grid-column:1; grid-row:1; width:min(100%, calc(600px * 9 / 16))}
+  .grid-sansa .oui{grid-column:1; grid-row:2; align-self:start}
+  .grid-sansa .qx-bar{grid-column:1 / -1; grid-row:3}
+}
+
+/* ---------- 파노라마 (장남 화보 · 세로 9:16 무크롭 · 드래그 시차) ---------- */
+.pano{
+  position:relative; margin:0 auto; border-radius:22px; overflow:hidden; min-width:0;
+  width:min(100%, calc(700px * 9 / 16)); aspect-ratio:9 / 16;
+  background:#0B1A33; border:1px solid var(--line); box-shadow:var(--shadow);
+  touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none;
+}
+.pano.grabbing{cursor:grabbing}
+.pano img{display:block; width:100%; height:100%; object-fit:cover; object-position:center; transform:scale(1.10); will-change:transform; pointer-events:none; -webkit-user-drag:none}
+.pano-cap{
+  position:absolute; left:12px; bottom:12px; z-index:2; display:flex; flex-direction:column; gap:2px; padding:8px 12px;
+  border-radius:14px; background:rgba(6,12,28,.58); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(242,209,128,.3); color:#F4F7FF; pointer-events:none;
+}
+.pano-tag{font-size:11.5px; color:#F2D180; letter-spacing:.05em}
+.pano-line{font-family:var(--serif); font-size:15px; letter-spacing:.08em}
+.pano-hint{
+  position:absolute; left:10px; top:10px; z-index:2; font-size:11.5px; color:#E8EEFB; background:rgba(6,12,28,.5);
+  padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.18); pointer-events:none; transition:opacity .5s;
+}
+.pano.moved .pano-hint{opacity:0}
+
+/* ---------- 배경음 퀵 버튼 (히어로 우상단 · 소리 탭과 동기화) ---------- */
+.bgm-btn{
+  position:absolute; top:10px; right:10px; z-index:3; appearance:none; -webkit-appearance:none;
+  display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 11px 0 6px; border-radius:999px;
+  border:1px solid rgba(242,209,128,.45); background:rgba(6,12,28,.6); color:#F4F7FF;
+  font:inherit; font-size:12.5px; font-weight:700; letter-spacing:.03em; line-height:1; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  transition:background .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease, transform .12s ease;
+}
+.bgm-btn:active{transform:scale(.96)}
+.bgm-ico{flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:rgba(242,209,128,.16); color:#F2D180; line-height:1}
+.bgm-ico svg{display:block; width:14px; height:14px}
+.bgm-word{white-space:nowrap}
+.bgm-state{
+  flex:none; font-size:10px; font-weight:800; letter-spacing:.06em; padding:3px 6px; border-radius:999px;
+  border:1px solid rgba(232,238,251,.28); color:#E8EEFB; line-height:1; font-variant-numeric:tabular-nums;
+}
+.bgm-btn[aria-pressed="true"]{
+  background:linear-gradient(155deg, #F6D98E 0%, #E0B95F 100%); color:#1A1406; border-color:transparent;
+  box-shadow:0 0 0 3px rgba(242,209,128,.2), 0 8px 22px rgba(0,0,0,.38);
+}
+.bgm-btn[aria-pressed="true"] .bgm-ico{background:rgba(26,20,6,.14); color:#1A1406; animation:bgmPulse 2.6s ease-in-out infinite}
+.bgm-btn[aria-pressed="true"] .bgm-state{border-color:rgba(26,20,6,.34); color:#1A1406}
+@keyframes bgmPulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.12)}}
+
+/* ---------- 사팔나비 (양날개 4점+4점=8눈알 무늬 · 히어로 비행) ---------- */
+.bfly{
+  position:absolute; left:4%; top:30%; z-index:1; width:clamp(26px, 9.4%, 38px); aspect-ratio:64 / 58;
+  pointer-events:none; opacity:0; will-change:transform, left, top, opacity;
+  animation:bflyFly 17s ease-in-out infinite;
+}
+.bfly svg{display:block; width:100%; height:100%; overflow:visible}
+.bf-glow{
+  position:absolute; inset:-36%; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(242,209,128,.46) 0%, rgba(242,209,128,.14) 42%, rgba(242,209,128,0) 70%);
+  animation:bflyGlow 3.6s ease-in-out infinite alternate;
+}
+.bf-wing{transform-box:view-box; transform-origin:32px 28px}
+.bf-wing-l, .bf-wing-r{animation:bflyFlap 1.05s ease-in-out infinite alternate}
+@keyframes bflyFly{
+  0%{left:4%; top:30%; transform:rotate(-12deg) scale(.94); opacity:0}
+  7%{opacity:.95}
+  20%{left:15%; top:15%; transform:rotate(9deg) scale(1)}
+  37%{left:5%; top:33%; transform:rotate(-15deg) scale(.95)}
+  54%{left:12.5%; top:47%; transform:rotate(7deg) scale(1.02)}
+  71%{left:4%; top:65%; transform:rotate(-10deg) scale(.94)}
+  86%{left:14%; top:77%; transform:rotate(8deg) scale(.97); opacity:.95}
+  95%{opacity:.9}
+  100%{left:4%; top:30%; transform:rotate(-12deg) scale(.94); opacity:0}
+}
+@keyframes bflyFlap{from{transform:scaleX(1)} to{transform:scaleX(.32)}}
+@keyframes bflyGlow{from{opacity:.55; transform:scale(.9)} to{opacity:.95; transform:scale(1.08)}}
+
+/* ---------- 2.5D 배치도 ---------- */
+.scene-card{padding:14px}
+.scene-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+.scene-head .card-h{margin:0}
+.seg{display:inline-flex; background:var(--card-2); border:1px solid var(--line); border-radius:999px; padding:3px; gap:2px}
+.seg button{
+  appearance:none; border:0; background:transparent; color:var(--ink-2); font:inherit; font-size:13.5px;
+  min-height:44px; padding:0 13px; border-radius:999px; cursor:pointer; letter-spacing:.03em; white-space:nowrap;
+}
+.seg button[aria-pressed="true"]{background:var(--gold); color:var(--on-accent); font-weight:700}
+
+.scene{
+  position:relative; border-radius:20px; overflow:hidden; border:1px solid var(--line); background:#071021;
+  /* 달빛 夜 (기본) */
+  --sky-1:#050B1E; --sky-2:#0E2250; --sky-3:#2A5675; --orb:#F1F4FF; --star-op:.95; --moon-op:.5; --ray-op:0;
+  --ring:#F2D180; --top-1:#DCEFE8; --top-2:#A6D0C6; --side-1:#6F9A96; --side-2:#43696C;
+  --roof-1:#43718F; --roof-2:#1E3D5F; --roof-line:#F2D180; --pillar:#EAF4EF; --window:#FFE6A8;
+  --stair:#C4E3DA; --stair-2:#7BA6A0; --cloud:#B9CEE6; --cloud-op:.42;
+  --mtn:#2F5A6C; --mtn-2:#1D3B50; --pine:#2E7468; --water-1:#C8ECFF; --water-2:#5FB6DC;
+}
+.scene[data-time="dawn"]{
+  --sky-1:#171F4E; --sky-2:#5B5592; --sky-3:#F0A686; --orb:#FFD9B0; --star-op:.4; --moon-op:0; --ray-op:.5;
+  --ring:#FFE2B0; --top-1:#F7E7E1; --top-2:#CDA9B7; --side-1:#8C6F8D; --side-2:#5A4870;
+  --roof-1:#7D5B96; --roof-2:#41306A; --roof-line:#FFE2B0; --pillar:#FBEFEA; --window:#FFE0A0;
+  --stair:#EDD3D6; --stair-2:#A1839B; --cloud:#F2CFC0; --cloud-op:.5;
+  --mtn:#5A4C7E; --mtn-2:#3A3460; --pine:#4B7577; --water-1:#FFE9E0; --water-2:#C98CA6;
+}
+.scene[data-time="day"]{
+  --sky-1:#4E92C8; --sky-2:#A7D3EC; --sky-3:#EEF4E7; --orb:#FFF6CF; --star-op:0; --moon-op:0; --ray-op:1;
+  --ring:#C89A3A; --top-1:#FBFDF9; --top-2:#D2E8DF; --side-1:#93B8AE; --side-2:#6A938C;
+  --roof-1:#3F8D8A; --roof-2:#245C63; --roof-line:#F6E3A5; --pillar:#FFFFFF; --window:#FFF0C0;
+  --stair:#E4F2EC; --stair-2:#A6C7BF; --cloud:#FFFFFF; --cloud-op:.85;
+  --mtn:#6FA3A6; --mtn-2:#4A7D85; --pine:#2F8A6E; --water-1:#E6F8FF; --water-2:#58B4DC;
+}
+.scene svg{display:block; width:100%; height:auto}
+#scene svg *{transition:fill .6s ease, stroke .6s ease, stop-color .6s ease, opacity .6s ease}
+#orb{transition:transform .95s cubic-bezier(.3,.8,.25,1)}
+.stars{opacity:var(--star-op)}
+.clouds{opacity:var(--cloud-op)}
+.rays{opacity:var(--ray-op)}
+.crater{opacity:var(--moon-op)}
+.f-gold{fill:var(--ring)} .s-gold{stroke:var(--ring)}
+.f-roof{fill:url(#roofGrad)} .s-roofline{stroke:var(--roof-line)}
+.f-top{fill:url(#terraGrad)} .f-top2{fill:var(--top-2)} .f-side1{fill:var(--side-1)} .f-side2{fill:var(--side-2)}
+.f-pillar{fill:var(--pillar)} .s-pillar{stroke:var(--pillar)}
+.f-window{fill:var(--window)}
+.f-stair{fill:var(--stair)} .f-stair2{fill:var(--stair-2)}
+.f-cloud{fill:var(--cloud)}
+.f-mtn{fill:var(--mtn)} .f-mtn2{fill:var(--mtn-2)} .f-pine{fill:var(--pine)}
+.s-water{stroke:url(#wetGrad)}
+.f-orb{fill:var(--orb)} .s-orb{stroke:var(--orb)}
+
+.cloud{animation:drift 10s ease-in-out infinite alternate}
+.c2{animation-duration:13s; animation-direction:alternate-reverse}
+.c3{animation-duration:15s}
+.c4{animation-duration:11s; animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-7px)} to{transform:translateX(7px)}}
+
+.zone{cursor:pointer; outline:none}
+.zone .hit{fill:transparent}
+.zone .dot{fill:#F2D180; stroke:rgba(6,12,28,.85); stroke-width:1.6; transition:fill .3s ease}
+.zone .num{font-family:var(--serif); font-size:12.5px; font-weight:700; fill:#1A1406; text-anchor:middle; pointer-events:none}
+.zone .halo{fill:none; stroke:#F2D180; stroke-width:1.4; opacity:0; transform-box:fill-box; transform-origin:center; transition:opacity .3s ease}
+.zone.visited .dot{fill:#BFE6D8}
+.zone.visited .num{fill:#0A2233}
+.zone.visited .halo{opacity:.8; animation:haloPulse 2.6s ease-in-out infinite}
+.zone:focus-visible .dot{stroke:#FFFFFF; stroke-width:2.6}
+.zone:active .dot{transform:scale(.92); transform-box:fill-box; transform-origin:center}
+@keyframes haloPulse{0%,100%{transform:scale(.85); opacity:.85} 50%{transform:scale(1.28); opacity:.2}}
+
+.zone-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.zchip{
+  display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 13px 0 8px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card-2); color:var(--ink); font:inherit; font-size:13.5px; cursor:pointer;
+}
+.zchip i{
+  font-style:normal; width:24px; height:24px; border-radius:50%; background:var(--gold); color:var(--on-accent);
+  display:grid; place-items:center; font-size:12.5px; font-weight:700; font-family:var(--serif); flex:none;
+}
+.zchip.visited{border-color:var(--gold-line)}
+.zchip.visited i{background:var(--jade); color:var(--on-accent)}
+.zone-seen{margin:10px 2px 0; font-size:12.5px; color:var(--ink-2)}
+
+/* ---------- 무위이화 카드 ---------- */
+.oui{text-align:center; padding:20px 16px; background:var(--jeongbon-bg); border-color:var(--gold-line)}
+.oui-label{margin:0 0 6px; font-size:12.5px; letter-spacing:.08em; color:var(--gold)}
+.oui-hanja{margin:0; font-family:var(--serif); font-size:27px; font-weight:700; letter-spacing:.08em; line-height:1.4}
+.oui-read{margin:4px 0 8px; font-size:13.5px; letter-spacing:.18em; color:var(--ink-2)}
+.oui-mean{margin:0 auto; max-width:460px; font-size:14.5px; color:var(--ink-2); line-height:1.68}
+
+/* ---------- 버튼 공통 ---------- */
+.btn{
+  appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 16px;
+  border-radius:14px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font:inherit; font-size:15px;
+  font-weight:600; cursor:pointer; text-decoration:none; transition:transform .12s ease, background .2s ease; -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--gold); border-color:transparent; color:var(--on-accent)}
+.btn.wide{width:100%}
+.btn.danger{color:var(--danger); border-color:rgba(255,130,110,.4)}
+.btn-row{display:flex; gap:8px}
+.btn-row .btn{flex:1}
+.btn:focus-visible, .tab:focus-visible, .chip:focus-visible, .preset:focus-visible, .zchip:focus-visible, .zone:focus-visible,
+.icon-btn:focus-visible, .switch:focus-visible, .bell-btn:focus-visible, .expo-frame:focus-visible, .prompt-link:focus-visible,
+.seg button:focus-visible, .ref-del:focus-visible, .med-chip:focus-visible{
+  outline:2px solid var(--gold); outline-offset:2px;
+}
+.chip{
+  appearance:none; min-height:44px; padding:0 15px; border-radius:999px; border:1px solid var(--line); background:var(--card-2);
+  color:var(--ink); font:inherit; font-size:14px; cursor:pointer; transition:background .15s, color .15s;
+}
+.chip[aria-pressed="true"]{background:var(--gold); border-color:transparent; color:var(--on-accent); font-weight:700}
+
+/* ---------- 아래 탭 ---------- */
+.tabs{
+  position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; grid-template-columns:repeat(4,1fr); max-width:880px; margin:0 auto;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom)); background:var(--nav-bg);
+  backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2); border-top:1px solid var(--line);
+}
+.tab{
+  appearance:none; position:relative; border:0; background:transparent; color:var(--ink-2); font:inherit; font-size:12px; letter-spacing:.03em;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; border-radius:14px; cursor:pointer;
+  transition:transform .12s ease, color .2s ease;
+}
+.tab .ti{font-size:20px; line-height:1}
+.tab[aria-selected="true"]{color:var(--gold); font-weight:700}
+.tab[aria-selected="true"]::before{content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:26px; height:3px; border-radius:0 0 3px 3px; background:var(--gold); box-shadow:0 0 12px var(--gold)}
+.tab:active{transform:scale(.96)}
+
+/* ---------- 수련 ---------- */
+.stats-row{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.stat-box{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:10px 4px; text-align:center; min-width:0}
+.stat-box b{display:block; font-family:var(--serif); font-size:22px; line-height:1.15; color:var(--gold); font-variant-numeric:tabular-nums}
+.stat-box span{font-size:11.5px; color:var(--ink-2); white-space:nowrap}
+
+.bell-stage{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:6px 0 2px; border-radius:18px; overflow:hidden}
+.bell-btn{
+  position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:110px;
+  border-radius:18px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font:inherit; font-size:14px; font-weight:600;
+  cursor:pointer; transition:transform .12s ease, background .2s ease;
+}
+.bell-btn:active{transform:scale(.96)}
+.bell-btn svg{width:40px; height:40px; color:var(--gold); overflow:visible}
+.bell-btn svg path, .bell-btn svg line{fill:none; stroke:currentColor; stroke-width:3; stroke-linejoin:round; stroke-linecap:round}
+.bell-btn svg circle{fill:currentColor}
+.bell-btn.big{background:var(--gold-soft)}
+.bell-btn.ring svg{animation:bellSwing 1s ease}
+@keyframes bellSwing{0%{transform:rotate(0)} 20%{transform:rotate(-9deg)} 45%{transform:rotate(7deg)} 70%{transform:rotate(-3deg)} 100%{transform:rotate(0)}}
+.ripples{position:absolute; inset:0; pointer-events:none; overflow:hidden; border-radius:18px; z-index:0}
+.ripple{
+  position:absolute; left:50%; top:52%; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%;
+  border:2px solid var(--gold); opacity:.85; animation:rip 1.15s ease-out forwards;
+}
+.ripple.r2{width:26px; height:26px; margin:-13px 0 0 -13px; border-color:var(--jade)}
+@keyframes rip{to{transform:scale(8); opacity:0}}
+
+.breath-stage{display:flex; align-items:center; gap:12px; padding:4px 0 10px}
+.orb-wrap{position:relative; width:164px; height:164px; flex:none; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle, var(--gold-soft) 0%, transparent 70%)}
+.orb{position:relative; width:164px; height:164px; display:grid; place-items:center; transform:scale(.56); will-change:transform}
+.orb.pulse .orb-glow{filter:brightness(1.25)}
+.orb-glow{position:absolute; width:140px; height:140px; border-radius:50%; background:radial-gradient(circle at 50% 44%, var(--orb-core), var(--orb-rim) 62%, transparent 74%); box-shadow:0 0 44px var(--orb-shadow); transition:filter .4s ease}
+.lotus{position:absolute; inset:0; width:164px; height:164px}
+.petal{fill:var(--petal); opacity:.5}
+.breath-read{display:flex; flex-direction:column; gap:2px; min-width:0}
+.breath-read span{font-family:var(--serif); font-size:18px; color:var(--jade); font-weight:700}
+.breath-read b{font-family:var(--serif); font-size:42px; line-height:1.05; color:var(--gold); font-variant-numeric:tabular-nums}
+.breath-read b.small{font-size:20px; letter-spacing:.06em}
+
+.preset-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px}
+.timer-stage{position:relative; width:184px; height:184px; margin:4px auto 10px}
+.timer-ring{position:absolute; inset:0; width:100%; height:100%}
+#timerArc{transition:stroke-dashoffset .22s linear}
+.timer-mid{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px}
+.timer-mid b{font-family:var(--serif); font-size:38px; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums}
+.timer-mid span{font-size:12.5px; color:var(--ink-2)}
+
+.field{display:grid; grid-template-columns:26px 58px minmax(0,1fr); align-items:center; gap:8px; margin:0 0 8px}
+.f-no{width:24px; height:24px; border-radius:50%; background:var(--gold-soft); color:var(--gold); border:1px solid var(--line); display:grid; place-items:center; font-size:12px; font-family:var(--serif); font-weight:700}
+.f-name{font-size:14px; font-weight:600; color:var(--jade); white-space:nowrap}
+.field input{
+  width:100%; min-width:0; min-height:44px; padding:8px 12px; border-radius:12px; border:1px solid var(--line);
+  background:var(--input-bg); color:var(--ink); font:inherit; font-size:15px;
+}
+.field input::placeholder{color:var(--ink-3); opacity:1}
+.field input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft)}
+.list-h{display:flex; align-items:center; gap:6px; margin:18px 0 8px; font-size:14px; color:var(--ink-2); font-weight:600}
+.count{display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border-radius:999px; background:var(--gold-soft); color:var(--gold); font-size:12px}
+.ref-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.ref-item{border:1px solid var(--line); border-radius:14px; padding:4px 12px 10px; background:var(--card-2)}
+.ref-meta{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.ref-when{font-size:12.5px; color:var(--ink-2)}
+.ref-del{appearance:none; min-height:44px; padding:0 12px; margin-right:-6px; border-radius:10px; border:1px solid transparent; background:transparent; color:var(--ink-2); font:inherit; font-size:12.5px; cursor:pointer; white-space:nowrap}
+.ref-del.armed{color:var(--danger); border-color:var(--danger); background:rgba(255,130,110,.08)}
+.ref-dl{margin:0; display:flex; flex-direction:column; gap:4px}
+.ref-row{display:grid; grid-template-columns:58px minmax(0,1fr); gap:8px; align-items:baseline}
+.ref-row dt{font-size:12px; color:var(--gold); font-weight:700; letter-spacing:.04em}
+.ref-row dd{margin:0; font-size:14.5px; color:var(--ink); line-height:1.5; overflow-wrap:anywhere}
+.empty{margin:8px 0 0; font-size:13.5px; color:var(--ink-2)}
+
+/* ---------- 소리 ---------- */
+.notice{margin:0 0 12px; padding:10px 12px; border-radius:12px; border:1px solid var(--gold-line); background:var(--gold-soft); font-size:13px; color:var(--ink); line-height:1.55}
+.ch{padding:12px 0; border-top:1px solid var(--line)}
+.ch:first-of-type{border-top:0; padding-top:2px}
+.ch-head{display:flex; align-items:center; gap:10px}
+.switch{flex:none; position:relative; width:56px; height:44px; border:0; background:transparent; cursor:pointer; padding:0}
+.switch::before{content:""; position:absolute; left:4px; right:4px; top:50%; transform:translateY(-50%); height:28px; border-radius:999px; background:var(--track); border:1px solid var(--line); transition:background .2s}
+.switch .knob{position:absolute; top:50%; left:7px; width:22px; height:22px; border-radius:50%; background:var(--ink-2); transform:translateY(-50%); transition:transform .2s ease, background .2s ease}
+.switch[aria-checked="true"]::before{background:var(--jade-track)}
+.switch[aria-checked="true"] .knob{transform:translate(24px, -50%); background:var(--gold)}
+.ch-name{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.32}
+.ch-name b{font-size:15.5px}
+.ch-name span{font-size:12.5px; color:var(--ink-2); letter-spacing:.03em}
+.ch-val{flex:none; font-size:13px; color:var(--ink-2); width:42px; text-align:right; font-variant-numeric:tabular-nums}
+input[type=range]{display:block; width:100%; height:44px; margin:0; accent-color:var(--gold); cursor:pointer; background:transparent}
+.bellint-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+
+/* ---------- v1.3 명상 연주곡 (mp3 · 상단 배경음 버튼과 동기화) ---------- */
+.trk-card{margin-bottom:14px}
+.trk-chips{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 12px}
+.trk-chip{
+  appearance:none; -webkit-appearance:none; min-width:0; min-height:64px; padding:9px 12px; border-radius:16px;
+  border:1px solid var(--line); background:var(--card-2); color:var(--ink); font:inherit; text-align:left;
+  display:flex; flex-direction:column; justify-content:center; gap:3px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+.trk-chip:active{transform:scale(.98)}
+.trk-chip b{font-family:var(--serif); font-size:15.5px; font-weight:700; line-height:1.3; word-break:keep-all; overflow-wrap:anywhere}
+.trk-chip span{font-size:12px; color:var(--ink-2); line-height:1.35; letter-spacing:.02em; overflow-wrap:anywhere}
+.trk-chip[aria-pressed="true"]{border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold), 0 0 0 3px var(--gold-soft)}
+.trk-chip[aria-pressed="true"] b{color:var(--gold)}
+.trk-now{display:flex; align-items:center; gap:12px; margin:0 0 6px}
+.trk-play{
+  appearance:none; -webkit-appearance:none; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:52px; padding:0 20px; border-radius:999px; border:1px solid transparent;
+  background:linear-gradient(155deg, var(--gold) 0%, var(--gold-2) 100%); color:var(--on-accent);
+  font:inherit; font-size:15.5px; font-weight:700; letter-spacing:.03em; line-height:1; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; text-decoration:none; box-shadow:0 0 0 4px var(--gold-soft); transition:transform .12s ease;
+}
+.trk-play:active{transform:scale(.97)}
+.trk-play .ico{font-size:12px; line-height:1; letter-spacing:-.08em}
+.trk-play[aria-pressed="true"]{background:var(--card-2); color:var(--ink); border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold)}
+.trk-prog{flex:1; min-width:0; display:flex; flex-direction:column; gap:5px}
+.trk-bar{height:6px; border-radius:999px; background:var(--track); border:1px solid var(--line); overflow:hidden}
+.trk-bar i{display:block; height:100%; width:0%; border-radius:999px; background:var(--gold); transition:width .25s linear}
+.trk-time{font-size:12px; color:var(--ink-2); font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.trk-vol{display:flex; align-items:center; gap:10px; padding-top:8px; border-top:1px solid var(--line)}
+.trk-vol label{flex:none; font-size:13.5px; color:var(--ink-2)}
+.trk-vol input{flex:1; min-width:0}
+.trk-vol output{flex:none; width:42px; text-align:right; font-size:13px; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.trk-chip:focus-visible, .trk-play:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+
+.preset-list{display:flex; flex-direction:column; gap:8px}
+.preset{
+  appearance:none; width:100%; text-align:left; display:flex; flex-direction:column; gap:2px; padding:11px 14px; min-height:64px;
+  border-radius:16px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font:inherit; cursor:pointer;
+  transition:transform .12s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.preset b{font-family:var(--serif); font-size:16.5px}
+.preset span{font-size:12.5px; color:var(--ink-2); line-height:1.45}
+.preset:active{transform:scale(.98)}
+.preset.active{border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold)}
+
+/* ---------- v1.2 전각 회랑 (Pavilion Corridor) ---------- */
+.corridor{padding:16px; scroll-margin-top:78px}
+.corridor:focus{outline:none}
+.corridor-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:4px}
+.corridor-title{display:flex; align-items:center; gap:8px; margin:0; font-family:var(--serif); font-size:20px; font-weight:700; letter-spacing:.04em}
+.corridor-lant{font-size:19px; line-height:1}
+.corridor-count{flex:none; display:inline-flex; align-items:center; min-height:26px; padding:0 11px; margin-top:3px; border-radius:999px; border:1px solid var(--gold-line); background:var(--gold-soft); color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.04em; white-space:nowrap; line-height:1}
+.corridor-sub{margin:0 0 12px; font-size:13.5px; color:var(--ink-2); line-height:1.55}
+.corridor-head-r{flex:none; display:inline-flex; align-items:center; gap:6px}
+.corridor-home{text-decoration:none}
+.corridor-home:hover{border-color:var(--gold); background:var(--gold-soft)}
+.corridor-list{display:grid; grid-template-columns:1fr; gap:10px}
+.corridor-card{
+  position:relative; display:flex; flex-direction:column; gap:5px; min-width:0;
+  padding:13px 15px; border-radius:18px; border:1px solid var(--line); background:var(--card-2);
+  color:var(--ink); text-decoration:none; cursor:pointer; overflow:hidden; isolation:isolate;
+  transition:transform .12s ease, border-color .2s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.corridor-card::after{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(240px 120px at 100% 0%, var(--gold-soft), transparent 72%);
+}
+.corridor-card:hover{border-color:var(--gold-line); box-shadow:0 0 0 1px var(--gold-soft)}
+.corridor-card:active{transform:scale(.98)}
+.corridor-card:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.corridor-hall{font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--gold); line-height:1.4}
+.corridor-row{display:flex; align-items:center; gap:9px; min-width:0}
+.corridor-ico{flex:none; font-size:22px; line-height:1}
+.corridor-name{flex:1; min-width:0; font-family:var(--serif); font-size:17.5px; font-weight:700; letter-spacing:.03em; line-height:1.32; word-break:keep-all; overflow-wrap:anywhere}
+.corridor-arrow{
+  flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  border:1px solid var(--gold-line); background:var(--card); color:var(--gold); font-size:14px; line-height:1;
+}
+.corridor-desc{font-size:13.5px; color:var(--ink-2); line-height:1.55; word-break:keep-all; overflow-wrap:anywhere}
+.corridor-note{margin:12px 2px 0; font-size:12px; color:var(--ink-3); line-height:1.5}
+@media (min-width:700px){
+  .corridor-list{grid-template-columns:1fr 1fr}
+  .corridor-card:last-child{grid-column:1 / -1}
+}
+html[lang="en"] .corridor-hall{letter-spacing:.06em}
+
+/* 전시관 → 전각 회랑 바로가기 */
+.corridor-bridge{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 16px}
+.corridor-bridge-text{flex:1 1 220px; margin:0; font-size:14px; color:var(--ink-2); line-height:1.58; word-break:keep-all; overflow-wrap:anywhere}
+.corridor-bridge .btn{flex:none}
+
+/* ---------- v1.3 원탭 전각 회랑 바 (히어로 바로 아래 · 한 줄 가로 스크롤 · 공식 스토어 공개 링크만) ---------- */
+.qx-bar{padding:10px 12px 12px; min-width:0}
+.qx-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 2px 8px}
+.qx-title{display:inline-flex; align-items:center; gap:6px; font-family:var(--serif); font-size:15px; font-weight:700; letter-spacing:.05em; color:var(--gold); line-height:1.3}
+.qx-lant{font-size:15px; line-height:1}
+.qx-hint{font-size:11.5px; color:var(--ink-3); white-space:nowrap; letter-spacing:.02em}
+.qx-scroll{display:flex; gap:8px; overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity; padding:2px; margin:-2px; min-width:0; max-width:100%}
+.qx-scroll::-webkit-scrollbar{display:none}
+.qx-chip{
+  flex:none; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 12px 0 10px;
+  border-radius:999px; border:1px solid var(--gold-line); background:var(--card-2); color:var(--ink);
+  text-decoration:none; font-size:13.5px; font-weight:600; letter-spacing:.02em; line-height:1; white-space:nowrap;
+  scroll-snap-align:start; -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease, border-color .2s ease, background .2s ease;
+}
+.qx-chip:hover{border-color:var(--gold); background:var(--gold-soft)}
+.qx-chip:active{transform:scale(.96)}
+.qx-chip:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.qx-ico{flex:none; font-size:16px; line-height:1}
+.qx-name{line-height:1.25}
+.qx-arrow{flex:none; font-size:12px; color:var(--gold); line-height:1}
+@media (min-width:820px){ .qx-hint{display:none} }
+html[lang="en"] .qx-title{letter-spacing:.06em}
+html[lang="en"] .qx-chip{font-size:13px}
+
+/* ---------- 전시관 ---------- */
+.expo-intro{padding:16px}
+.expo-academy{margin:0 0 10px; padding-bottom:10px; border-bottom:1px dashed var(--gold-line); font-size:13px; font-weight:600; color:var(--gold); letter-spacing:.03em; line-height:1.5}
+.expo-lead{margin:0 0 4px; font-family:var(--serif); font-size:20px; font-weight:700; letter-spacing:.03em}
+.expo-lead b{letter-spacing:.08em}
+.expo-head{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+.trigram{flex:none; width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-family:var(--serif); font-size:15px; font-weight:700; color:var(--gold); background:var(--gold-soft); border:1px solid var(--line)}
+.trigram.kan{color:var(--jade)}
+.expo-name{margin:0; font-family:var(--serif); font-size:18px; font-weight:700; letter-spacing:.04em}
+.expo-role{margin:0; font-size:12.5px; color:var(--ink-2); letter-spacing:.03em}
+.expo-frame{
+  appearance:none; display:block; position:relative; width:100%; padding:0; border:1px solid var(--line); border-radius:16px;
+  overflow:hidden; background:#0B1A33; cursor:zoom-in; aspect-ratio:16 / 9; min-height:44px;
+}
+.expo-frame img{display:block; width:100%; height:100%; object-fit:cover}
+.expo-frame.portrait{aspect-ratio:9 / 16; background:#0B1A33}
+.expo-frame.portrait img{object-position:center}
+.expo-zoom{position:absolute; right:10px; bottom:10px; font-size:12px; color:#F4F7FF; background:rgba(6,12,28,.6); border:1px solid rgba(255,255,255,.2); padding:4px 9px; border-radius:999px}
+.expo-intent{margin:10px 0 0; font-size:14px; color:var(--ink-2); line-height:1.62}
+.expo-status{display:inline-block; margin:10px 0 0; padding:3px 10px; border-radius:999px; border:1px solid var(--line); background:var(--gold-soft); color:var(--jade); font-size:12px; font-weight:600; letter-spacing:.04em; line-height:1.5}
+.expo-empty{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; aspect-ratio:16 / 9;
+  border-radius:16px; border:1.5px dashed var(--gold-line); background:var(--empty-bg); padding:14px 18px;
+}
+.expo-empty b{font-family:var(--serif); font-size:17px; color:var(--jade); letter-spacing:.04em}
+.expo-empty span{font-size:13px; color:var(--ink-2); line-height:1.55; max-width:290px}
+.wave-mark{width:50px; height:50px; color:var(--jade); opacity:.85}
+.wave-mark path{fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round}
+
+.jeongbon{text-align:center; padding:20px 16px; background:var(--jeongbon-bg); border-color:var(--gold-line)}
+.jeongbon-label{margin:0 0 8px; font-size:12.5px; letter-spacing:.08em; color:var(--gold)}
+.jeongbon-hanja{margin:0; font-family:var(--serif); font-size:28px; font-weight:700; letter-spacing:.08em; line-height:1.4}
+.jeongbon-read{margin:4px 0 8px; font-size:13.5px; letter-spacing:.18em; color:var(--ink-2)}
+.jeongbon-mean{margin:0 auto 14px; max-width:420px; font-size:14.5px; color:var(--ink-2); line-height:1.68}
+.prompt-link{display:inline-flex}
+
+/* ---------- 팔성 등불 제단 ---------- */
+.altar-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.altar-count{margin:0; font-size:13px; color:var(--ink-2); white-space:nowrap}
+.altar-count b{font-family:var(--serif); font-size:20px; color:var(--gold); font-variant-numeric:tabular-nums}
+.altar{position:relative; width:100%; max-width:330px; aspect-ratio:1 / 1; margin:6px auto 26px}
+.altar-svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.altar-track{fill:none; stroke:var(--line); stroke-width:1.2}
+.altar-orbit{fill:none; stroke:var(--gold-line); stroke-width:1; stroke-dasharray:1.5 6.5; opacity:.75}
+.lamp{appearance:none; position:absolute; width:54px; height:54px; padding:0; transform:translate(-50%,-50%); border-radius:50%; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); cursor:pointer; display:grid; place-items:center; font-family:var(--serif); font-size:24px; line-height:1; transition:transform .14s ease, background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease; -webkit-tap-highlight-color:transparent}
+.lamp:active{transform:translate(-50%,-50%) scale(.93)}
+.lamp .lk{position:absolute; top:calc(100% + 2px); left:50%; transform:translateX(-50%); font-family:var(--sans); font-size:10.5px; font-weight:600; letter-spacing:.02em; color:var(--ink-2); white-space:nowrap; line-height:1.2; pointer-events:none}
+.lamp.on{background:linear-gradient(155deg, var(--gold) 0%, var(--gold-2) 100%); color:var(--on-accent); border-color:transparent; animation:lampBreathe 3.4s ease-in-out infinite}
+.lamp.on .lk{color:var(--gold)}
+@keyframes lampBreathe{0%,100%{box-shadow:0 0 0 3px var(--gold-soft), 0 0 12px 2px var(--lamp-glow)} 50%{box-shadow:0 0 0 6px var(--gold-soft), 0 0 24px 6px var(--lamp-glow)}}
+.taiji{appearance:none; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:80px; height:80px; padding:0; border-radius:50%; border:1.5px dashed var(--gold-line); background:radial-gradient(circle at 50% 38%, var(--gold-soft), transparent 74%); color:var(--ink-3); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent}
+.taiji::before{content:""; position:absolute; inset:-9px; border-radius:50%; border:1px solid var(--gold-line); opacity:.35; animation:seatPulse 3.8s ease-in-out infinite; pointer-events:none}
+.taiji .tj-mark{font-size:27px; line-height:1; color:var(--gold); opacity:.5}
+.taiji .tj-word{font-family:var(--serif); font-size:9.5px; letter-spacing:.16em; color:var(--ink-3); line-height:1.2; margin-top:1px}
+.taiji:active{transform:translate(-50%,-50%) scale(.94)}
+@keyframes seatPulse{0%,100%{transform:scale(.9); opacity:.22} 50%{transform:scale(1.14); opacity:.72}}
+.vow-h{margin:2px 0 8px; font-size:12.5px; letter-spacing:.08em; color:var(--gold); font-weight:600}
+.vow-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(62px, 1fr)); gap:6px}
+.vow{appearance:none; min-height:48px; padding:4px 2px; border-radius:13px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font:inherit; font-size:12px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1.25; white-space:nowrap; transition:border-color .2s ease, background .2s ease}
+.vow .vg{font-family:var(--serif); color:var(--gold); font-weight:700}
+.vow .vu{font-size:10.5px; color:var(--ink-2)}
+.vow[aria-pressed="true"]{border-color:var(--gold); background:var(--gold-soft); box-shadow:inset 0 0 0 1px var(--gold)}
+.vow[aria-pressed="true"] .vu{color:var(--gold)}
+.vow-line{margin:10px 0 0; padding:10px 13px; border-radius:14px; border:1px dashed var(--gold-line); background:var(--gold-soft); font-size:13.5px; line-height:1.58; color:var(--ink); text-align:left}
+.vow-line b{font-family:var(--serif); color:var(--gold); letter-spacing:.03em}
+.altar-foot{display:flex; justify-content:flex-end; margin-top:10px}
+
+/* ---------- 손가락 염주 카운터 ---------- */
+.bead-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.bead-top > div{min-width:0; flex:1 1 180px}
+.bead-top .bead-modes{flex:none}
+.bead-stage{position:relative; width:min(250px, 100%); aspect-ratio:1 / 1; margin:8px auto 2px}
+.bead-svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.bead-track{fill:none; stroke:var(--track); stroke-width:4.5}
+.bead-arc{fill:none; stroke:var(--gold); stroke-width:4.5; stroke-linecap:round; transition:stroke-dashoffset .24s ease}
+.bead-dot{fill:var(--ink-3); opacity:.55; transition:fill .2s ease, opacity .2s ease}
+.bead-dot.lit{fill:var(--gold); opacity:1}
+.bead-btn{appearance:none; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:106px; height:106px; padding:0; border-radius:50%; border:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; background:linear-gradient(155deg, var(--gold) 0%, var(--gold-2) 100%); color:var(--on-accent); box-shadow:0 0 0 5px var(--gold-soft), 0 0 22px 2px var(--lamp-glow), inset 0 -6px 12px rgba(0,0,0,.18); transition:transform .12s ease; -webkit-tap-highlight-color:transparent}
+.bead-btn:active{transform:translate(-50%,-50%) scale(.94)}
+.bead-btn .bb-num{font-family:var(--serif); font-size:36px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums}
+.bead-btn .bb-den{font-size:12px; font-weight:700; opacity:.78; letter-spacing:.04em; line-height:1.2}
+.bead-btn.tick{animation:beadPulse .32s ease}
+@keyframes beadPulse{0%{transform:translate(-50%,-50%) scale(1)} 40%{transform:translate(-50%,-50%) scale(1.07); box-shadow:0 0 0 10px var(--gold-soft), 0 0 34px 6px var(--lamp-glow)} 100%{transform:translate(-50%,-50%) scale(1)}}
+.bead-read{text-align:center; margin-top:2px}
+.bead-now{display:flex; align-items:baseline; justify-content:center; gap:8px}
+.bead-now b{font-family:var(--serif); font-size:21px; letter-spacing:.04em; color:var(--gold); line-height:1.25}
+.bead-now span{font-family:var(--serif); font-size:13px; color:var(--ink-2); letter-spacing:.1em}
+#beadTip{margin:3px auto 0; max-width:440px; font-size:13.5px; line-height:1.55; color:var(--ink-2)}
+.bead-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:12px}
+.bead-stats{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--ink-2)}
+.bead-stat{white-space:nowrap}
+.bead-stat b{font-family:var(--serif); font-size:16px; color:var(--gold); font-variant-numeric:tabular-nums}
+#beadReset.armed{color:var(--danger); border-color:var(--danger); background:rgba(255,130,110,.08); font-weight:700}
+
+/* ---------- 영어 모드 자리 맞춤 ---------- */
+.pano-gloss{display:none; font-size:12px; color:#E8EEFB; letter-spacing:.02em; opacity:.92}
+html[lang="en"] .pano-gloss{display:block}
+html[lang="en"] .ko-read{display:none}
+html[lang="en"] .field{grid-template-columns:26px 84px minmax(0,1fr)}
+html[lang="en"] .stat-box span{font-size:10.5px; letter-spacing:0}
+html[lang="en"] .seg button{padding:0 11px; font-size:13px}
+html[lang="en"] .f-name{font-size:13.5px}
+
+/* ---------- 바텀 시트 · 라이트박스 · 토스트 ---------- */
+.sheet-back{position:fixed; inset:0; z-index:60; background:rgba(3,7,18,.62); opacity:0; transition:opacity .25s ease}
+.sheet-back.open{opacity:1}
+.sheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:61; max-width:640px; margin:0 auto; background:var(--sheet-bg);
+  border:1px solid var(--line); border-bottom:0; border-radius:24px 24px 0 0; box-shadow:0 -18px 50px rgba(0,0,0,.45);
+  transform:translateY(106%); transition:transform .3s cubic-bezier(.2,.85,.25,1); max-height:80vh; display:flex; flex-direction:column;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.sheet.open{transform:none}
+.sheet-grip{width:44px; height:4px; border-radius:99px; background:var(--track); margin:9px auto 2px; flex:none}
+.sheet-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:6px 16px 8px; flex:none}
+.sheet-title-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0}
+.sheet-no{flex:none; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--gold); color:var(--on-accent); font-family:var(--serif); font-weight:700; font-size:14px}
+#sheetTitle{margin:0; font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:.02em}
+.sheet-hanja{margin:2px 0 0 36px; font-family:var(--serif); color:var(--ink-2); letter-spacing:.16em; font-size:14px}
+.icon-btn{flex:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font-size:17px; cursor:pointer; display:grid; place-items:center}
+.sheet-body{padding:4px 18px 14px; overflow:auto; -webkit-overflow-scrolling:touch}
+.verse{font-family:var(--serif); font-size:21px; line-height:1.72; letter-spacing:.08em; text-align:center; color:var(--ink); margin:6px 0 6px}
+.verse div{padding:1px 0}
+.verse-read{text-align:center; font-size:13px; color:var(--ink-2); letter-spacing:.1em; margin:0 0 12px; line-height:1.5}
+.sheet-block{border-top:1px dashed var(--line); padding-top:10px; margin-top:10px}
+.sheet-block b{display:inline-block; font-size:12.5px; letter-spacing:.1em; color:var(--gold); margin-bottom:2px}
+.sheet-block p{margin:0; font-size:15px; line-height:1.7; color:var(--ink)}
+.sheet-note{font-size:13px; color:var(--ink-2); margin:10px 0 0; padding:9px 12px; border-radius:12px; background:var(--card-2); border:1px solid var(--line); line-height:1.55}
+.sheet-nav{display:flex; gap:8px; padding:10px 16px 12px; border-top:1px solid var(--line); flex:none}
+.sheet-nav .btn{flex:1}
+
+.lightbox{
+  position:fixed; inset:0; z-index:120; background:rgba(3,6,16,.95); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+  padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+}
+.lightbox img{max-width:100%; max-height:74vh; border-radius:14px; box-shadow:0 24px 70px rgba(0,0,0,.6); object-fit:contain}
+.lb-close{position:absolute; top:calc(12px + env(safe-area-inset-top)); right:12px; width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#FFFFFF; font-size:18px; cursor:pointer}
+.lb-cap{margin:0; font-size:13px; color:#D9E3F5; text-align:center; letter-spacing:.02em}
+
+.toast{
+  position:fixed; left:50%; bottom:calc(86px + env(safe-area-inset-bottom)); transform:translate(-50%, 10px); z-index:150;
+  width:max-content; max-width:calc(100vw - 32px); padding:10px 16px; border-radius:999px; background:var(--toast-bg); color:var(--toast-ink);
+  font-size:13.5px; font-weight:600; line-height:1.42; box-shadow:0 10px 30px rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; text-align:center;
+}
+.toast.long{border-radius:22px; padding:11px 18px}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+/* ---------- 아주 좁은 화면 ---------- */
+@media (max-width:359px){
+  .oui-hanja, .jeongbon-hanja{font-size:22px; letter-spacing:.05em}
+  .top{gap:8px; padding-left:12px; padding-right:12px}
+  .brand{gap:8px}
+  .seal{width:36px; height:36px; border-radius:11px}
+  .brand h1{font-size:18px}
+  .brand p{font-size:10.5px; letter-spacing:0}
+  .top-stat{font-size:10.5px; padding:3px 8px}
+  .lang-btn{width:70px}
+  .lamp{width:48px; height:48px; font-size:21px}
+  .lamp .lk{font-size:9.5px}
+  .taiji{width:68px; height:68px}
+  .vow-grid{grid-template-columns:repeat(4, 1fr)}
+  .vow{font-size:11.5px}
+  .bead-btn{width:96px; height:96px}
+  .corridor{padding:14px}
+  .corridor-title{font-size:18px; gap:6px}
+  .corridor-lant{font-size:17px}
+  .corridor-count{padding:0 9px; font-size:11px}
+  .corridor-name{font-size:16.5px}
+  .pano-hint{font-size:10.5px; padding:4px 8px}
+  .bgm-btn{right:8px; top:8px; gap:4px; padding:0 8px 0 5px; font-size:11.5px}
+  .bgm-ico{width:24px; height:24px}
+  .trk-chip{padding:8px 9px; min-height:60px}
+  .trk-chip b{font-size:13.5px}
+  .trk-chip span{font-size:11px}
+  .trk-play{padding:0 15px; font-size:14.5px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .cloud, .zone.visited .halo, .ripple, .bell-btn.ring svg, .panel, .lamp.on, .taiji::before, .bead-btn.tick, .bfly, .bf-wing-l, .bf-wing-r, .bf-glow, .bgm-btn[aria-pressed="true"] .bgm-ico{animation:none !important}
+  .bfly{left:6%; top:17%; opacity:.9}
+  .sheet, #orb, #scene svg *, .pano img, .bead-arc{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="seal jin" role="img" aria-label="진괘 옥경대" data-en-aria="Zhen trigram seal of Okgyeongdae">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect x="8" y="10.4" width="10.4" height="4.8" rx="1.5"/>
+        <rect x="21.6" y="10.4" width="10.4" height="4.8" rx="1.5"/>
+        <rect x="8" y="17.6" width="10.4" height="4.8" rx="1.5"/>
+        <rect x="21.6" y="17.6" width="10.4" height="4.8" rx="1.5"/>
+        <rect x="8" y="24.8" width="24" height="4.8" rx="1.5"/>
+      </svg>
+    </span>
+    <div>
+      <h1 data-en="Okgyeongdae">옥경대</h1>
+      <p data-en="A sanctuary of practice &amp; learning · Future Zhen (震 ☳) · 玉京臺">미래 진괘(震 ☳)의 수련·교육 도량 · 玉京臺</p>
+    </div>
+  </div>
+  <div class="top-side">
+    <div class="top-stat" id="topCount">명상 0회 · 호흡 0바퀴</div>
+    <button type="button" class="lang-btn" id="langBtn" data-lang="ko" aria-label="언어 전환 — Switch to English">
+      <span class="lang-track" aria-hidden="true"><span class="lt-ko">KO</span><span class="lt-en">EN</span></span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 1. 산사 ================= -->
+  <section id="panel-sansa" class="panel" role="tabpanel" aria-labelledby="tab-sansa" tabindex="0">
+    <div class="grid-2 grid-sansa">
+      <figure class="pano" id="pano" aria-label="장남 진브라더가 그린 옥경대 달빛 화보. 좌우로 밀어 시선을 옮겨 볼 수 있습니다." data-en-aria="Moonlit panorama of Okgyeongdae by Jin Brother, the eldest son. Slide left and right to shift your view.">
+        <img id="panoImg" src="okgyeongdae-jin.jpg" alt="보름달과 황금 천문 고리가 펼쳐진 밤하늘 아래, 구름 바다 위에 떠 있는 백옥 팔각 누각 옥경대. 누각 지붕으로 우레(震)의 번개 빛줄기가 내리꽂고, 구름다리 돌계단이 아래로 이어진다." data-en-alt="The white-jade octagonal pavilion Okgyeongdae floating above a sea of clouds, beneath a full moon and a golden astral ring, with a streak of Zhen thunder striking its roof and a cloud-bridge stone stairway winding down." draggable="false">
+        <span class="bfly" id="sapalBfly" aria-hidden="true" data-butterfly="사팔나비">
+          <span class="bf-glow"></span>
+          <svg viewBox="0 0 64 58" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="bfWingG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3A2A18"/>
+                <stop offset=".55" stop-color="#22170D"/>
+                <stop offset="1" stop-color="#120C07"/>
+              </linearGradient>
+              <radialGradient id="bfGold" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#FBE7AE"/>
+                <stop offset=".55" stop-color="#F2D180"/>
+                <stop offset="1" stop-color="#B8893A"/>
+              </radialGradient>
+            </defs>
+            <g class="bf-wing bf-wing-l">
+              <path d="M32 27 C25 12 12 4 5 9 C0 13 3 22 12 27 C18 30 26 30 32 30 Z" fill="url(#bfWingG)" stroke="#D9B46A" stroke-width=".95" stroke-opacity=".72" stroke-linejoin="round"/>
+              <path d="M32 30 C22 30 11 36 9 44 C8 51 16 54 23 50 C28 47 31 41 32 36 Z" fill="url(#bfWingG)" stroke="#D9B46A" stroke-width=".95" stroke-opacity=".72" stroke-linejoin="round"/>
+              <path d="M31 28 C24 20 15 14 9 13 M31 31 C23 34 15 39 12 45" fill="none" stroke="#C89A46" stroke-width=".6" stroke-opacity=".55" stroke-linecap="round"/>
+              <g class="bf-eye bf-eye-l" data-side="left"><circle cx="19" cy="14.5" r="4.6" fill="#0D0905" stroke="url(#bfGold)" stroke-width="1.5"/><circle cx="19" cy="14.5" r="2.5" fill="#8B6A3B"/><circle cx="19" cy="14.5" r="1.05" fill="#FBE7AE"/></g>
+              <g class="bf-eye bf-eye-l" data-side="left"><circle cx="9.6" cy="17.2" r="3.5" fill="#0D0905" stroke="url(#bfGold)" stroke-width="1.35"/><circle cx="9.6" cy="17.2" r="1.8" fill="#8B6A3B"/><circle cx="9.6" cy="17.2" r=".75" fill="#FBE7AE"/></g>
+              <g class="bf-eye bf-eye-l" data-side="left"><circle cx="18.2" cy="39.4" r="3.9" fill="#0D0905" stroke="url(#bfGold)" stroke-width="1.4"/><circle cx="18.2" cy="39.4" r="2.05" fill="#8B6A3B"/><circle cx="18.2" cy="39.4" r=".85" fill="#FBE7AE"/></g>
+              <g class="bf-eye bf-eye-l" data-side="left"><circle cx="12.6" cy="46.4" r="2.5" fill="#0D0905" stroke="url(#bfGold)" stroke-width="1.2"/><circle cx="12.6" cy="46.4" r="1.25" fill="#8B6A3B"/><circle cx="12.6" cy="46.4" r=".55" fill="#FBE7AE"/></g>
+            </g>
+            <g class="bf-wing bf-wing-r">
+              <path d="M32 27 C39 12 52 4 59 9 C64 13 61 22 52 27 C46 30 38 30 32 30 Z" fill="url(#bfWingG)" stroke="#D9B46A" stroke-width=".95" stroke-opacity=".72" stroke-linejoin="round"/>
+              <path d="M32 30 C42 30 53 36 55 44 C56 51 48 54 41 50 C36 47 33 41 32 36 Z" fill="url(#bfWingG)" stroke="#D9B46A" stroke-width=".95" stroke-opacity=".72" stroke-linejoin="round"/>
+              <path d="M33 28 C40 20 49 14 55 13 M33 31 C41 34 49 39 52 45" fill="none" stroke="#C89A46" stroke-width=".6" stroke-opacity=".55" stroke-linecap="round"/>
+              <g class="bf-eye bf-eye-r" data-side="right"><circle cx="45" cy="14.5" r="4.6" fill="#0D0905" stroke="url(#bfGold)" stroke-width="1.5"/><circle cx="45" cy="14.5" r="2.5" fill="#8B6A3B"/><circle cx="45" cy="14.5" r="1.05" fill="#FBE7AE"/></g>
+              <g class="bf-eye bf-eye-r" data-side="right"><circle cx="54.4" cy="17.2" r="3.5" fill="#0D0905" stroke="url(#bfGold)" stroke-width="1.35"/><circle cx="54.4" cy="17.2" r="1.8" fill="#8B6A3B"/><circle cx="54.4" cy="17.2" r=".75" fill="#FBE7AE"/></g>
+              <g class="bf-eye bf-eye-r" data-side="right"><circle cx="45.8" cy="39.4" r="3.9" fill="#0D0905" stroke="url(#bfGold)" stroke-width="1.4"/><circle cx="45.8" cy="39.4" r="2.05" fill="#8B6A3B"/><circle cx="45.8" cy="39.4" r=".85" fill="#FBE7AE"/></g>
+              <g class="bf-eye bf-eye-r" data-side="right"><circle cx="51.4" cy="46.4" r="2.5" fill="#0D0905" stroke="url(#bfGold)" stroke-width="1.2"/><circle cx="51.4" cy="46.4" r="1.25" fill="#8B6A3B"/><circle cx="51.4" cy="46.4" r=".55" fill="#FBE7AE"/></g>
+            </g>
+            <ellipse cx="32" cy="37" rx="2.1" ry="9.5" fill="#1D140B" stroke="#E0B95F" stroke-width=".9"/>
+            <circle cx="32" cy="25.5" r="2.5" fill="#1D140B" stroke="#E0B95F" stroke-width=".9"/>
+            <path d="M31 24 C28 18 25 14 22 12 M33 24 C36 18 39 14 42 12" fill="none" stroke="#F2D180" stroke-width=".9" stroke-linecap="round"/>
+            <circle cx="22" cy="12" r="1" fill="#F2D180"/>
+            <circle cx="42" cy="12" r="1" fill="#F2D180"/>
+          </svg>
+        </span>
+        <button type="button" class="bgm-btn" id="bgmBtn" aria-pressed="false" aria-label="배경음 켜기">
+          <span class="bgm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 17.2V6.4l9-2v10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="17.4" r="2.3" fill="currentColor"/><circle cx="15.8" cy="15" r="2.3" fill="currentColor"/></svg></span>
+          <span class="bgm-word" data-en="BGM">배경음</span>
+          <span class="bgm-state" id="bgmState" aria-hidden="true">OFF</span>
+        </button>
+        <figcaption class="pano-cap">
+          <span class="pano-tag" data-en="Jin Brother Academy · 震 ☳ · Heaven's view">진브라더 아카데미 · 震 ☳ · 하늘의 시선</span>
+          <span class="pano-line">昊天金闕 · 皓月朗朗</span>
+          <span class="pano-gloss">Golden Gate of Heaven · Radiant Moon</span>
+        </figcaption>
+        <span class="pano-hint" aria-hidden="true" data-en="← Drag to look around →">← 밀어서 둘러보기 →</span>
+      </figure>
+
+      <!-- v1.3 원탭 전각 회랑 바 — 히어로 바로 아래, 옥경대 밖 다섯 전각으로 한 번에 -->
+      <nav class="card qx-bar" id="qxBar" aria-label="전각 회랑 바로가기 — 포털과 다른 전각으로 바로 이동" data-en-aria="Pavilion Corridor quick links — jump straight to the portal and each hall">
+        <div class="qx-head">
+          <span class="qx-title"><span class="qx-lant" aria-hidden="true">🏮</span><span data-en="Pavilion Corridor">전각 회랑</span></span>
+          <span class="qx-hint" aria-hidden="true" data-en="Swipe →">옆으로 밀어 보기 →</span>
+        </div>
+        <div class="qx-scroll">
+          <a class="qx-chip" href="/"><span class="qx-ico" aria-hidden="true">🏠</span><span class="qx-name" data-en="Portal">포털</span><span class="qx-arrow" aria-hidden="true">→</span></a>
+          <a class="qx-chip" href="/ess/"><span class="qx-ico" aria-hidden="true">📚</span><span class="qx-name" data-en="ESS Study">ESS 공부방</span><span class="qx-arrow" aria-hidden="true">→</span></a>
+          <a class="qx-chip" href="/puzzle/"><span class="qx-ico" aria-hidden="true">🦋</span><span class="qx-name" data-en="Seojeopdo Puzzle">서접도 퍼즐</span><span class="qx-arrow" aria-hidden="true">→</span></a>
+          <a class="qx-chip" href="/sapalnabi/"><span class="qx-ico" aria-hidden="true">🦋</span><span class="qx-name" data-en="Sapalnabi Lab">사팔나비 Lab</span><span class="qx-arrow" aria-hidden="true">→</span></a>
+          <a class="qx-chip" href="/saju/"><span class="qx-ico" aria-hidden="true">🎭</span><span class="qx-name" data-en="Yamae Saju">야매사주</span><span class="qx-arrow" aria-hidden="true">→</span></a>
+          <a class="qx-chip" href="https://pickle.com/s/j63SCqvgvjBwubaldwf4eQ" target="_blank" rel="noopener noreferrer"><span class="qx-ico" aria-hidden="true">🌊</span><span class="qx-name" data-en="Gam Sanctuary">감괘 옥경대</span><span class="qx-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+
+      <section class="card scene-card" aria-labelledby="sceneTitle">
+        <div class="scene-head">
+          <h2 class="card-h" id="sceneTitle" data-en="2.5D Map of Okgyeongdae">2.5D 옥경대 배치도</h2>
+          <div class="seg" role="group" aria-label="시간대 고르기" data-en-aria="Choose time of day">
+            <button type="button" data-timebtn="dawn" aria-pressed="false" data-en="Dawn 曉">새벽 曉</button>
+            <button type="button" data-timebtn="day" aria-pressed="false" data-en="Noon 晝">한낮 晝</button>
+            <button type="button" data-timebtn="night" aria-pressed="true" data-en="Moon 夜">달빛 夜</button>
+          </div>
+        </div>
+
+        <div class="scene" id="scene" data-time="night">
+          <svg viewBox="0 0 400 360" role="img" aria-label="옥경대 2.5D 배치도. 진괘(震 ☳) 현판을 단 백옥 팔각 누각, 삼재 계단 터, 천문 고리 마루, 구름 솔숲, 맑은 시내 정자 다섯 구역에 번호가 붙어 있습니다." data-en-aria="2.5D map of Okgyeongdae. Five numbered zones: the white-jade octagonal pavilion with its Zhen (震 ☳) plaque, the Stairway of the Three Powers, the Astral Ring Deck, the Cloud Pine Forest, and the Clear Stream Pavilion.">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--sky-1)"/>
+                <stop offset=".58" style="stop-color:var(--sky-2)"/>
+                <stop offset="1" style="stop-color:var(--sky-3)"/>
+              </linearGradient>
+              <radialGradient id="orbGlow">
+                <stop offset="0" style="stop-color:var(--orb); stop-opacity:.5"/>
+                <stop offset="1" style="stop-color:var(--orb); stop-opacity:0"/>
+              </radialGradient>
+              <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--roof-1)"/>
+                <stop offset="1" style="stop-color:var(--roof-2)"/>
+              </linearGradient>
+              <linearGradient id="terraGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--top-1)"/>
+                <stop offset="1" style="stop-color:var(--top-2)"/>
+              </linearGradient>
+              <linearGradient id="wetGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" style="stop-color:var(--water-1)"/>
+                <stop offset="1" style="stop-color:var(--water-2)"/>
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="400" height="360" fill="url(#skyGrad)"/>
+
+            <!-- 별 -->
+            <g class="stars">
+              <circle cx="12" cy="10" r="1.2" fill="#EAF2FF"/>
+              <circle cx="36" cy="26" r="0.9" fill="#EAF2FF" fill-opacity=".7"/>
+              <circle cx="58" cy="12" r="1.4" fill="#EAF2FF"/>
+              <circle cx="84" cy="34" r="0.9" fill="#EAF2FF" fill-opacity=".7"/>
+              <circle cx="110" cy="16" r="1.2" fill="#EAF2FF"/>
+              <circle cx="132" cy="44" r="0.8" fill="#EAF2FF" fill-opacity=".6"/>
+              <circle cx="150" cy="10" r="1.3" fill="#EAF2FF"/>
+              <circle cx="22" cy="64" r="0.9" fill="#EAF2FF" fill-opacity=".7"/>
+              <circle cx="46" cy="82" r="0.8" fill="#EAF2FF" fill-opacity=".55"/>
+              <circle cx="70" cy="52" r="1.1" fill="#EAF2FF" fill-opacity=".85"/>
+              <circle cx="96" cy="88" r="0.7" fill="#EAF2FF" fill-opacity=".5"/>
+              <circle cx="120" cy="70" r="0.9" fill="#EAF2FF" fill-opacity=".7"/>
+              <circle cx="16" cy="118" r="0.8" fill="#EAF2FF" fill-opacity=".5"/>
+              <circle cx="126" cy="104" r="0.8" fill="#EAF2FF" fill-opacity=".55"/>
+              <circle cx="232" cy="24" r="1.1" fill="#EAF2FF" fill-opacity=".85"/>
+              <circle cx="248" cy="10" r="0.8" fill="#EAF2FF" fill-opacity=".6"/>
+              <circle cx="262" cy="40" r="0.9" fill="#EAF2FF" fill-opacity=".7"/>
+              <circle cx="228" cy="52" r="0.7" fill="#EAF2FF" fill-opacity=".55"/>
+              <circle cx="390" cy="20" r="1.1" fill="#EAF2FF" fill-opacity=".8"/>
+              <circle cx="376" cy="48" r="0.8" fill="#EAF2FF" fill-opacity=".55"/>
+              <circle cx="388" cy="86" r="0.8" fill="#EAF2FF" fill-opacity=".55"/>
+              <circle cx="20" cy="150" r="0.8" fill="#EAF2FF" fill-opacity=".5"/>
+              <circle cx="64" cy="130" r="0.7" fill="#EAF2FF" fill-opacity=".45"/>
+              <circle cx="110" cy="136" r="0.8" fill="#EAF2FF" fill-opacity=".5"/>
+              <circle cx="380" cy="152" r="0.7" fill="#EAF2FF" fill-opacity=".45"/>
+              <circle cx="350" cy="26" r="0.9" fill="#EAF2FF" fill-opacity=".65"/>
+            </g>
+
+            <!-- 천문 고리 (구역 3) -->
+            <g class="rings">
+              <circle cx="300" cy="72" r="86" fill="none" class="s-gold" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 6"/>
+              <circle cx="300" cy="72" r="64" fill="none" class="s-gold" stroke-opacity=".55" stroke-width="1.2"/>
+              <circle cx="300" cy="72" r="48" fill="none" class="s-gold" stroke-opacity=".8" stroke-width="1.4"/>
+              <circle cx="300" cy="72" r="64" fill="none" class="s-gold" stroke-opacity=".6" stroke-width="3.2" stroke-dasharray="0.5 20" stroke-linecap="round"/>
+              <circle cx="236" cy="72" r="3" class="f-gold"/>
+              <circle cx="364" cy="72" r="3" class="f-gold"/>
+              <circle cx="300" cy="8" r="2.6" class="f-gold" opacity=".85"/>
+              <line x1="300" y1="0" x2="300" y2="150" class="s-gold" stroke-opacity=".18" stroke-width="1"/>
+              <line x1="212" y1="72" x2="392" y2="72" class="s-gold" stroke-opacity=".18" stroke-width="1"/>
+            </g>
+
+            <!-- 해 · 달 -->
+            <g id="orb" transform="translate(300 70)">
+              <circle r="46" fill="url(#orbGlow)"/>
+              <g class="rays">
+                <circle r="27" fill="none" class="s-orb" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="3 6"/>
+                <line x1="0" y1="-36" x2="0" y2="-30" class="s-orb" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="0" y1="30" x2="0" y2="36" class="s-orb" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="-36" y1="0" x2="-30" y2="0" class="s-orb" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="30" y1="0" x2="36" y2="0" class="s-orb" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <circle r="17" class="f-orb"/>
+              <g class="crater">
+                <circle cx="-5" cy="-4" r="3.4" fill="#8FA3C8" opacity=".45"/>
+                <circle cx="5" cy="3" r="2.4" fill="#8FA3C8" opacity=".4"/>
+                <circle cx="-2" cy="7" r="1.6" fill="#8FA3C8" opacity=".35"/>
+              </g>
+            </g>
+
+            <!-- 먼 산 -->
+            <path d="M 250 250 L 285 206 L 315 232 L 350 188 L 400 238 L 400 360 L 250 360 Z" class="f-mtn" opacity=".55"/>
+            <path d="M 330 360 L 368 252 L 400 300 L 400 360 Z" class="f-mtn2" opacity=".85"/>
+            <path d="M 0 360 L 0 292 L 34 268 L 72 300 L 108 274 L 140 320 L 140 360 Z" class="f-mtn" opacity=".7"/>
+
+            <!-- 구름 -->
+            <g class="clouds">
+              <g class="cloud c1"><ellipse cx="64" cy="216" rx="46" ry="12" class="f-cloud"/><ellipse cx="94" cy="209" rx="28" ry="10" class="f-cloud"/></g>
+              <g class="cloud c2"><ellipse cx="318" cy="240" rx="52" ry="13" class="f-cloud"/><ellipse cx="290" cy="234" rx="30" ry="10" class="f-cloud"/></g>
+              <g class="cloud c3"><ellipse cx="150" cy="340" rx="70" ry="15" class="f-cloud"/><ellipse cx="252" cy="346" rx="60" ry="13" class="f-cloud"/></g>
+              <g class="cloud c4"><ellipse cx="28" cy="122" rx="34" ry="9" class="f-cloud"/><ellipse cx="50" cy="116" rx="20" ry="7" class="f-cloud"/></g>
+            </g>
+
+            <!-- 떠 있는 백옥 섬 (기단) -->
+            <g class="island">
+              <path d="M 96 238 L 150 268 L 182 302 L 214 270 L 264 234 L 228 294 L 190 320 L 150 302 Z" class="f-side2" opacity=".92"/>
+              <polygon points="62,206 180,260 180,281 62,227" class="f-side1"/>
+              <polygon points="298,206 180,260 180,281 298,227" class="f-side2"/>
+              <polygon points="180,152 298,206 180,260 62,206" class="f-top"/>
+              <polygon points="180,152 298,206 180,260 62,206" fill="none" class="s-gold" stroke-opacity=".45" stroke-width="1.2" stroke-linejoin="round"/>
+              <polygon points="180,166 274,206 180,246 86,206" fill="none" class="s-gold" stroke-opacity=".28" stroke-width="1" stroke-dasharray="3 4"/>
+              <!-- 난간 -->
+              <line x1="68" y1="197" x2="176" y2="247" class="s-pillar" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="68" y1="197" x2="68" y2="206" class="s-pillar" stroke-width="2"/>
+              <line x1="95" y1="209" x2="95" y2="218" class="s-pillar" stroke-width="2"/>
+              <line x1="122" y1="221" x2="122" y2="230" class="s-pillar" stroke-width="2"/>
+              <line x1="149" y1="233" x2="149" y2="242" class="s-pillar" stroke-width="2"/>
+              <line x1="176" y1="246" x2="176" y2="254" class="s-pillar" stroke-width="2"/>
+              <line x1="184" y1="247" x2="296" y2="197" class="s-pillar" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="184" y1="247" x2="184" y2="256" class="s-pillar" stroke-width="2"/>
+              <line x1="211" y1="235" x2="211" y2="244" class="s-pillar" stroke-width="2"/>
+              <line x1="238" y1="223" x2="238" y2="232" class="s-pillar" stroke-width="2"/>
+              <line x1="265" y1="211" x2="265" y2="220" class="s-pillar" stroke-width="2"/>
+              <line x1="292" y1="200" x2="292" y2="208" class="s-pillar" stroke-width="2"/>
+            </g>
+
+            <!-- 구역 1 · 백옥 팔각 누각 -->
+            <g class="hall">
+              <polygon points="96,196 122,184 178,184 204,196 178,208 122,208" class="f-top2" stroke="none"/>
+              <polygon points="96,196 122,208 178,208 204,196 204,204 178,216 122,216 96,204" class="f-side1"/>
+              <rect x="108" y="164" width="5" height="36" class="f-pillar"/>
+              <rect x="131" y="162" width="5" height="38" class="f-pillar"/>
+              <rect x="161" y="162" width="5" height="38" class="f-pillar"/>
+              <rect x="186" y="164" width="5" height="36" class="f-pillar"/>
+              <rect x="116" y="172" width="70" height="28" class="f-window" opacity=".32"/>
+              <rect x="141" y="176" width="14" height="24" rx="7" class="f-window" opacity=".85"/>
+              <path d="M 88 168 Q 96 162 106 160 L 128 148 Q 150 138 172 148 L 194 160 Q 204 162 212 168 Q 190 175 150 175 Q 110 175 88 168 Z" class="f-roof s-roofline" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M 88 168 q -6 -4 -8 -10 M 212 168 q 6 -4 8 -10" fill="none" class="s-roofline" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M 116 150 Q 124 144 132 142 L 140 132 Q 150 126 160 132 L 168 142 Q 176 144 184 150 Q 166 155 150 155 Q 134 155 116 150 Z" class="f-roof s-roofline" stroke-width="1.2" stroke-linejoin="round"/>
+              <line x1="150" y1="128" x2="150" y2="112" class="s-roofline" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="150" cy="109" r="3.6" class="f-gold"/>
+              <circle cx="106" cy="168" r="2.4" class="f-gold"/>
+              <circle cx="194" cy="168" r="2.4" class="f-gold"/>
+              <circle cx="120" cy="170" r="1.8" class="f-window"/>
+              <circle cx="180" cy="170" r="1.8" class="f-window"/>
+              <!-- 진괘(震 ☳) 현판 — 흑옥 액자 · 금테 · 위 2효 끊김 · 아래 1효 통 -->
+              <g class="jin-plaque">
+                <title data-en="Zhen (震 ☳) plaque — the two upper lines broken, the lower line unbroken">진괘(震 ☳) 현판 — 위 두 효는 끊어지고, 아래 한 효는 이어져 있다</title>
+                <ellipse cx="150" cy="163.3" rx="26" ry="11" fill="#F2D180" opacity=".13"/>
+                <rect x="130.5" y="154.2" width="39" height="18.2" rx="2.8" fill="#0A1730" stroke="#F2D180" stroke-width="1.3"/>
+                <rect x="132.9" y="156.6" width="34.2" height="13.4" rx="1.5" fill="none" stroke="#F2D180" stroke-width=".55" stroke-opacity=".5"/>
+                <rect x="137.5" y="158.3" width="10.6" height="2.4" rx=".8" fill="#F7DB8C"/>
+                <rect x="151.9" y="158.3" width="10.6" height="2.4" rx=".8" fill="#F7DB8C"/>
+                <rect x="137.5" y="162.1" width="10.6" height="2.4" rx=".8" fill="#F7DB8C"/>
+                <rect x="151.9" y="162.1" width="10.6" height="2.4" rx=".8" fill="#F7DB8C"/>
+                <rect x="137.5" y="165.9" width="25" height="2.4" rx=".8" fill="#F7DB8C"/>
+              </g>
+            </g>
+
+            <!-- 구역 2 · 삼재 계단 터 -->
+            <g class="stairs">
+              <rect x="146" y="260" width="68" height="7" rx="1.5" class="f-stair"/>
+              <rect x="146" y="266" width="68" height="3" class="f-stair2"/>
+              <rect x="141" y="270" width="78" height="7" rx="1.5" class="f-stair"/>
+              <rect x="141" y="276" width="78" height="3" class="f-stair2"/>
+              <rect x="136" y="280" width="88" height="7" rx="1.5" class="f-stair"/>
+              <rect x="136" y="286" width="88" height="3" class="f-stair2"/>
+              <rect x="131" y="290" width="98" height="7" rx="1.5" class="f-stair"/>
+              <rect x="131" y="296" width="98" height="3" class="f-stair2"/>
+              <polygon points="180,296 244,318 180,340 116,318" class="f-top2"/>
+              <polygon points="180,296 244,318 180,340 116,318" fill="none" class="s-gold" stroke-opacity=".4" stroke-width="1"/>
+              <polygon points="116,318 180,340 180,347 116,325" class="f-side1"/>
+              <polygon points="244,318 180,340 180,347 244,325" class="f-side2"/>
+            </g>
+
+            <!-- 구역 4 · 구름 솔숲 -->
+            <g class="forest">
+              <path d="M 0 360 L 0 326 Q 26 300 56 304 Q 84 306 104 330 Q 118 342 124 360 Z" class="f-mtn2" opacity=".92"/>
+              <g class="f-pine">
+                <polygon points="30,318 42,296 54,318"/><polygon points="32,308 42,288 52,308"/><polygon points="35,298 42,280 49,298"/>
+                <polygon points="58,330 70,308 82,330"/><polygon points="60,320 70,300 80,320"/><polygon points="63,310 70,294 77,310"/>
+                <polygon points="14,330 24,312 34,330"/><polygon points="16,321 24,305 32,321"/>
+              </g>
+              <ellipse cx="54" cy="340" rx="42" ry="9" class="f-cloud" opacity=".55"/>
+              <ellipse cx="88" cy="350" rx="34" ry="8" class="f-cloud" opacity=".45"/>
+            </g>
+
+            <!-- 구역 5 · 맑은 시내 정자 -->
+            <g class="stream">
+              <path d="M 296 236 C 330 258 312 282 342 300 C 366 314 372 332 398 346" fill="none" class="s-water" stroke-width="10" stroke-linecap="round" opacity=".95"/>
+              <path d="M 296 236 C 330 258 312 282 342 300 C 366 314 372 332 398 346" fill="none" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 14"/>
+              <g class="gazebo">
+                <line x1="334" y1="292" x2="334" y2="312" class="s-pillar" stroke-width="2.4"/>
+                <line x1="352" y1="292" x2="352" y2="312" class="s-pillar" stroke-width="2.4"/>
+                <polygon points="324,294 343,278 362,294" class="f-roof s-roofline" stroke-width="1"/>
+                <line x1="343" y1="278" x2="343" y2="270" class="s-roofline" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="328" y1="314" x2="358" y2="314" class="s-pillar" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- 번호 표 (눌러서 구역 열기 · 최소 44px) -->
+            <g class="zone" data-zone="hall" role="button" tabindex="0" aria-label="첫째 구역, 백옥 팔각 누각, 昊天金闕" data-en-aria="Zone 1, White Jade Octagonal Pavilion, 昊天金闕">
+              <circle class="hit" cx="150" cy="182" r="36"/>
+              <circle class="halo" cx="150" cy="192" r="16"/>
+              <circle class="dot" cx="150" cy="192" r="11"/>
+              <text class="num" x="150" y="196">1</text>
+            </g>
+            <g class="zone" data-zone="ring" role="button" tabindex="0" aria-label="셋째 구역, 천문 고리 마루, 皓月朗朗" data-en-aria="Zone 3, Astral Ring Deck, 皓月朗朗">
+              <circle class="hit" cx="352" cy="116" r="26"/>
+              <circle class="halo" cx="352" cy="116" r="16"/>
+              <circle class="dot" cx="352" cy="116" r="11"/>
+              <text class="num" x="352" y="120">3</text>
+            </g>
+            <g class="zone" data-zone="stairs" role="button" tabindex="0" aria-label="둘째 구역, 삼재 계단 터, 三才俱得" data-en-aria="Zone 2, Stairway of the Three Powers, 三才俱得">
+              <circle class="hit" cx="180" cy="318" r="28"/>
+              <circle class="halo" cx="180" cy="318" r="16"/>
+              <circle class="dot" cx="180" cy="318" r="11"/>
+              <text class="num" x="180" y="322">2</text>
+            </g>
+            <g class="zone" data-zone="forest" role="button" tabindex="0" aria-label="넷째 구역, 구름 솔숲, 萬壑千峯" data-en-aria="Zone 4, Cloud Pine Forest, 萬壑千峯">
+              <circle class="hit" cx="48" cy="306" r="28"/>
+              <circle class="halo" cx="48" cy="306" r="16"/>
+              <circle class="dot" cx="48" cy="306" r="11"/>
+              <text class="num" x="48" y="310">4</text>
+            </g>
+            <g class="zone" data-zone="stream" role="button" tabindex="0" aria-label="다섯째 구역, 맑은 시내 정자, 淸流臨所" data-en-aria="Zone 5, Clear Stream Pavilion, 淸流臨所">
+              <circle class="hit" cx="364" cy="322" r="26"/>
+              <circle class="halo" cx="364" cy="322" r="16"/>
+              <circle class="dot" cx="364" cy="322" r="11"/>
+              <text class="num" x="364" y="326">5</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="zone-chips" role="group" aria-label="구역 고르기" data-en-aria="Choose a zone">
+          <button type="button" class="zchip" data-zone="hall"><i>1</i><span data-en="White Jade Octagonal Pavilion">백옥 팔각 누각</span></button>
+          <button type="button" class="zchip" data-zone="stairs"><i>2</i><span data-en="Stairway of the Three Powers">삼재 계단 터</span></button>
+          <button type="button" class="zchip" data-zone="ring"><i>3</i><span data-en="Astral Ring Deck">천문 고리 마루</span></button>
+          <button type="button" class="zchip" data-zone="forest"><i>4</i><span data-en="Cloud Pine Forest">구름 솔숲</span></button>
+          <button type="button" class="zchip" data-zone="stream"><i>5</i><span data-en="Clear Stream Pavilion">맑은 시내 정자</span></button>
+        </div>
+        <p class="zone-seen" id="zoneSeen">둘러본 곳 0 / 5</p>
+      </section>
+
+      <article class="card oui">
+        <p class="oui-label" data-en="Ch. 10 On Ordering the Realm ↔ Ch. 13 On Contentment &amp; Self-Cultivation">제10장 治國章 ↔ 제13장 安分修身章</p>
+        <p class="oui-hanja">莫如其無爲而化矣리라</p>
+        <p class="oui-read ko-read">막여기무위이화의</p>
+        <p class="oui-mean" data-en="Ch. 10 closes, “Do not force it — and it transforms of itself”; Ch. 13 closes, “One knows not why — yet so it comes to be.” The same closing words thread both chapters on one line.">제10장은 “억지 쓰지 않아도 저절로 화하리라”로, 제13장은 “그 까닭을 알지 못하나 저절로 그렇게 되느니라”로 맺는다. 같은 마침말이 두 장을 한 줄로 꿰뚫는다.</p>
+      </article>
+    </div>
+
+    <!-- v1.2 전각 회랑 — 옥경대 밖 다섯 전각으로 이어지는 정적 링크 (공식 스토어 공개 링크만) -->
+    <section class="card corridor" id="corridor" tabindex="-1" aria-labelledby="corridorTitle">
+      <div class="corridor-head">
+        <h2 class="card-h corridor-title" id="corridorTitle"><span class="corridor-lant" aria-hidden="true">🏮</span><span data-en="Pavilion Corridor">전각 회랑</span></h2>
+        <span class="corridor-head-r">
+          <a class="corridor-count corridor-home" href="/">🏠 <span data-en="Portal">포털</span></a>
+          <span class="corridor-count" data-en="5 halls">5곳</span>
+        </span>
+      </div>
+      <p class="corridor-sub" data-en="Five halls that continue the path beyond Okgyeongdae — tap a hall to open it right away.">옥경대를 지나 이어지는 다섯 전각 — 전각을 누르면 바로 열립니다.</p>
+      <div class="corridor-list">
+        <a class="corridor-card" href="/ess/">
+          <span class="corridor-hall" data-en="Library · ESS Study">장경각 · 서재</span>
+          <span class="corridor-row">
+            <span class="corridor-ico" aria-hidden="true">📚</span>
+            <span class="corridor-name" data-en="ESS Study">ESS 공부방</span>
+            <span class="corridor-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="corridor-desc" data-en="Sajasohak, Cheonbojingyeong, 81 Subjects &amp; Gu-gung">사자소학 · 천보진경 · 81과목 · 서접도 구궁팔괘</span>
+        </a>
+        <a class="corridor-card" href="/puzzle/">
+          <span class="corridor-hall" data-en="Puzzle Hall · Seojeopdo">퍼즐관</span>
+          <span class="corridor-row">
+            <span class="corridor-ico" aria-hidden="true">🦋</span>
+            <span class="corridor-name" data-en="Seojeopdo Magic Square Puzzle">서접도 마방진 퍼즐</span>
+            <span class="corridor-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="corridor-desc" data-en="3×3 magic square puzzle inspired by the 4-4 butterfly">마산 합포만 사팔나비 · 3×3 마방진 합 18</span>
+        </a>
+        <a class="corridor-card" href="/sapalnabi/">
+          <span class="corridor-hall" data-en="Topology Lab · 4-8 Butterfly">위상 실험실</span>
+          <span class="corridor-row">
+            <span class="corridor-ico" aria-hidden="true">🦋</span>
+            <span class="corridor-name" data-en="4-8 Butterfly Topology Lab">사팔나비 · 서접도 위상 Lab</span>
+            <span class="corridor-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="corridor-desc" data-en="1·2·4·8 numbers, quaternions, D₄ symmetry &amp; torus">자정유 실 복사팔 · 1·2·4·8 사원수 · D₄ 대칭 · 토러스</span>
+        </a>
+        <a class="corridor-card" href="/saju/">
+          <span class="corridor-hall" data-en="Pavilion · Saju &amp; Destiny">별당 · 역학관</span>
+          <span class="corridor-row">
+            <span class="corridor-ico" aria-hidden="true">🎭</span>
+            <span class="corridor-name" data-en="Yamae Saju">야매사주</span>
+            <span class="corridor-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="corridor-desc" data-en="2027 Tojeong 144 hexagrams, Four Pillars &amp; daily pillar">2027 토정비결 144괘 · 자평명리 · 60갑자 일주 · 오늘의 일진</span>
+        </a>
+        <a class="corridor-card" href="https://pickle.com/s/j63SCqvgvjBwubaldwf4eQ" target="_blank" rel="noopener noreferrer">
+          <span class="corridor-hall" data-en="Sister Sanctuary · Gam (坎 ☵)">형제 도량 · 바다</span>
+          <span class="corridor-row">
+            <span class="corridor-ico" aria-hidden="true">🌊</span>
+            <span class="corridor-name" data-en="Gam (坎 ☵) Digital Sanctuary">옥경대 · 감괘 디지털 산사</span>
+            <span class="corridor-arrow" aria-hidden="true">↗</span>
+          </span>
+          <span class="corridor-desc" data-en="Moonlit sea gate, incense &amp; Cheonbojingyeong hall">坎 ☵ · 밤바다 산문 · 향/연등 · 《천보진경》 장경각</span>
+        </a>
+      </div>
+      <p class="corridor-note" data-en="Halls in the portal open right away; the Gam (坎 ☵) sanctuary opens in a new tab through its public mini-app store link.">포털 안 전각들은 바로 열리며, 감괘 옥경대는 미니앱 스토어 공개 링크로 새 탭에서 열립니다.</p>
+    </section>
+  </section>
+
+  <!-- ================= 2. 수련 ================= -->
+  <section id="panel-suryeon" class="panel" role="tabpanel" aria-labelledby="tab-suryeon" tabindex="0" hidden>
+    <div class="stats-row">
+      <div class="stat-box"><b id="stMed">0</b><span data-en="Meditation">명상 회</span></div>
+      <div class="stat-box"><b id="stMin">0</b><span data-en="Minutes">명상 분</span></div>
+      <div class="stat-box"><b id="stBreath">0</b><span data-en="Breaths">호흡 바퀴</span></div>
+      <div class="stat-box"><b id="stBell">0</b><span data-en="Bells">종 울림</span></div>
+    </div>
+
+    <!-- 팔성(八性) 등불 제단 — 가운데 태극 자리는 비워 둔다 -->
+    <article class="card" id="lanternCard" aria-labelledby="lanternTitle">
+      <div class="altar-head">
+        <h2 class="card-h" id="lanternTitle" style="margin:0" data-en="Altar of the Eight Lanterns">팔성(八性) 등불 제단</h2>
+        <p class="altar-count"><span data-en="Lit today">오늘 켠 등불</span> <b id="lanternCount">0</b> / 8</p>
+      </div>
+      <p class="card-sub" style="margin:6px 0 2px" data-en="Light the eight lanterns of the eight virtues, one by one, and leave the Taiji seat at the centre quietly empty.">여덟 성품의 등불을 하나씩 밝히고, 가운데 태극 자리는 고요히 비워 둡니다.</p>
+      <div class="altar" id="altar">
+        <svg class="altar-svg" viewBox="0 0 300 300" aria-hidden="true">
+          <circle class="altar-track" cx="150" cy="150" r="114"/>
+          <circle class="altar-orbit" cx="150" cy="150" r="114"/>
+          <circle class="altar-track" cx="150" cy="150" r="84" opacity=".55"/>
+        </svg>
+      </div>
+      <p class="vow-h" data-en="Today's heart to light">오늘 밝히는 마음</p>
+      <div class="vow-grid" id="vowGrid" role="group" aria-label="오늘 밝히는 마음 고르기" data-en-aria="Choose today's heart to light"></div>
+      <p class="vow-line" id="vowLine" aria-live="polite"></p>
+      <div class="altar-foot">
+        <button type="button" class="chip" id="lanternAllOff" data-en="Extinguish all">모두 끄기</button>
+      </div>
+    </article>
+
+    <!-- 손가락 염주 카운터 — 10성 / 108 -->
+    <article class="card" id="beadCard" aria-labelledby="beadTitle">
+      <div class="bead-top">
+        <div>
+          <h2 class="card-h" id="beadTitle" data-en="Finger Mala Counter">손가락 염주 카운터</h2>
+          <p class="card-sub" data-en="Each bead you roll fills the arc with a clear tap — Ten Stars for the ten star seats, or 108 for a quiet round of breath.">한 알 넘길 때마다 맑은 소리와 함께 진행 호가 차오릅니다. 별 열 자리를 세는 10성, 또는 조용히 108알을 굴리는 108 모드.</p>
+        </div>
+        <div class="seg bead-modes" role="group" aria-label="염주 모드" data-en-aria="Mala mode">
+          <button type="button" data-beadmode="10" aria-pressed="true" data-en="Ten Stars">10성</button>
+          <button type="button" data-beadmode="108" aria-pressed="false" data-en="108">108</button>
+        </div>
+      </div>
+      <div class="bead-stage">
+        <svg class="bead-svg" id="beadSvg" viewBox="0 0 240 240" aria-hidden="true"></svg>
+        <button type="button" class="bead-btn" id="beadBtn" aria-label="염주 한 알 굴리기">
+          <span class="bb-num" id="beadNum">0</span>
+          <span class="bb-den" id="beadDen">/ 10</span>
+        </button>
+      </div>
+      <div class="bead-read" aria-live="polite">
+        <div class="bead-now"><b id="beadStar">비견</b><span id="beadHanja">比肩</span></div>
+        <p id="beadTip"></p>
+      </div>
+      <div class="bead-foot">
+        <div class="bead-stats">
+          <span class="bead-stat"><span class="bs-k" data-en="Bead">구슬</span> <b id="beadCount">0</b> / <b id="beadLimit">10</b></span>
+          <span class="bead-stat"><span class="bs-k" data-en="Completed">완주</span> <b id="beadCycles">0</b><span class="bs-u" data-en=" cycles">바퀴</span></span>
+        </div>
+        <button type="button" class="chip" id="beadReset" data-en="Reset">초기화</button>
+      </div>
+    </article>
+
+    <div class="grid-2">
+      <!-- 경쇠 · 범종 -->
+      <article class="card">
+        <h2 class="card-h" data-en="Singing Bowl · Temple Bell">경쇠 · 범종</h2>
+        <p class="card-sub" data-en="One touch sends out ripples, and the resonance spreads.">한 번 누르면 파동이 퍼지고 공명이 번진다.</p>
+        <div class="bell-stage">
+          <div class="ripples" id="ripples" aria-hidden="true"></div>
+          <button type="button" class="bell-btn" id="bellSinging">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 H40 C40 33 33 40 24 40 C15 40 8 33 8 22 Z"/><line x1="13" y1="30" x2="35" y2="27"/></svg>
+            <span data-en="Singing Bowl">경쇠</span>
+          </button>
+          <button type="button" class="bell-btn big" id="bellTemple">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 C15 6 13 15 13 22 C13 30 9 32 8 36 H40 C39 32 35 30 35 22 C35 15 33 6 24 6 Z"/><circle cx="24" cy="41" r="3"/><line x1="24" y1="2" x2="24" y2="6"/></svg>
+            <span data-en="Temple Bell">범종</span>
+          </button>
+        </div>
+        <p class="tiny" id="audioNote" aria-live="polite"></p>
+      </article>
+
+      <!-- 4-7-8 호흡 -->
+      <article class="card" id="breathCard">
+        <h2 class="card-h" data-en="4-7-8 Breathing">4-7-8 호흡</h2>
+        <p class="card-sub" data-en="Inhale 4 s · Hold 7 s · Exhale 8 s">들이마시기 4초 · 멈춤 7초 · 내쉬기 8초</p>
+        <div class="breath-stage">
+          <div class="orb-wrap">
+            <div class="orb" id="breathOrb">
+              <div class="orb-glow" aria-hidden="true"></div>
+              <svg viewBox="0 0 168 168" class="lotus" aria-hidden="true">
+                <g transform="translate(84 84)">
+                  <ellipse class="petal" cx="0" cy="-46" rx="15" ry="38" transform="rotate(0)"/>
+                  <ellipse class="petal" cx="0" cy="-46" rx="15" ry="38" transform="rotate(45)"/>
+                  <ellipse class="petal" cx="0" cy="-46" rx="15" ry="38" transform="rotate(90)"/>
+                  <ellipse class="petal" cx="0" cy="-46" rx="15" ry="38" transform="rotate(135)"/>
+                  <ellipse class="petal" cx="0" cy="-46" rx="15" ry="38" transform="rotate(180)"/>
+                  <ellipse class="petal" cx="0" cy="-46" rx="15" ry="38" transform="rotate(225)"/>
+                  <ellipse class="petal" cx="0" cy="-46" rx="15" ry="38" transform="rotate(270)"/>
+                  <ellipse class="petal" cx="0" cy="-46" rx="15" ry="38" transform="rotate(315)"/>
+                  <circle r="22" fill="var(--orb-core)" opacity=".92"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="breath-read" aria-hidden="true">
+            <span id="breathPhase">준비</span>
+            <b id="breathSec" class="small">4 · 7 · 8</b>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="breathToggle">시작</button>
+          <button type="button" class="btn" id="breathReset" data-en="Reset">초기화</button>
+        </div>
+        <p class="tiny"><span data-en="Completed rounds">완료한 바퀴</span> <b id="breathDone">0</b> <span data-en="— every full 19-second round adds itself.">— 한 바퀴(19초)를 채우면 저절로 쌓인다.</span></p>
+      </article>
+
+      <!-- 명상 타이머 -->
+      <article class="card timer-card">
+        <h2 class="card-h" data-en="Meditation Timer">명상 타이머</h2>
+        <p class="card-sub" data-en="Fill it to the end and the temple bell sounds; a session and its minutes are added.">끝까지 채우면 범종이 울리고, 명상 한 회와 시간이 쌓인다.</p>
+        <div class="preset-row" role="group" aria-label="명상 시간 고르기" data-en-aria="Choose meditation length">
+          <button type="button" class="chip med-chip" data-min="1" aria-pressed="false" data-en="1 min">1분</button>
+          <button type="button" class="chip med-chip" data-min="3" aria-pressed="true" data-en="3 min">3분</button>
+          <button type="button" class="chip med-chip" data-min="5" aria-pressed="false" data-en="5 min">5분</button>
+          <button type="button" class="chip med-chip" data-min="10" aria-pressed="false" data-en="10 min">10분</button>
+        </div>
+        <div class="timer-stage">
+          <svg viewBox="0 0 160 160" class="timer-ring" aria-hidden="true">
+            <circle cx="80" cy="80" r="70" fill="none" stroke="var(--ring-bg)" stroke-width="6"/>
+            <circle id="timerArc" cx="80" cy="80" r="70" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="439.8" stroke-dashoffset="0" transform="rotate(-90 80 80)"/>
+          </svg>
+          <div class="timer-mid"><b id="timerText">03:00</b><span id="timerState">3분</span></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="timerToggle">시작</button>
+          <button type="button" class="btn" id="timerStop" data-en="Stop">그만두기</button>
+        </div>
+      </article>
+
+      <!-- 성찰 4단계 -->
+      <article class="card span-2">
+        <h2 class="card-h" data-en="Today's One-Line Reflection">오늘의 성찰 한 줄</h2>
+        <p class="card-sub" data-en="Thought · Word · Action, and Reflection (review · repent · revise) — four spaces. Even one line is enough.">생각 · 말과글 · 행동, 그리고 성찰(점검 · 반성 · 수정) 네 칸. 한 칸만 적어도 좋다.</p>
+        <form id="reflectForm" autocomplete="off">
+          <label class="field"><span class="f-no">1</span><span class="f-name" data-en="Thought">생각</span>
+            <input type="text" id="rfThink" maxlength="120" placeholder="오늘 마음에 떠오른 생각 한 줄" data-en-ph="A thought that rose in your mind today"></label>
+          <label class="field"><span class="f-no">2</span><span class="f-name" data-en="Word">말과글</span>
+            <input type="text" id="rfSay" maxlength="120" placeholder="오늘 남긴 말과 글 한 줄" data-en-ph="A word spoken or written today"></label>
+          <label class="field"><span class="f-no">3</span><span class="f-name" data-en="Action">행동</span>
+            <input type="text" id="rfAct" maxlength="120" placeholder="오늘 몸으로 한 일 한 줄" data-en-ph="What you did today with your body"></label>
+          <label class="field"><span class="f-no">4</span><span class="f-name" data-en="Reflection">성찰</span>
+            <input type="text" id="rfReflect" maxlength="120" placeholder="점검 · 반성 · 수정 한 줄" data-en-ph="Review · repent · revise — one line"></label>
+          <button type="submit" class="btn primary wide" id="rfSave" data-en="Leave today's reflection">오늘의 성찰 남기기</button>
+        </form>
+        <h3 class="list-h"><span data-en="Recent entries">최근 기록</span> <span id="rfCount" class="count">0</span></h3>
+        <ul class="ref-list" id="refList"></ul>
+        <p class="empty" id="refEmpty" data-en="No reflections yet. One line is enough — leave your first.">아직 남긴 성찰이 없어요. 한 칸만 적어도 좋으니 첫 줄을 남겨 보세요.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 3. 소리 ================= -->
+  <section id="panel-sori" class="panel" role="tabpanel" aria-labelledby="tab-sori" tabindex="0" hidden>
+    <article class="card trk-card" id="trkCard">
+      <h2 class="card-h" data-en="Meditation Tracks">명상 연주곡</h2>
+      <p class="card-sub" data-en="Warm, gentle instrumental pieces that play from a file — right here, with no internet. Pick one and press play.">부드럽고 따뜻한 명상 연주곡. 인터넷 없이 바로 흐르고, 위쪽 ‘배경음’ 단추로도 한 번에 켜고 끌 수 있습니다.</p>
+      <div class="trk-chips" role="group" aria-label="명상 연주곡 선택" data-en-aria="Choose a meditation track">
+        <button type="button" class="trk-chip" id="trkChipMoonlight" data-track="moonlight" aria-pressed="true">
+          <b data-en="① Moonlight Okgyeongdae">① 달빛 옥경대</b>
+          <span data-en="Gayageum · Daegeum · Singing bowls">가야금 · 대금 · 싱잉볼</span>
+        </button>
+        <button type="button" class="trk-chip" id="trkChipPiano" data-track="piano" aria-pressed="false">
+          <b data-en="② Quiet Sanctuary Piano">② 고요한 산사</b>
+          <span data-en="Felt piano · warm pad">펠트 피아노 · 따뜻한 패드</span>
+        </button>
+      </div>
+      <div class="trk-now">
+        <button type="button" class="trk-play" id="trkPlay" aria-pressed="false" aria-label="명상 연주곡 재생" data-en-aria="Play the meditation track"><span class="ico" id="trkIco" aria-hidden="true">▶</span><span id="trkPlayTxt">재생</span></button>
+        <div class="trk-prog">
+          <div class="trk-bar" aria-hidden="true"><i id="trkBar"></i></div>
+          <span class="trk-time" id="trkTime">0:00 / 0:00</span>
+        </div>
+      </div>
+      <div class="trk-vol">
+        <label for="trkVol" data-en="Volume">음량</label>
+        <input type="range" id="trkVol" min="0" max="100" step="1" value="65" aria-label="명상 연주곡 음량" data-en-aria="Meditation track volume">
+        <output id="trkVolOut" for="trkVol">65%</output>
+      </div>
+      <p class="tiny" id="trkState">지금 고른 곡: 달빛 옥경대 — 재생을 누르면 잔잔하게 흐릅니다.</p>
+      <audio id="bgmAudio" src="bgm-moonlight.mp3" preload="auto" loop playsinline></audio>
+    </article>
+
+    <div class="grid-2">
+      <article class="card">
+        <h2 class="card-h" data-en="Nature Sounds · Optional Mix">자연음 섞기 · 보조</h2>
+        <p class="card-sub" data-en="Synthesized right in your browser, with no internet. Layered softly over the meditation track only when you want.">명상 연주곡 위에 살짝 얹어 쓰는 브라우저 합성 자연음. 필요할 때만 은은하게 곁들여 보세요.</p>
+        <p class="notice" id="audioWarn" hidden data-en="This device cannot make sound. The ripples and practice records still work as usual.">이 기기에서는 소리를 만들 수 없어요. 화면의 파동과 수련 기록은 그대로 동작합니다.</p>
+
+        <div class="ch">
+          <div class="ch-head">
+            <button type="button" class="switch" id="swWater" role="switch" aria-checked="false" aria-label="맑은 시내 켜기"><span class="knob"></span></button>
+            <div class="ch-name"><b data-en="Clear Stream">맑은 시내</b><span data-en="淸流 · softly filtered water and ripples">淸流 · 부드럽게 거른 물소리와 잔물결</span></div>
+            <output class="ch-val" id="vWater" for="volWater">22%</output>
+          </div>
+          <input type="range" id="volWater" min="0" max="100" step="1" value="22" aria-label="맑은 시내 볼륨" data-en-aria="Clear Stream volume">
+        </div>
+
+        <div class="ch">
+          <div class="ch-head">
+            <button type="button" class="switch" id="swWind" role="switch" aria-checked="false" aria-label="솔숲 바람 켜기"><span class="knob"></span></button>
+            <div class="ch-name"><b data-en="Pine Wind">솔숲 바람</b><span data-en="和風蕩蕩 · a slow, low wind">和風蕩蕩 · 낮게 부는 느린 바람</span></div>
+            <output class="ch-val" id="vWind" for="volWind">18%</output>
+          </div>
+          <input type="range" id="volWind" min="0" max="100" step="1" value="18" aria-label="솔숲 바람 볼륨" data-en-aria="Pine Wind volume">
+        </div>
+
+        <div class="ch">
+          <div class="ch-head">
+            <button type="button" class="switch" id="swDrone" role="switch" aria-checked="false" aria-label="오음계 드론 켜기"><span class="knob"></span></button>
+            <div class="ch-name"><b data-en="Pentatonic Drone">오음계 명상 드론</b><span data-en="The chord of five tones — 宮 商 角 徵 羽">宮·商·角·徵·羽 다섯 음의 화음</span></div>
+            <output class="ch-val" id="vDrone" for="volDrone">20%</output>
+          </div>
+          <input type="range" id="volDrone" min="0" max="100" step="1" value="20" aria-label="오음계 드론 볼륨" data-en-aria="Pentatonic Drone volume">
+        </div>
+
+        <div class="ch">
+          <div class="ch-head">
+            <div class="ch-name"><b data-en="Auto Bell">자동 범종</b><span data-en="Softly, once in a while, while sound is on (or during meditation)">소리를 켜 둔 동안(또는 명상 중) 은은하게 한 번씩</span></div>
+          </div>
+          <div class="bellint-row" role="group" aria-label="자동 범종 간격" data-en-aria="Auto bell interval">
+            <button type="button" class="chip" data-bellint="0" aria-pressed="true" data-en="Off">끄기</button>
+            <button type="button" class="chip" data-bellint="30" aria-pressed="false" data-en="30 s">30초</button>
+            <button type="button" class="chip" data-bellint="60" aria-pressed="false" data-en="1 min">1분</button>
+            <button type="button" class="chip" data-bellint="180" aria-pressed="false" data-en="3 min">3분</button>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px">
+          <button type="button" class="btn danger" id="mixStop" data-en="Stop All">전체 정지</button>
+        </div>
+        <p class="tiny" id="mixState">지금 울리는 소리: 없음</p>
+      </article>
+
+      <article class="card">
+        <h2 class="card-h" data-en="Presets">프리셋</h2>
+        <p class="card-sub" data-en="Three moods, mixed and started in one tap.">한 번에 섞어 켜는 세 가지 분위기.</p>
+        <div class="preset-list">
+          <button type="button" class="preset" data-preset="dawn"><b data-en="Dawn Hermitage">새벽 산사</b><span data-en="Clear Stream · Pine Wind · light pentatonic drone">맑은 시내 · 솔숲 바람 · 옅은 오음계</span></button>
+          <button type="button" class="preset" data-preset="moon"><b data-en="Moonlit Meditation">달빛 명상</b><span data-en="Pentatonic drone to the fore · Pine Wind · a thread of stream">오음계 드론 중심 · 솔숲 바람 · 아주 옅은 시내</span></button>
+          <button type="button" class="preset" data-preset="deep"><b data-en="Deep Breath">깊은 숨결</b><span data-en="Pine Wind to the fore · Clear Stream · light pentatonic drone">솔숲 바람 중심 · 맑은 시내 · 옅은 오음계</span></button>
+        </div>
+        <p class="tiny" data-en="4-7-8 breathing and the meditation timer live in the Practice tab. Sound keeps playing as you move between tabs.">4-7-8 호흡과 명상 타이머는 ‘수련’ 탭에 있다. 소리는 탭을 옮겨도 계속 울린다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 4. 전시관 ================= -->
+  <section id="panel-jeonsigwan" class="panel" role="tabpanel" aria-labelledby="tab-jeonsigwan" tabindex="0" hidden>
+    <article class="card expo-intro">
+      <p class="expo-academy" data-en="Future Zhen (震 ☳) Academy — a seat of practice and learning built by Jin Brother, the eldest son">미래 진괘(震 ☳) 아카데미 — 장남 진브라더가 짓는 수련·교육의 자리</p>
+      <p class="expo-lead"><span data-en="One">같은</span> <b>玉京臺</b><span data-en=", two ways of seeing">, 두 시선</span></p>
+      <p class="card-sub" style="margin:0" data-en="Jin Brother, the eldest, looks down from the heavens; Tongchal, the second son, looks up from the sea and the field. Two pictures of one place, drawn with different eyes, hang side by side.">장남 진브라더는 우주·하늘에서 내려다보고, 차남 통찰이는 바다·현장에서 올려다본다. 같은 자리를 서로 다른 눈으로 그린 두 화보를 나란히 건다.</p>
+    </article>
+
+    <div class="grid-2">
+      <!-- 장남 진브라더 (震 ☳ · 우주/하늘 · 9:16 세로 화보) 전시 -->
+      <article class="expo-card card slot-jin">
+        <div class="expo-head">
+          <span class="trigram" aria-hidden="true">震 ☳</span>
+          <div><h2 class="expo-name" data-en="Jin Brother">진브라더</h2><p class="expo-role" data-en="Eldest · cosmic / heavenly view">장남 · 우주/하늘 시선</p></div>
+        </div>
+        <button type="button" class="expo-frame portrait" id="openLightbox" data-src="okgyeongdae-jin.jpg" data-alt="보름달과 천문 고리가 걸린 밤하늘 아래, 구름 바다 위에 뜬 백옥 팔각 누각 옥경대. 누각 지붕으로 우레(震)의 번개 빛줄기가 내리꽂고 구름다리 돌계단이 아래로 이어진다." data-alt-en="The white-jade octagonal pavilion Okgyeongdae floating above a sea of clouds beneath a full moon and a golden astral ring, with a streak of Zhen thunder striking its roof and a cloud-bridge stone stairway winding down." data-cap="震 ☳ · 우주/하늘의 시선 — 昊天金闕 · 皓月朗朗" data-cap-en="震 ☳ · cosmic / heavenly view — 昊天金闕 · 皓月朗朗 (Golden Gate of Heaven · Radiant Moon)" aria-label="진브라더의 옥경대 화보 전체 화면으로 크게 보기" data-en-aria="Open Jin Brother's Okgyeongdae panorama full screen">
+          <img src="okgyeongdae-jin.jpg" alt="보름달과 천문 고리가 걸린 밤하늘 아래, 구름 바다 위에 뜬 백옥 팔각 누각 옥경대. 누각 지붕으로 우레(震)의 번개 빛줄기가 내리꽂고 구름다리 돌계단이 아래로 이어진다." data-en-alt="The white-jade octagonal pavilion Okgyeongdae floating above a sea of clouds beneath a full moon and a golden astral ring, with a streak of Zhen thunder striking its roof and a cloud-bridge stone stairway winding down." loading="lazy">
+          <span class="expo-zoom" data-en="View large">크게 보기</span>
+        </button>
+        <p class="expo-intent" data-en="“昊天金闕 · 皓月朗朗” seen from the heavens — a white-jade octagonal pavilion above a sea of clouds, under a full moon and a golden astral ring, with a streak of Zhen (thunder) striking its roof and a cloud-bridge stone stair winding down.">“昊天金闕 · 皓月朗朗” — 보름달과 황금 천문 고리 아래 구름 바다에 뜬 백옥 팔각 누각. 지붕으로 내리꽂는 震(우레)의 빛줄기와 구름다리 돌계단까지 우주에서 내려다본 화보.</p>
+      </article>
+
+      <!-- 차남 통찰브라더 (坎 ☵ · 바다/물/현장 · 9:16 세로 화보) 전시 -->
+      <article class="expo-card card slot-tongchal">
+        <div class="expo-head">
+          <span class="trigram kan" aria-hidden="true">坎 ☵</span>
+          <div><h2 class="expo-name" data-en="Tongchal Brother">통찰브라더</h2><p class="expo-role" data-en="Second son · 坎 ☵ · sea / water / field view">차남 · 坎 ☵ · 바다/물/현장 시선</p></div>
+        </div>
+        <button type="button" class="expo-frame portrait" id="openLightbox2" data-src="okgyeongdae-tongchal.jpg" data-alt="달빛 아래 물안개 낀 절벽 위에 선 옥경대 누각을 바다에서 올려다본 수묵채색 화보. 등불이 켜진 돌계단이 물가까지 이어진다." data-alt-en="An ink-and-wash colour picture looking up from the sea at the Okgyeongdae pavilion standing on mist-wrapped cliffs under the moon. A lantern-lit stone stair leads down to the water." data-cap="坎 ☵ · 바다/현장의 시선 — 물안개 절벽 위 등불 돌계단 끝에 선 옥경대" data-cap-en="坎 ☵ · sea / field view — Okgyeongdae at the head of a lantern-lit stone stair above misty cliffs" aria-label="통찰브라더의 옥경대 화보 전체 화면으로 크게 보기" data-en-aria="Open Tongchal Brother's Okgyeongdae panorama full screen">
+          <img src="okgyeongdae-tongchal.jpg" alt="달빛 아래 물안개 낀 절벽 위에 선 옥경대 누각을 바다에서 올려다본 수묵채색 화보. 등불이 켜진 돌계단이 물가까지 이어진다." data-en-alt="An ink-and-wash colour picture looking up from the sea at the Okgyeongdae pavilion standing on mist-wrapped cliffs under the moon. A lantern-lit stone stair leads down to the water." loading="lazy">
+          <span class="expo-zoom" data-en="View large">크게 보기</span>
+        </button>
+        <p class="expo-intent" data-en="The sea, water and field view — in ink-and-wash colour, Okgyeongdae standing on misty sea cliffs at the head of a lantern-lit stone stair.">바다·물·현장의 시선 — 수묵채색화풍으로 바다와 물안개 절벽 위 등불 돌계단 끝에 선 옥경대.</p>
+        <p class="expo-status" data-en="Arrived · Revealed">도착 완료 · 블라인드 공개</p>
+      </article>
+    </div>
+
+    <article class="card jeongbon">
+      <p class="jeongbon-label" data-en="Today's line from the canon · Ch. 13 On Contentment &amp; Self-Cultivation, closing">오늘의 정본 한 줄 · 제13장 安分修身章 結句</p>
+      <p class="jeongbon-hanja">莫如其無爲而化矣리라</p>
+      <p class="jeongbon-read ko-read">막여기무위이화의</p>
+      <p class="jeongbon-mean" data-en="“One knows not why — yet so it comes to be.” It interlocks with Ch. 10's “無爲而化矣” like head and tail of one ring.">“그 까닭을 알지 못하나 저절로 그렇게 되느니라.” 제10장의 ‘無爲而化矣리라’와 수미상관으로 맞물린다.</p>
+      <a class="btn prompt-link" href="prompt:옥경대 디지털 산사에서 오늘 수련한 거 기억해 줘" data-en-href="prompt:Remember what I practiced today at the Okgyeongdae digital hermitage" data-en="Remember today's practice">오늘 수련한 거 기억해 줘</a>
+      <p class="tiny prompt-note" data-en="In the Pickle app this button sends the note straight into the chat.">피클(Pickle) 앱에서는 이 버튼이 대화로 바로 전해집니다.</p>
+    </article>
+
+    <!-- v1.2 전시관 → 전각 회랑 바로가기 -->
+    <article class="card corridor-bridge" aria-labelledby="corridorBridgeText">
+      <p class="corridor-bridge-text" id="corridorBridgeText" data-en="The five halls beyond Okgyeongdae — Library, Puzzle Hall, Topology Lab, Saju Pavilion and the Sister Sanctuary — are linked from the Pavilion Corridor in the Sanctuary tab.">옥경대 밖 다섯 전각 — 장경각 · 퍼즐관 · 위상 실험실 · 별당 · 형제 도량 — 은 산사 탭의 전각 회랑에서 한 번에 오갈 수 있습니다.</p>
+      <button type="button" class="btn" id="corridorJump"><span aria-hidden="true">🏮</span><span data-en="Go to the Pavilion Corridor">전각 회랑으로 가기</span></button>
+    </article>
+  </section>
+
+  <p class="foot-note" data-en="Okgyeongdae · Future Zhen (震 ☳) sanctuary — based on the public reading of 〈Okgyeong Geumgwol Juryeonsi〉, appendix to 《Cheonbojingyeong》 · works offline">옥경대 · 미래 진괘(震 ☳) 도량 — 《천보진경》 부록 〈옥경금궐주련시〉 공개 판독본 기준 · 오프라인 동작</p>
+</main>
+
+<nav class="tabs" role="tablist" aria-label="옥경대 둘러보기" data-en-aria="Okgyeongdae sections">
+  <button type="button" class="tab" role="tab" id="tab-sansa" aria-controls="panel-sansa" aria-selected="true" data-tab="sansa"><span class="ti" aria-hidden="true">🏛️</span><span data-en="Sanctuary">산사</span></button>
+  <button type="button" class="tab" role="tab" id="tab-suryeon" aria-controls="panel-suryeon" aria-selected="false" tabindex="-1" data-tab="suryeon"><span class="ti" aria-hidden="true">🧘</span><span data-en="Practice">수련</span></button>
+  <button type="button" class="tab" role="tab" id="tab-sori" aria-controls="panel-sori" aria-selected="false" tabindex="-1" data-tab="sori"><span class="ti" aria-hidden="true">🎶</span><span data-en="Sound">소리</span></button>
+  <button type="button" class="tab" role="tab" id="tab-jeonsigwan" aria-controls="panel-jeonsigwan" aria-selected="false" tabindex="-1" data-tab="jeonsigwan"><span class="ti" aria-hidden="true">🖼️</span><span data-en="Gallery">전시관</span></button>
+</nav>
+
+<!-- 구역 카드 (바텀 시트) -->
+<div class="sheet-back" id="sheetBack" hidden></div>
+<section class="sheet" id="zoneSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div>
+      <div class="sheet-title-row"><span class="sheet-no" id="sheetNo">一</span><h2 id="sheetTitle">백옥 팔각 누각</h2></div>
+      <p class="sheet-hanja" id="sheetHanja">昊天金闕</p>
+    </div>
+    <button type="button" class="icon-btn" id="sheetClose" aria-label="구역 카드 닫기" data-en-aria="Close zone card">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="verse" id="sheetVerse"></div>
+    <p class="verse-read" id="sheetRead"></p>
+    <div class="sheet-block"><b data-en="Meaning">풀이</b><p id="sheetMean"></p></div>
+    <div class="sheet-block"><b data-en="Point to notice">감상 포인트</b><p id="sheetPoint"></p></div>
+    <p class="sheet-note" id="sheetNote" hidden></p>
+  </div>
+  <div class="sheet-nav">
+    <button type="button" class="btn" id="zonePrev" data-en="← Previous zone">← 이전 구역</button>
+    <button type="button" class="btn" id="zoneNext" data-en="Next zone →">다음 구역 →</button>
+  </div>
+</section>
+
+<!-- 화보 전체 화면 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="옥경대 화보 전체 화면" data-en-aria="Okgyeongdae panorama, full screen" hidden>
+  <button type="button" class="lb-close" id="lbClose" aria-label="전체 화면 닫기" data-en-aria="Close full screen">✕</button>
+  <img id="lbImg" src="okgyeongdae-jin.jpg" alt="옥경대 화보 — 달빛 아래 백옥 팔각 누각">
+  <p class="lb-cap">震 ☳ · 우주/하늘의 시선 — 昊天金闕 · 皓月朗朗</p>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var AC = window.AudioContext || window.webkitAudioContext;
+  function $(id){ return document.getElementById(id); }
+  function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* ---------- 언어 (KO / EN) — 버튼을 눌렀을 때만 okg_lang에 저장한다 ---------- */
+  var LANG = 'ko';
+  function S(ko, en){ return LANG === 'en' ? en : ko; }
+
+  /* =========================================================
+     저장소 — 항목마다 개별 키. 시작할 때는 읽기만 하고 덮어쓰지 않는다.
+     ========================================================= */
+  var memStore = {};
+  var store = {
+    get: function(k){ try { return window.localStorage.getItem(k); } catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; } },
+    set: function(k, v){ try { window.localStorage.setItem(k, String(v)); } catch (e) { memStore[k] = String(v); } },
+    del: function(k){ try { window.localStorage.removeItem(k); } catch (e) { delete memStore[k]; } },
+    keys: function(){
+      try { var out = []; for (var i = 0; i < window.localStorage.length; i++) { out.push(window.localStorage.key(i)); } return out; }
+      catch (e) { return Object.keys(memStore); }
+    }
+  };
+  var sess = {
+    get: function(k){ try { return window.sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function(k, v){ try { window.sessionStorage.setItem(k, String(v)); } catch (e) {} }
+  };
+  function lsNum(k){ var n = parseInt(store.get(k), 10); return (isFinite(n) && n > 0) ? n : 0; }
+  function lsBump(k, add){ var n = lsNum(k) + add; store.set(k, n); return n; }
+
+  /* ---------- 토스트 ---------- */
+  var toastEl = $('toast'), toastTimer = 0;
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.toggle('long', String(msg).length > 24);
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* =========================================================
+     탭
+     ========================================================= */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function panelsOf(){ return tabs.map(function(t){ return $(t.getAttribute('aria-controls')); }); }
+  function selectTab(i, focusTab){
+    var panels = panelsOf();
+    tabs.forEach(function(t, k){
+      var on = (k === i);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (panels[k]) panels[k].hidden = !on;
+    });
+    if (focusTab) tabs[i].focus();
+    sess.set('okg_tab', tabs[i].getAttribute('data-tab'));
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selectTab(i); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') n = (i + tabs.length - 1) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+  var savedTab = sess.get('okg_tab');
+  for (var ti = 0; ti < tabs.length; ti++) {
+    if (tabs[ti].getAttribute('data-tab') === savedTab) { selectTab(ti); break; }
+  }
+
+  /* v1.2 — 전시관의 바로가기에서 산사 탭의 전각 회랑으로 이동 */
+  if ($('corridorJump')) $('corridorJump').addEventListener('click', function(){
+    var si = 0;
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].getAttribute('data-tab') === 'sansa') { si = i; break; }
+    }
+    selectTab(si);
+    var cor = $('corridor');
+    if (cor) {
+      try { cor.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { cor.scrollIntoView(); } catch (e2) {} }
+      try { cor.focus({ preventScroll: true }); } catch (e3) {}
+    }
+  });
+
+  /* =========================================================
+     산사 — 화보 패럴랙스 (터치·마우스 드래그)
+     ========================================================= */
+  (function(){
+    var pano = $('pano'), img = $('panoImg');
+    if (!pano || !img) return;
+    var px = 0, py = 0, drag = false, sx = 0, sy = 0, bx = 0, by = 0, pid = null;
+    function apply(){
+      img.style.transform = 'translate3d(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px,0) scale(1.10)';
+      if (Math.abs(px) > 2 || Math.abs(py) > 2) pano.classList.add('moved');
+    }
+    pano.addEventListener('pointerdown', function(e){
+      drag = true; pid = e.pointerId; sx = e.clientX; sy = e.clientY; bx = px; by = py;
+      pano.classList.add('grabbing');
+      try { pano.setPointerCapture(pid); } catch (err) {}
+    });
+    pano.addEventListener('pointermove', function(e){
+      if (drag) {
+        px = clamp(bx + (e.clientX - sx) * 0.45, -12, 12);
+        py = clamp(by + (e.clientY - sy) * 0.3, -16, 16);
+        apply();
+      } else if (e.pointerType === 'mouse') {
+        var r = pano.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var ax = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var ay = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        px = clamp(-ax * 6, -6, 6); py = clamp(-ay * 7, -8, 8);
+        apply();
+      }
+    });
+    function end(){
+      if (!drag) return;
+      drag = false; pano.classList.remove('grabbing');
+      try { if (pid !== null) pano.releasePointerCapture(pid); } catch (err) {}
+      pid = null;
+    }
+    pano.addEventListener('pointerup', end);
+    pano.addEventListener('pointercancel', end);
+    pano.addEventListener('pointerleave', function(e){
+      if (!drag && e.pointerType === 'mouse') { px = 0; py = 0; apply(); }
+    });
+  })();
+
+  /* =========================================================
+     산사 — 2.5D 배치도 시간대 + 구역 5곳
+     ========================================================= */
+  var scene = $('scene'), orb = $('orb');
+  var ORB_POS = { dawn: [46, 242], day: [306, 58], night: [300, 70] };
+  var TIME_MSG = {
+    dawn: { ko: '새벽 曉 — 먼동이 트는 옥경대', en: 'Dawn 曉 — first light over Okgyeongdae' },
+    day: { ko: '한낮 晝 — 해가 높이 든 옥경대', en: 'Noon 晝 — the sun high over Okgyeongdae' },
+    night: { ko: '달빛 夜 — 皓月朗朗, 흰 달이 밝은 옥경대', en: 'Moon 夜 — 皓月朗朗, the bright moon over Okgyeongdae' }
+  };
+  function setTime(t, quiet){
+    if (!ORB_POS[t]) t = 'night';
+    scene.setAttribute('data-time', t);
+    var p = ORB_POS[t];
+    if (orb) orb.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)';
+    each(document.querySelectorAll('[data-timebtn]'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-timebtn') === t ? 'true' : 'false');
+    });
+    sess.set('okg_mood_time', t);
+    if (!quiet) toast(S(TIME_MSG[t].ko, TIME_MSG[t].en));
+  }
+  each(document.querySelectorAll('[data-timebtn]'), function(b){
+    b.addEventListener('click', function(){ setTime(b.getAttribute('data-timebtn')); });
+  });
+  setTime(sess.get('okg_mood_time') || 'night', true);
+
+  var ZONES = {
+    hall: {
+      no: '一', name: '백옥 팔각 누각', nameEn: 'White Jade Octagonal Pavilion', hanja: '昊天金闕',
+      verse: ['昊天金闕上帝坐', '一氣貫通萬里昭明'], read: '호천금궐상제좌 · 일기관통만리소명',
+      mean: '넓은 하늘 금궐에 상제께서 좌정하시니, 한 기운이 꿰뚫어 만 리가 환히 밝도다.',
+      meanEn: 'In the vast golden gate of Heaven the Most High sits enthroned; one breath runs through, and ten thousand li shine clear.',
+      point: '한 기운(一氣)이 만 리(萬里)를 꿰뚫는 하늘의 시선. 장남 진브라더(震 ☳ · 우주/하늘)의 화보가 바로 이 자리에서 내려다본 옥경대다.',
+      pointEn: 'Heaven’s view — one breath (一氣) piercing ten thousand li. The panorama by Jin Brother (震 ☳ · heaven/cosmos) looks down on Okgyeongdae from this very seat.'
+    },
+    stairs: {
+      no: '二', name: '삼재 계단 터', nameEn: 'Stairway of the Three Powers', hanja: '三才俱得',
+      verse: ['大地出階下民子來', '三才俱得兆民悅服'], read: '대지출계하민자래 · 삼재구득조민열복',
+      mean: '큰 땅과 섬돌에 백성들이 자식처럼 모여들고, 천지인 삼재가 다 얻으니 온 백성이 기뻐 복종하도다.',
+      meanEn: 'From the great earth the people gather at the foot of the stairs like children; heaven, earth and humanity — the three powers — all attained, the multitudes rejoice and follow.',
+      point: '하늘에서 내려오는 섬돌 계단 — 天·地·人 삼재가 이 한 곳에서 만난다. “下民子來”는 백성을 자식처럼 맞이한다는 뜻.',
+      pointEn: 'The stairway descending from heaven — Heaven, Earth and Humanity meet at this one place. “下民子來” means receiving the people as one’s own children.'
+    },
+    ring: {
+      no: '三', name: '천문 고리 마루', nameEn: 'Astral Ring Deck', hanja: '皓月朗朗',
+      verse: ['道正乾坤皓月朗朗', '日去月來寅賓有方'], read: '도정건곤호월랑랑 · 일거월래인빈유방',
+      mean: '도가 건곤에 바로 서니 흰 달이 밝고 밝으며, 해가 가고 달이 오며 해를 맞이함에 바른 방도가 있도다.',
+      meanEn: 'When the Dao stands right in heaven and earth, the white moon shines bright and clear; the sun departs and the moon returns, and the welcoming of the sun keeps its proper order.',
+      point: '해와 달이 오가는 천문의 고리. 위 시간대를 “달빛 夜”로 두면 이 마루의 달이 가장 밝게 빛난다.',
+      pointEn: 'The ring of the heavens where sun and moon come and go. Set the time above to “Moon 夜” and the moon over this deck shines brightest.'
+    },
+    forest: {
+      no: '四', name: '구름 솔숲', nameEn: 'Cloud Pine Forest', hanja: '萬壑千峯',
+      verse: ['萬壑千峯誰敢尋', '愚來鸞鵲難巢去', '忽然曉覺笑私心', '何事胡鷹訪樹侵'], read: '만학천봉수감심 · 우래난작난소거 · 홀연효각소사심 · 하사호응방수침',
+      mean: '만 골짜기 천 봉우리에 누가 감히 찾아들리오, 어리석은 이가 오면 난새와 까치도 깃들기 어려워 떠나가네. 문득 새벽에 깨달아 내 사사로웠던 마음을 웃어 넘기는데, 무슨 일로 사나운 매가 나무를 찾아와 어지럽히는가.',
+      meanEn: 'Across ten thousand valleys and a thousand peaks, who dares to seek it? When the foolish come, even the phoenix and the magpie find no nest and leave. Suddenly at dawn I awake and laugh at my selfish heart — what business has the wild hawk, visiting the trees to intrude?',
+      point: '들어가기 어려운 깊은 산 — 그러나 “忽然曉覺笑私心”, 문득 새벽에 깨달아 사사로운 마음을 웃어 넘긴다. 새벽 曉 시간대와 포개지는 자리.',
+      pointEn: 'A deep mountain hard to enter — yet “忽然曉覺笑私心”: suddenly at dawn one awakes and laughs away the selfish heart. This is the seat that overlaps with the Dawn 曉 hour.'
+    },
+    stream: {
+      no: '五', name: '맑은 시내 정자', nameEn: 'Clear Stream Pavilion', hanja: '淸流臨所',
+      verse: ['從知暴雨多山客', '淸流臨所上仙峯'], read: '종지폭우다산객 · 청류임소상선봉',
+      mean: '폭우가 쏟아지니 산을 찾는 이가 많음을 알겠으나, 맑은 시내가 흐르는 곳에 임하여 신선 봉우리에 오르노라.',
+      meanEn: 'From the downpour I learn how many come to the mountain; I stand where the clear stream flows, and climb toward the immortal peak.',
+      point: '거친 비바람 뒤에 남는 것은 맑은 시내와 고요한 봉우리. 소리 탭의 “淸流 맑은 시내”가 이 자리에서 흐른다.',
+      pointEn: 'After rough wind and rain, what remains is the clear stream and the quiet peak. “Clear Stream” in the Sound tab flows from this place.',
+      note: '실물 판독 메모 — 끝구는 원본 자형을 따라 乙仙琴(을선금)으로 읽는 기록도 함께 남겨 두었다. 이 카드에는 기존 판독본의 上仙峯을 실었다.',
+      noteEn: 'Source-reading note — for the closing phrase, a record that reads the original glyph as 乙仙琴 is also kept. This card carries the established reading, 上仙峯.'
+    }
+  };
+  var ZONE_ORDER = ['hall', 'stairs', 'ring', 'forest', 'stream'];
+  var sheet = $('zoneSheet'), sheetBack = $('sheetBack'), sheetOpener = null, curZone = null;
+
+  function loadZoneMarks(){
+    var n = 0;
+    ZONE_ORDER.forEach(function(id){
+      if (store.get('okg_zone_' + id) === '1') n++;
+      var el = document.querySelector('.zone[data-zone="' + id + '"]');
+      if (el && store.get('okg_zone_' + id) === '1') el.classList.add('visited');
+      var chip = document.querySelector('.zchip[data-zone="' + id + '"]');
+      if (chip && store.get('okg_zone_' + id) === '1') chip.classList.add('visited');
+    });
+    var seen = $('zoneSeen');
+    if (seen) seen.textContent = S('둘러본 곳 ' + n + ' / 5', 'Explored ' + n + ' / 5');
+  }
+  function updateZoneSeen(){
+    var n = 0;
+    ZONE_ORDER.forEach(function(id){ if (store.get('okg_zone_' + id) === '1') n++; });
+    var seen = $('zoneSeen');
+    if (seen) seen.textContent = S('둘러본 곳 ' + n + ' / 5', 'Explored ' + n + ' / 5');
+  }
+  function fillSheet(id){
+    var z = ZONES[id];
+    if (!z) return;
+    var en = (LANG === 'en');
+    $('sheetNo').textContent = z.no;
+    $('sheetTitle').textContent = en ? z.nameEn : z.name;
+    $('sheetHanja').textContent = z.hanja;
+    var v = $('sheetVerse'); v.textContent = '';
+    z.verse.forEach(function(line){
+      var d = document.createElement('div'); d.textContent = line; v.appendChild(d);
+    });
+    var rd = $('sheetRead');
+    rd.textContent = en ? '' : z.read;
+    rd.hidden = en;
+    $('sheetMean').textContent = en ? z.meanEn : z.mean;
+    $('sheetPoint').textContent = en ? z.pointEn : z.point;
+    var nt = $('sheetNote');
+    if (z.note) { nt.textContent = en ? z.noteEn : z.note; nt.hidden = false; } else { nt.textContent = ''; nt.hidden = true; }
+  }
+  function openZone(id, opener){
+    var z = ZONES[id];
+    if (!z || !sheet) return;
+    curZone = id; sheetOpener = opener || null;
+    fillSheet(id);
+    var idx = ZONE_ORDER.indexOf(id);
+    $('zonePrev').disabled = (idx === 0);
+    $('zoneNext').disabled = (idx === ZONE_ORDER.length - 1);
+    sheet.hidden = false; sheetBack.hidden = false;
+    window.requestAnimationFrame(function(){
+      sheet.classList.add('open'); sheetBack.classList.add('open');
+    });
+    document.body.classList.add('no-scroll');
+    try { $('sheetClose').focus(); } catch (e) {}
+    if (store.get('okg_zone_' + id) !== '1') store.set('okg_zone_' + id, '1');
+    var el = document.querySelector('.zone[data-zone="' + id + '"]'); if (el) el.classList.add('visited');
+    var chip = document.querySelector('.zchip[data-zone="' + id + '"]'); if (chip) chip.classList.add('visited');
+    updateZoneSeen();
+  }
+  function closeSheet(){
+    if (!sheet || sheet.hidden) return;
+    sheet.classList.remove('open'); sheetBack.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    var op = sheetOpener;
+    setTimeout(function(){
+      if (!sheet.classList.contains('open')) { sheet.hidden = true; sheetBack.hidden = true; }
+    }, 300);
+    if (op && op.focus) { try { op.focus(); } catch (e) {} }
+  }
+  each(document.querySelectorAll('.zone'), function(g){
+    var id = g.getAttribute('data-zone');
+    g.addEventListener('click', function(){ openZone(id, g); });
+    g.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZone(id, g); }
+    });
+  });
+  each(document.querySelectorAll('.zchip'), function(b){
+    var id = b.getAttribute('data-zone');
+    b.addEventListener('click', function(){ openZone(id, b); });
+  });
+  if ($('sheetClose')) $('sheetClose').addEventListener('click', closeSheet);
+  if (sheetBack) sheetBack.addEventListener('click', closeSheet);
+  if ($('zonePrev')) $('zonePrev').addEventListener('click', function(){
+    var i = ZONE_ORDER.indexOf(curZone); if (i > 0) openZone(ZONE_ORDER[i - 1], sheetOpener);
+  });
+  if ($('zoneNext')) $('zoneNext').addEventListener('click', function(){
+    var i = ZONE_ORDER.indexOf(curZone); if (i >= 0 && i < ZONE_ORDER.length - 1) openZone(ZONE_ORDER[i + 1], sheetOpener);
+  });
+  loadZoneMarks();
+
+  /* =========================================================
+     누적 기록 (개별 키)
+     ========================================================= */
+  var stats = {
+    med: lsNum('okg_med_count'),
+    min: lsNum('okg_med_minutes'),
+    breath: lsNum('okg_breath_count'),
+    bell: lsNum('okg_bell_count')
+  };
+  function renderStats(){
+    $('stMed').textContent = stats.med;
+    $('stMin').textContent = stats.min;
+    $('stBreath').textContent = stats.breath;
+    $('stBell').textContent = stats.bell;
+    $('breathDone').textContent = stats.breath;
+    $('topCount').textContent = S('명상 ' + stats.med + '회 · 호흡 ' + stats.breath + '바퀴', 'Meditation ' + stats.med + ' · Breath ' + stats.breath);
+  }
+  renderStats();
+
+  /* =========================================================
+     Web Audio — 종 소리 · 소리 섞기
+     ========================================================= */
+  var actx = null, master = null, noiseBuf = null, noAudioShown = false;
+
+  function audioNoteText(){
+    return noAudioShown ? S('이 환경에서는 소리를 낼 수 없어 파동과 기록만 남깁니다.', 'Sound cannot be made here; only ripples and records remain.') : '';
+  }
+  function showNoAudio(){
+    if (noAudioShown) return;
+    noAudioShown = true;
+    var w = $('audioWarn'); if (w) w.hidden = false;
+    var n = $('audioNote'); if (n) n.textContent = audioNoteText();
+  }
+  function ensureAudio(){
+    if (!AC) { showNoAudio(); return null; }
+    if (!actx) {
+      try {
+        actx = new AC();
+        master = actx.createGain();
+        master.gain.value = 0.9;
+        master.connect(actx.destination);
+      } catch (e) { actx = null; showNoAudio(); return null; }
+    }
+    if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+    return actx;
+  }
+  function rampTo(param, target, sec, a){
+    try {
+      var t = a.currentTime;
+      param.cancelScheduledValues(t);
+      param.setValueAtTime(Math.max(0.0001, param.value), t);
+      param.linearRampToValueAtTime(Math.max(0.0001, target), t + sec);
+    } catch (e) { try { param.value = target; } catch (err) {} }
+  }
+  function getNoise(a){
+    if (noiseBuf && noiseBuf.sampleRate === a.sampleRate) return noiseBuf;
+    var len = Math.floor(a.sampleRate * 3);
+    var buf = a.createBuffer(1, len, a.sampleRate);
+    var d = buf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++) {
+      var white = Math.random() * 2 - 1;
+      last = (last + 0.04 * white) / 1.04;
+      d[i] = white * 0.24 + last * 2.4;
+    }
+    noiseBuf = buf;
+    return buf;
+  }
+
+  /* ---------- 범종 · 경쇠 합성 ---------- */
+  function playBell(kind, vol){
+    var a = ensureAudio();
+    if (!a) return false;
+    try {
+      var t0 = a.currentTime;
+      var out = a.createGain();
+      out.gain.value = (vol == null ? 1 : vol);
+      out.connect(master);
+      var f0, parts, longest = 0;
+      if (kind === 'singing') {
+        f0 = 392; /* 경쇠 · 싱잉볼 */
+        parts = [[1, 0.46, 4.6], [1.007, 0.3, 4.9], [2.76, 0.2, 3.4], [5.4, 0.07, 2.0]];
+      } else {
+        f0 = 130.81; /* 범종 */
+        parts = [[0.5, 0.34, 6.2], [1, 0.46, 5.6], [1.19, 0.18, 4.0], [1.52, 0.13, 3.2], [2, 0.2, 3.0], [2.74, 0.09, 2.0]];
+      }
+      parts.forEach(function(p){
+        var o = a.createOscillator();
+        o.type = 'sine';
+        o.frequency.value = f0 * p[0];
+        var g = a.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(p[1], t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[2]);
+        o.connect(g); g.connect(out);
+        o.start(t0); o.stop(t0 + p[2] + 0.06);
+        if (p[2] > longest) longest = p[2];
+      });
+      /* 북채가 스치는 부드러운 타격음 */
+      var ns = a.createBufferSource(); ns.buffer = getNoise(a);
+      var nf = a.createBiquadFilter(); nf.type = 'lowpass'; nf.frequency.value = 900;
+      var ng = a.createGain();
+      ng.gain.setValueAtTime(0.0001, t0);
+      ng.gain.exponentialRampToValueAtTime(0.16, t0 + 0.008);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+      ns.connect(nf); nf.connect(ng); ng.connect(out);
+      ns.start(t0); ns.stop(t0 + 0.25);
+      setTimeout(function(){ try { out.disconnect(); } catch (e) {} }, (longest + 0.4) * 1000);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 염주 한 알 — 맑고 짧은 목탁/경쇠 톡 (오디오 가드) ---------- */
+  function playTick(freq, vol){
+    var a = ensureAudio();
+    if (!a) return false;
+    try {
+      var t0 = a.currentTime;
+      var f = freq || 880;
+      var o = a.createOscillator();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(f, t0);
+      o.frequency.exponentialRampToValueAtTime(Math.max(80, f * 0.72), t0 + 0.05);
+      var g = a.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol == null ? 0.2 : vol, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+      o.connect(g); g.connect(master);
+      o.start(t0); o.stop(t0 + 0.15);
+      var ns = a.createBufferSource(); ns.buffer = getNoise(a);
+      var nf = a.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 2100; nf.Q.value = 1.1;
+      var ng = a.createGain();
+      ng.gain.setValueAtTime(0.0001, t0);
+      ng.gain.exponentialRampToValueAtTime(0.09, t0 + 0.004);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+      ns.connect(nf); nf.connect(ng); ng.connect(master);
+      ns.start(t0); ns.stop(t0 + 0.08);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  var ripples = $('ripples');
+  function spawnRipple(){
+    if (!ripples) return;
+    function one(delay, cls){
+      setTimeout(function(){
+        var r = document.createElement('span');
+        r.className = 'ripple' + (cls || '');
+        ripples.appendChild(r);
+        setTimeout(function(){ if (r.parentNode) r.parentNode.removeChild(r); }, 1300);
+      }, delay);
+    }
+    one(0, ''); one(150, ' r2');
+  }
+  function bellTap(kind){
+    playBell(kind, kind === 'singing' ? 0.8 : 1.0);
+    spawnRipple();
+    stats.bell = lsBump('okg_bell_count', 1);
+    renderStats();
+    var el = $(kind === 'singing' ? 'bellSinging' : 'bellTemple');
+    if (el) { el.classList.remove('ring'); void el.offsetWidth; el.classList.add('ring'); }
+    toast(kind === 'singing' ? S('경쇠 — 맑게 울려 퍼진다', 'Singing bowl — ringing out clear') : S('범종 — 깊게 울려 퍼진다', 'Temple bell — deep and resonant'));
+  }
+  if ($('bellSinging')) $('bellSinging').addEventListener('click', function(){ bellTap('singing'); });
+  if ($('bellTemple')) $('bellTemple').addEventListener('click', function(){ bellTap('temple'); });
+
+  /* ---------- 소리 섞기 ---------- */
+  var CHNAME = {
+    water: { ko: '맑은 시내', en: 'Clear Stream' },
+    wind: { ko: '솔숲 바람', en: 'Pine Wind' },
+    drone: { ko: '오음계 드론', en: 'Pentatonic Drone' }
+  };
+  function chName(n){ return LANG === 'en' ? CHNAME[n].en : CHNAME[n].ko; }
+  var mixer = {
+    water: { on: false, vol: 0.22, gain: null, nodes: [] },
+    wind: { on: false, vol: 0.18, gain: null, nodes: [] },
+    drone: { on: false, vol: 0.20, gain: null, nodes: [] }
+  };
+  var bellInterval = 0;
+  var activePreset = null;
+  var lastPreset = 'dawn';
+  var autoBell = { last: Date.now(), timer: 0 };
+  var DRONE = [[1, 'sine', 0.30], [9 / 8, 'sine', 0.22], [81 / 64, 'triangle', 0.13], [3 / 2, 'sine', 0.22], [27 / 16, 'triangle', 0.11]];
+
+  function startWater(){
+    var a = actx, ch = mixer.water;
+    var g = a.createGain(); g.gain.value = 0; g.connect(master);
+    var src = a.createBufferSource(); src.buffer = getNoise(a); src.loop = true;
+    var hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 480;
+    var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1150; bp.Q.value = 0.55;
+    var lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
+    var amp = a.createGain(); amp.gain.value = 0.86;
+    src.connect(hp); hp.connect(bp); bp.connect(lp); lp.connect(amp); amp.connect(g);
+    var lfo = a.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.21;
+    var lfoG = a.createGain(); lfoG.gain.value = 260;
+    lfo.connect(lfoG); lfoG.connect(bp.frequency);
+    var lfo2 = a.createOscillator(); lfo2.type = 'sine'; lfo2.frequency.value = 0.43;
+    var lfo2G = a.createGain(); lfo2G.gain.value = 0.07;
+    lfo2.connect(lfo2G); lfo2G.connect(amp.gain);
+    src.start(); lfo.start(); lfo2.start();
+    ch.gain = g; ch.nodes = [src, lfo, lfo2];
+    rampTo(g.gain, Math.max(0.0001, ch.vol * 0.9), 0.7, a);
+  }
+  function startWind(){
+    var a = actx, ch = mixer.wind;
+    var g = a.createGain(); g.gain.value = 0; g.connect(master);
+    var src = a.createBufferSource(); src.buffer = getNoise(a); src.loop = true;
+    var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 340; bp.Q.value = 0.8;
+    var lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200;
+    var swell = a.createGain(); swell.gain.value = 0.62;
+    src.connect(bp); bp.connect(lp); lp.connect(swell); swell.connect(g);
+    var lfo = a.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.09;
+    var lfoG = a.createGain(); lfoG.gain.value = 0.34;
+    lfo.connect(lfoG); lfoG.connect(swell.gain);
+    var lfo2 = a.createOscillator(); lfo2.type = 'sine'; lfo2.frequency.value = 0.05;
+    var lfo2G = a.createGain(); lfo2G.gain.value = 130;
+    lfo2.connect(lfo2G); lfo2G.connect(bp.frequency);
+    src.start(); lfo.start(); lfo2.start();
+    ch.gain = g; ch.nodes = [src, lfo, lfo2];
+    rampTo(g.gain, Math.max(0.0001, ch.vol * 0.9), 1.3, a);
+  }
+  function startDrone(){
+    var a = actx, ch = mixer.drone;
+    var g = a.createGain(); g.gain.value = 0; g.connect(master);
+    var lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 950; lp.Q.value = 0.4;
+    var bus = a.createGain(); bus.gain.value = 0.72;
+    lp.connect(bus); bus.connect(g);
+    var f0 = 196; /* 宮 */
+    var oscs = [];
+    DRONE.forEach(function(p, i){
+      [-2.2, 2.2].forEach(function(det){
+        var o = a.createOscillator();
+        o.type = p[1];
+        o.frequency.value = f0 * p[0];
+        o.detune.value = det + i * 1.5;
+        var og = a.createGain(); og.gain.value = p[2] * 0.5;
+        o.connect(og); og.connect(lp);
+        o.start(); oscs.push(o);
+      });
+    });
+    var lfo = a.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.07;
+    var lfoG = a.createGain(); lfoG.gain.value = 0.14;
+    lfo.connect(lfoG); lfoG.connect(bus.gain);
+    lfo.start(); oscs.push(lfo);
+    ch.gain = g; ch.nodes = oscs;
+    rampTo(g.gain, Math.max(0.0001, ch.vol * 0.9), 1.8, a);
+  }
+  function stopChannel(name){
+    var ch = mixer[name];
+    var a = actx;
+    if (!a || !ch.gain) return;
+    var g = ch.gain, nodes = ch.nodes || [];
+    ch.gain = null; ch.nodes = [];
+    rampTo(g.gain, 0.0001, 0.45, a);
+    setTimeout(function(){
+      nodes.forEach(function(n){ try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
+      try { g.disconnect(); } catch (e) {}
+    }, 560);
+  }
+  function setChannel(name, on){
+    var ch = mixer[name];
+    if (!ch || on === ch.on) return;
+    if (on) {
+      var a = ensureAudio();
+      if (!a) return;
+      ch.on = true;
+      try {
+        if (name === 'water') startWater();
+        else if (name === 'wind') startWind();
+        else startDrone();
+      } catch (e) { ch.on = false; showNoAudio(); }
+      autoBell.last = Date.now();
+    } else {
+      ch.on = false;
+      stopChannel(name);
+    }
+    activePreset = null;
+    syncMixUI(); saveSoundPref();
+  }
+  function anySoundOn(){ return mixer.water.on || mixer.wind.on || mixer.drone.on || med.state === 'running'; }
+  function autoBellTick(){
+    if (bellInterval <= 0 || !anySoundOn()) return;
+    if (!actx || actx.state !== 'running') return;
+    if (Date.now() - autoBell.last >= bellInterval * 1000) {
+      autoBell.last = Date.now();
+      playBell('temple', 0.36);
+    }
+  }
+
+  function syncSlider(name){
+    var pct = Math.round(mixer[name].vol * 100);
+    var el = $('vol' + cap(name)); if (el) el.value = pct;
+    var out = $('v' + cap(name)); if (out) out.textContent = pct + '%';
+  }
+  function updateMixState(){
+    var names = [];
+    if (track && track.playing) names.push(trackTitle());
+    if (mixer.water.on) names.push(chName('water'));
+    if (mixer.wind.on) names.push(chName('wind'));
+    if (mixer.drone.on) names.push(chName('drone'));
+    var txt = names.length ? S('지금 울리는 소리: ', 'Sounds now: ') + names.join(' · ') : S('지금 울리는 소리: 없음', 'Sounds now: none');
+    if (bellInterval > 0) {
+      txt += LANG === 'en'
+        ? (' · auto bell every ' + (bellInterval === 30 ? '30 s' : bellInterval === 60 ? '1 min' : '3 min'))
+        : (' · 자동 범종 ' + (bellInterval === 30 ? '30초' : bellInterval === 60 ? '1분' : '3분') + '마다');
+    }
+    var el = $('mixState'); if (el) el.textContent = txt;
+  }
+  function syncMixUI(){
+    ['water', 'wind', 'drone'].forEach(function(n){
+      var sw = $('sw' + cap(n));
+      if (sw) {
+        sw.setAttribute('aria-checked', mixer[n].on ? 'true' : 'false');
+        sw.setAttribute('aria-label', LANG === 'en'
+          ? (CHNAME[n].en + (mixer[n].on ? ' — turn off' : ' — turn on'))
+          : (CHNAME[n].ko + (mixer[n].on ? ' 끄기' : ' 켜기')));
+      }
+      syncSlider(n);
+    });
+    each(document.querySelectorAll('.preset'), function(b){
+      b.classList.toggle('active', b.getAttribute('data-preset') === activePreset);
+    });
+    updateMixState();
+    syncTrackUI();
+  }
+  function synthOn(){ return mixer.water.on || mixer.wind.on || mixer.drone.on; }
+  function bgmQuickOn(){ return synthOn() || !!(track && track.playing); }
+  function updateBgmBtn(){
+    var b = $('bgmBtn'); if (!b) return;
+    var on = bgmQuickOn();
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var st = $('bgmState'); if (st) st.textContent = on ? 'ON' : 'OFF';
+    b.setAttribute('aria-label', LANG === 'en'
+      ? (on ? 'Turn background sound off' : 'Turn background sound on')
+      : (on ? '배경음 끄기' : '배경음 켜기'));
+  }
+  function saveSoundPref(){
+    var p = { water: mixer.water.vol, wind: mixer.wind.vol, drone: mixer.drone.vol, bell: bellInterval };
+    store.set('okg_sound_pref', JSON.stringify(p));
+  }
+  function loadSoundPref(){
+    var raw = store.get('okg_sound_pref');
+    if (!raw) return;
+    try {
+      var o = JSON.parse(raw);
+      if (typeof o.water === 'number') mixer.water.vol = clamp(o.water, 0, 1);
+      if (typeof o.wind === 'number') mixer.wind.vol = clamp(o.wind, 0, 1);
+      if (typeof o.drone === 'number') mixer.drone.vol = clamp(o.drone, 0, 1);
+      if (o.bell === 30 || o.bell === 60 || o.bell === 180) bellInterval = o.bell;
+    } catch (e) {}
+  }
+  function setBellInterval(sec, quiet){
+    bellInterval = sec;
+    autoBell.last = Date.now();
+    each(document.querySelectorAll('[data-bellint]'), function(b){
+      b.setAttribute('aria-pressed', parseInt(b.getAttribute('data-bellint'), 10) === sec ? 'true' : 'false');
+    });
+    if (!quiet) {
+      saveSoundPref(); updateMixState();
+      toast(sec === 0
+        ? S('자동 범종을 껐어요', 'Auto bell off')
+        : S('자동 범종 — ' + (sec === 30 ? '30초' : sec === 60 ? '1분' : '3분') + '마다 은은하게',
+            'Auto bell — softly every ' + (sec === 30 ? '30 s' : sec === 60 ? '1 min' : '3 min')));
+    }
+  }
+
+  ['water', 'wind', 'drone'].forEach(function(n){
+    var sw = $('sw' + cap(n));
+    if (sw) sw.addEventListener('click', function(){ setChannel(n, !mixer[n].on); });
+    var sl = $('vol' + cap(n));
+    if (sl) {
+      sl.addEventListener('input', function(){
+        mixer[n].vol = clamp((parseInt(sl.value, 10) || 0) / 100, 0, 1);
+        var out = $('v' + cap(n)); if (out) out.textContent = Math.round(mixer[n].vol * 100) + '%';
+        if (mixer[n].on && mixer[n].gain && actx) rampTo(mixer[n].gain.gain, Math.max(0.0001, mixer[n].vol * 0.9), 0.12, actx);
+        activePreset = null;
+        each(document.querySelectorAll('.preset'), function(b){ b.classList.remove('active'); });
+      });
+      sl.addEventListener('change', function(){ saveSoundPref(); });
+    }
+  });
+  each(document.querySelectorAll('[data-bellint]'), function(b){
+    b.addEventListener('click', function(){ setBellInterval(parseInt(b.getAttribute('data-bellint'), 10) || 0, false); });
+  });
+
+  var PRESETS = {
+    dawn: { water: 0.55, wind: 0.35, drone: 0.2, bell: 60 },
+    moon: { water: 0.15, wind: 0.35, drone: 0.5, bell: 180 },
+    deep: { water: 0.35, wind: 0.6, drone: 0.15, bell: 30 }
+  };
+  var PRESET_NAME = {
+    dawn: { ko: '새벽 산사', en: 'Dawn Hermitage' },
+    moon: { ko: '달빛 명상', en: 'Moonlit Meditation' },
+    deep: { ko: '깊은 숨결', en: 'Deep Breath' }
+  };
+  function applyPreset(id){
+    var p = PRESETS[id];
+    if (!p) return;
+    ensureAudio();
+    ['water', 'wind', 'drone'].forEach(function(n){
+      var ch = mixer[n];
+      ch.vol = p[n];
+      if (p[n] > 0) {
+        if (!ch.on) setChannel(n, true);
+        else if (ch.gain && actx) rampTo(ch.gain.gain, Math.max(0.0001, ch.vol * 0.9), 0.35, actx);
+      } else if (ch.on) {
+        setChannel(n, false);
+      }
+    });
+    setBellInterval(p.bell, true);
+    autoBell.last = Date.now();
+    activePreset = id;
+    lastPreset = id;
+    syncMixUI(); saveSoundPref();
+    toast(S('프리셋 “' + PRESET_NAME[id].ko + '”을 켰어요', 'Preset “' + PRESET_NAME[id].en + '” is on'));
+  }
+  each(document.querySelectorAll('.preset'), function(b){
+    b.addEventListener('click', function(){ applyPreset(b.getAttribute('data-preset')); });
+  });
+  if ($('mixStop')) $('mixStop').addEventListener('click', function(){
+    if (track && track.playing) trackPause();
+    ['water', 'wind', 'drone'].forEach(function(n){
+      if (mixer[n].on) { mixer[n].on = false; stopChannel(n); }
+    });
+    activePreset = null;
+    syncMixUI(); saveSoundPref();
+    toast(S('모든 소리를 멈췄어요', 'All sounds stopped'));
+  });
+
+  /* 히어로 배경음 퀵 버튼 — 기본은 명상 연주곡(달빛 옥경대). 켜져 있으면 일시정지 */
+  (function(){
+    var b = $('bgmBtn'); if (!b) return;
+    b.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (bgmQuickOn()) {
+        if (track && track.playing) trackPause();
+        ['water', 'wind', 'drone'].forEach(function(n){
+          if (mixer[n].on) { mixer[n].on = false; stopChannel(n); }
+        });
+        activePreset = null;
+        syncMixUI(); saveSoundPref();
+        toast(S('배경음을 멈췄어요', 'Background sound paused'));
+      } else {
+        trackPlay();
+        toast(S('♪ ' + trackTitle() + ' — 명상 연주곡을 틀었어요', '♪ ' + trackTitle() + ' — meditation track on'));
+      }
+    });
+  })();
+
+  /* =========================================================
+     v1.3 명상 연주곡 — mp3 파일(<audio loop>). 탭 때마다 재생 보장.
+     키: okg_bgm_track · okg_bgm_vol (사용자 tap 때만 저장)
+     ========================================================= */
+  var TRACKS = {
+    moonlight: { id: 'moonlight', file: 'bgm-moonlight.mp3', ko: '달빛 옥경대', en: 'Moonlight Okgyeongdae' },
+    piano: { id: 'piano', file: 'bgm-piano.mp3', ko: '고요한 산사', en: 'Quiet Sanctuary Piano' }
+  };
+  var TRACK_ORDER = ['moonlight', 'piano'];
+  var bgmAudio = $('bgmAudio');
+  var track = {
+    cur: store.get('okg_bgm_track') === 'piano' ? 'piano' : 'moonlight',
+    vol: 0.65,
+    playing: false
+  };
+  (function(){
+    var v = parseFloat(store.get('okg_bgm_vol'));
+    if (isFinite(v) && v >= 0 && v <= 1) track.vol = clamp(v, 0, 1);
+  })();
+  if (bgmAudio) {
+    bgmAudio.loop = true;
+    bgmAudio.preload = 'auto';
+    bgmAudio.volume = track.vol;
+    bgmAudio.dataset.track = track.cur;
+    bgmAudio.src = TRACKS[track.cur].file;
+  }
+  function trackTitle(k){ var t = TRACKS[k || track.cur]; return LANG === 'en' ? t.en : t.ko; }
+  function fmtTime(sec){ sec = Math.max(0, Math.floor(sec || 0)); var m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function setTrkBar(frac){ var b = $('trkBar'); if (b) b.style.width = Math.round(clamp(frac, 0, 1) * 100) + '%'; }
+  function updateTrkTime(){
+    var t = $('trkTime'); if (!t || !bgmAudio) return;
+    var d = isFinite(bgmAudio.duration) ? bgmAudio.duration : 0;
+    t.textContent = fmtTime(bgmAudio.currentTime) + ' / ' + fmtTime(d);
+    if (d > 0) setTrkBar(bgmAudio.currentTime / d);
+  }
+  function syncTrackUI(){
+    TRACK_ORDER.forEach(function(k){
+      var c = $('trkChip' + cap(k));
+      if (c) c.setAttribute('aria-pressed', k === track.cur ? 'true' : 'false');
+    });
+    var on = track.playing;
+    var p = $('trkPlay'), ico = $('trkIco'), txt = $('trkPlayTxt');
+    if (p) {
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      p.setAttribute('aria-label', LANG === 'en'
+        ? (on ? 'Pause the meditation track' : 'Play the meditation track')
+        : (on ? '명상 연주곡 일시정지' : '명상 연주곡 재생'));
+    }
+    if (ico) ico.textContent = on ? '❚❚' : '▶';
+    if (txt) txt.textContent = on ? S('일시정지', 'Pause') : S('재생', 'Play');
+    var sl = $('trkVol'), out = $('trkVolOut'), pct = Math.round(track.vol * 100);
+    if (sl) sl.value = pct;
+    if (out) out.textContent = pct + '%';
+    var st = $('trkState');
+    if (st) st.textContent = on
+      ? S('♪ ' + trackTitle() + ' — 명상 연주곡이 흐르는 중', '♪ ' + trackTitle() + ' — now playing')
+      : S('지금 고른 곡: ' + trackTitle() + ' — 재생을 누르면 잔잔하게 흐릅니다.', 'Selected: ' + trackTitle() + ' — press play, and it flows gently.');
+    if (bgmAudio) bgmAudio.dataset.track = track.cur;
+    updateMixState();
+    updateBgmBtn();
+  }
+  function trackPlay(){
+    if (!bgmAudio) return;
+    bgmAudio.loop = true;
+    var pr = null;
+    try { pr = bgmAudio.play(); } catch (e) { pr = null; }
+    if (pr && typeof pr.then === 'function') {
+      pr.catch(function(){
+        if (!bgmAudio.paused) return;
+        track.playing = false;
+        syncTrackUI();
+        toast(S('소리를 틀 수 없어요 — 다시 한 번 눌러 주세요', 'Could not start the sound — please tap again'));
+      });
+    }
+  }
+  function trackPause(){
+    if (bgmAudio) { try { bgmAudio.pause(); } catch (e) {} }
+    track.playing = false;
+    syncTrackUI();
+  }
+  function trackToggle(){
+    if (track.playing || (bgmAudio && !bgmAudio.paused && !bgmAudio.ended)) trackPause();
+    else trackPlay();
+  }
+  function selectTrack(k){
+    if (!TRACKS[k] || k === track.cur) return;
+    var wasOn = track.playing;
+    track.cur = k;
+    store.set('okg_bgm_track', k);
+    if (bgmAudio) {
+      try { bgmAudio.pause(); } catch (e) {}
+      bgmAudio.src = TRACKS[k].file;
+      try { bgmAudio.load(); } catch (e) {}
+    }
+    track.playing = false;
+    setTrkBar(0);
+    updateTrkTime();
+    if (wasOn) trackPlay(); else syncTrackUI();
+  }
+  if (bgmAudio) {
+    bgmAudio.addEventListener('play', function(){ track.playing = true; syncTrackUI(); });
+    bgmAudio.addEventListener('playing', function(){ track.playing = true; syncTrackUI(); });
+    bgmAudio.addEventListener('pause', function(){ track.playing = !bgmAudio.paused; syncTrackUI(); });
+    bgmAudio.addEventListener('ended', function(){ track.playing = false; syncTrackUI(); });
+    bgmAudio.addEventListener('loadedmetadata', updateTrkTime);
+    bgmAudio.addEventListener('timeupdate', updateTrkTime);
+    bgmAudio.addEventListener('error', function(){
+      track.playing = false; syncTrackUI();
+      toast(S('연주곡을 불러오지 못했어요', 'Could not load the track'));
+    });
+  }
+  TRACK_ORDER.forEach(function(k){
+    var c = $('trkChip' + cap(k));
+    if (c) c.addEventListener('click', function(){ selectTrack(k); });
+  });
+  if ($('trkPlay')) $('trkPlay').addEventListener('click', function(){ trackToggle(); });
+  if ($('trkVol')) {
+    $('trkVol').addEventListener('input', function(){
+      track.vol = clamp((parseInt(this.value, 10) || 0) / 100, 0, 1);
+      if (bgmAudio) bgmAudio.volume = track.vol;
+      var out = $('trkVolOut'); if (out) out.textContent = Math.round(track.vol * 100) + '%';
+    });
+    $('trkVol').addEventListener('change', function(){ store.set('okg_bgm_vol', String(track.vol)); });
+  }
+
+  loadSoundPref();
+  syncMixUI();
+  updateTrkTime();
+  setBellInterval(bellInterval, true);
+  autoBell.timer = setInterval(autoBellTick, 1000);
+  if (!AC) showNoAudio();
+
+  /* =========================================================
+     4-7-8 호흡
+     ========================================================= */
+  var BREATH = [{ ko: '들이마시기', en: 'Inhale', d: 4 }, { ko: '멈춤', en: 'Hold', d: 7 }, { ko: '내쉬기', en: 'Exhale', d: 8 }];
+  var br = { state: 'idle', phase: 0, elapsed: 0, raf: 0, last: 0 };
+  var breathOrb = $('breathOrb');
+  function easeInOut(x){ return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function drawBreath(){
+    var idle = (br.state === 'idle');
+    var ph = BREATH[br.phase];
+    var frac = idle ? 0 : clamp(br.elapsed / ph.d, 0, 1);
+    var s;
+    if (idle) s = 0.56;
+    else if (br.phase === 0) s = 0.56 + 0.44 * easeInOut(frac);
+    else if (br.phase === 1) s = 1.0;
+    else s = 1.0 - 0.44 * easeInOut(frac);
+    if (breathOrb) breathOrb.style.transform = 'scale(' + s.toFixed(3) + ')';
+    var phEl = $('breathPhase'), secEl = $('breathSec');
+    if (phEl) phEl.textContent = idle ? S(br.state === 'paused' ? '잠시 멈춤' : '준비', br.state === 'paused' ? 'Paused' : 'Ready') : S(ph.ko, ph.en);
+    if (secEl) {
+      if (idle) { secEl.textContent = '4 · 7 · 8'; secEl.classList.add('small'); }
+      else { secEl.textContent = String(Math.max(1, Math.ceil(ph.d - br.elapsed))); secEl.classList.remove('small'); }
+    }
+    var bt = $('breathToggle');
+    if (bt) bt.textContent = br.state === 'running' ? S('일시정지', 'Pause') : (br.state === 'paused' ? S('계속하기', 'Resume') : S('시작', 'Start'));
+  }
+  function breathPulse(){
+    if (!breathOrb) return;
+    breathOrb.classList.add('pulse');
+    setTimeout(function(){ breathOrb.classList.remove('pulse'); }, 450);
+  }
+  function breathFrame(ts){
+    if (br.state !== 'running') return;
+    var dt = br.last ? ts - br.last : 16;
+    br.last = ts;
+    if (dt > 250) dt = 250;
+    if (dt < 0) dt = 0;
+    br.elapsed += dt / 1000;
+    var guard = 0;
+    while (br.elapsed >= BREATH[br.phase].d && guard < 4) {
+      br.elapsed -= BREATH[br.phase].d;
+      guard++;
+      if (br.phase === 2) {
+        br.phase = 0;
+        stats.breath = lsBump('okg_breath_count', 1);
+        renderStats();
+        breathPulse();
+      } else {
+        br.phase += 1;
+      }
+    }
+    drawBreath();
+    br.raf = window.requestAnimationFrame(breathFrame);
+  }
+  if ($('breathToggle')) $('breathToggle').addEventListener('click', function(){
+    if (br.state === 'running') {
+      br.state = 'paused';
+      window.cancelAnimationFrame(br.raf);
+    } else {
+      if (br.state === 'idle') { br.phase = 0; br.elapsed = 0; }
+      br.state = 'running';
+      br.last = 0;
+      br.raf = window.requestAnimationFrame(breathFrame);
+    }
+    drawBreath();
+  });
+  if ($('breathReset')) $('breathReset').addEventListener('click', function(){
+    window.cancelAnimationFrame(br.raf);
+    br.state = 'idle'; br.phase = 0; br.elapsed = 0;
+    drawBreath();
+  });
+  drawBreath();
+
+  /* =========================================================
+     명상 타이머
+     ========================================================= */
+  var ARC = 2 * Math.PI * 70;
+  var timerArc = $('timerArc');
+  if (timerArc) timerArc.style.strokeDasharray = String(ARC);
+  var med = { minutes: 3, state: 'idle', remain: 3 * 60000, endAt: 0, timer: 0 };
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function medFmt(ms){
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(s / 60); s = s % 60;
+    return pad2(m) + ':' + pad2(s);
+  }
+  function medDraw(){
+    var tt = $('timerText'); if (tt) tt.textContent = medFmt(med.remain);
+    if (timerArc) {
+      var frac = clamp(med.remain / (med.minutes * 60000), 0, 1);
+      timerArc.style.strokeDashoffset = String(ARC * (1 - frac));
+    }
+    var ts = $('timerState');
+    if (ts) ts.textContent = med.state === 'idle'
+      ? (LANG === 'en' ? med.minutes + ' min' : med.minutes + '분')
+      : (med.state === 'running' ? S('고요히 머무는 중', 'Resting in stillness') : S('잠시 멈춤', 'Paused'));
+    var tb = $('timerToggle');
+    if (tb) tb.textContent = med.state === 'running' ? S('일시정지', 'Pause') : (med.state === 'paused' ? S('계속하기', 'Resume') : S('시작', 'Start'));
+  }
+  function medTick(){
+    med.remain = med.endAt - Date.now();
+    if (med.remain <= 0) { medComplete(); return; }
+    medDraw();
+  }
+  function medStart(){
+    ensureAudio();
+    if (med.state === 'idle') med.remain = med.minutes * 60000;
+    med.endAt = Date.now() + med.remain;
+    med.state = 'running';
+    clearInterval(med.timer);
+    med.timer = setInterval(medTick, 200);
+    autoBell.last = Date.now();
+    medDraw();
+  }
+  function medPause(){
+    clearInterval(med.timer); med.timer = 0;
+    med.remain = Math.max(0, med.endAt - Date.now());
+    med.state = 'paused';
+    medDraw();
+  }
+  function medStop(){
+    clearInterval(med.timer); med.timer = 0;
+    med.state = 'idle';
+    med.remain = med.minutes * 60000;
+    medDraw();
+  }
+  function medComplete(){
+    clearInterval(med.timer); med.timer = 0;
+    var mins = med.minutes;
+    med.state = 'idle';
+    med.remain = mins * 60000;
+    stats.med = lsBump('okg_med_count', 1);
+    stats.min = lsBump('okg_med_minutes', mins);
+    stats.bell = lsBump('okg_bell_count', 1);
+    renderStats();
+    medDraw();
+    playBell('temple', 1.0);
+    spawnRipple();
+    var el = $('bellTemple');
+    if (el) { el.classList.remove('ring'); void el.offsetWidth; el.classList.add('ring'); }
+    toast(S('명상 ' + mins + '분을 마쳤어요 — 범종이 울립니다', mins + '-minute meditation complete — the temple bell sounds'));
+  }
+  if ($('timerToggle')) $('timerToggle').addEventListener('click', function(){
+    if (med.state === 'running') { medPause(); return; }
+    medStart();
+  });
+  if ($('timerStop')) $('timerStop').addEventListener('click', function(){
+    if (med.state === 'idle') { toast(S('도는 타이머가 없어요', 'No timer is running')); return; }
+    medStop();
+    toast(S('명상을 그만두었어요 — 기록은 남기지 않아요', 'Meditation ended — nothing is recorded'));
+  });
+  each(document.querySelectorAll('.med-chip'), function(b){
+    b.addEventListener('click', function(){
+      if (med.state === 'running') { toast(S('타이머가 도는 동안에는 시간을 바꿀 수 없어요', 'The time cannot be changed while the timer runs')); return; }
+      clearInterval(med.timer); med.timer = 0;
+      med.minutes = parseInt(b.getAttribute('data-min'), 10) || 3;
+      med.state = 'idle';
+      med.remain = med.minutes * 60000;
+      each(document.querySelectorAll('.med-chip'), function(x){
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      medDraw();
+    });
+  });
+  medDraw();
+
+  /* =========================================================
+     오늘의 성찰 — 생각 · 말과글 · 행동 · 성찰 (4단계)
+     항목마다 개별 키: okg_ref_<YYYY-MM-DD-HHMMSS>
+     ========================================================= */
+  var REF_PREFIX = 'okg_ref_';
+  var REF_COLS = [['a', '생각', 'Thought'], ['b', '말과글', 'Word'], ['c', '행동', 'Action'], ['d', '성찰', 'Reflection']];
+  function refStamp(d){
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
+  }
+  function readRefs(){
+    var out = [];
+    store.keys().forEach(function(k){
+      if (!k || k.indexOf(REF_PREFIX) !== 0) return;
+      var raw = store.get(k);
+      if (!raw) return;
+      try {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') { o._k = k; out.push(o); }
+      } catch (e) {}
+    });
+    out.sort(function(x, y){
+      var a = String(y.t || ''), b = String(x.t || '');
+      if (a !== b) return a < b ? -1 : 1;
+      return y._k < x._k ? -1 : (y._k > x._k ? 1 : 0);
+    });
+    return out;
+  }
+  function fmtWhen(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var hh = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    if (LANG === 'en') {
+      var mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
+      var wde = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
+      return mo + ' ' + d.getDate() + ' (' + wde + ') ' + hh;
+    }
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wd + ') ' + hh;
+  }
+  function refItem(o){
+    var li = document.createElement('li'); li.className = 'ref-item';
+    var meta = document.createElement('div'); meta.className = 'ref-meta';
+    var when = document.createElement('span'); when.className = 'ref-when'; when.textContent = fmtWhen(o.t);
+    var del = document.createElement('button'); del.type = 'button'; del.className = 'ref-del'; del.textContent = S('삭제', 'Delete');
+    del.setAttribute('aria-label', LANG === 'en' ? ('Delete reflection from ' + (fmtWhen(o.t) || 'this entry')) : ((fmtWhen(o.t) || '이') + ' 성찰 지우기'));
+    var armed = false, armTimer = 0;
+    del.addEventListener('click', function(){
+      if (!armed) {
+        armed = true; del.textContent = S('한 번 더 누르면 지워요', 'Tap again to delete'); del.classList.add('armed');
+        clearTimeout(armTimer);
+        armTimer = setTimeout(function(){ armed = false; del.textContent = S('삭제', 'Delete'); del.classList.remove('armed'); }, 3200);
+        return;
+      }
+      clearTimeout(armTimer);
+      store.del(o._k);
+      renderRefs();
+      toast(S('성찰 한 줄을 지웠어요', 'One reflection line deleted'));
+    });
+    meta.appendChild(when); meta.appendChild(del); li.appendChild(meta);
+    var dl = document.createElement('dl'); dl.className = 'ref-dl';
+    REF_COLS.forEach(function(p){
+      if (!o[p[0]]) return;
+      var row = document.createElement('div'); row.className = 'ref-row';
+      var dt = document.createElement('dt'); dt.textContent = LANG === 'en' ? p[2] : p[1];
+      var dd = document.createElement('dd'); dd.textContent = String(o[p[0]]);
+      row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+    });
+    li.appendChild(dl);
+    return li;
+  }
+  function renderRefs(){
+    var ul = $('refList');
+    if (!ul) return;
+    var list = readRefs();
+    ul.textContent = '';
+    list.forEach(function(o){ ul.appendChild(refItem(o)); });
+    var c = $('rfCount'); if (c) c.textContent = String(list.length);
+    var e = $('refEmpty'); if (e) e.hidden = list.length > 0;
+  }
+  function saveReflect(ev){
+    if (ev) ev.preventDefault();
+    var vals = {
+      a: ($('rfThink').value || '').trim(),
+      b: ($('rfSay').value || '').trim(),
+      c: ($('rfAct').value || '').trim(),
+      d: ($('rfReflect').value || '').trim()
+    };
+    if (!vals.a && !vals.b && !vals.c && !vals.d) {
+      toast(S('한 칸이라도 적어 주세요', 'Please write at least one line'));
+      try { $('rfThink').focus(); } catch (e) {}
+      return;
+    }
+    var now = new Date();
+    var base = REF_PREFIX + refStamp(now);
+    var key = base, n = 2;
+    while (store.get(key) !== null) { key = base + '-' + n; n++; }
+    var rec = { t: now.toISOString(), a: vals.a, b: vals.b, c: vals.c, d: vals.d };
+    store.set(key, JSON.stringify(rec));
+    $('rfThink').value = ''; $('rfSay').value = ''; $('rfAct').value = ''; $('rfReflect').value = '';
+    renderRefs();
+    toast(S('오늘의 성찰 한 줄을 남겼어요', 'Today’s reflection line saved'));
+  }
+  if ($('reflectForm')) $('reflectForm').addEventListener('submit', saveReflect);
+  renderRefs();
+
+  /* =========================================================
+     수련 — 팔성(八性) 등불 제단 · 태극 빈 자리
+     8등불 = 8괘 × 8성품 · 키: okg_lantern_1..8, okg_lantern_vow (사용자 탭 때만 쓰기)
+     ========================================================= */
+  var LANTERNS = [
+    { id: 1, tri: '乾', glyph: '☰', koA: '하늘', koB: '정성', enA: 'Heaven', enB: 'Sincerity',
+      vowKo: '하는 일마다 한결같이, 처음 마음을 지키겠습니다.',
+      vowEn: 'In all I do, I keep my first intention steady.' },
+    { id: 2, tri: '兌', glyph: '☱', koA: '기쁨', koB: '온화', enA: 'Lake', enB: 'Warmth',
+      vowKo: '오늘 스치는 사람마다 한 번 더 온기를 건네겠습니다.',
+      vowEn: 'To each person I meet today, I pass on a little more warmth.' },
+    { id: 3, tri: '離', glyph: '☲', koA: '밝음', koB: '지혜', enA: 'Fire', enB: 'Clarity',
+      vowKo: '흐린 마음에 불을 밝혀, 있는 그대로를 보겠습니다.',
+      vowEn: 'I light a flame in the haze and see things as they are.' },
+    { id: 4, tri: '震', glyph: '☳', koA: '우레', koB: '시작', enA: 'Thunder', enB: 'Courage',
+      vowKo: '떨려도 먼저 일어나, 오늘의 첫 걸음을 떼겠습니다.',
+      vowEn: 'Though I tremble, I rise first and take today’s first step.' },
+    { id: 5, tri: '巽', glyph: '☴', koA: '바람', koB: '겸손', enA: 'Wind', enB: 'Humility',
+      vowKo: '낮게 스며드는 바람처럼, 내 고집을 한 겹 내려놓겠습니다.',
+      vowEn: 'Like wind that seeps in low, I set down one layer of my own insistence.' },
+    { id: 6, tri: '坎', glyph: '☵', koA: '물', koB: '통찰', enA: 'Water', enB: 'Insight',
+      vowKo: '바위를 돌아가듯, 한 번 더 깊이 들여다보겠습니다.',
+      vowEn: 'Like water that finds its way round the rock, I look once more, more deeply.' },
+    { id: 7, tri: '艮', glyph: '☶', koA: '산', koB: '고요', enA: 'Mountain', enB: 'Stillness',
+      vowKo: '잠시 멈춰 서서, 이 순간에 온전히 머물겠습니다.',
+      vowEn: 'I pause where I stand and stay wholly in this moment.' },
+    { id: 8, tri: '坤', glyph: '☷', koA: '땅', koB: '포용', enA: 'Earth', enB: 'Embrace',
+      vowKo: '내려앉아 넓게 품듯, 오늘의 사람들을 받아들이겠습니다.',
+      vowEn: 'Settled low and holding wide, I embrace the people of today.' }
+  ];
+  var lanternOn = [false, false, false, false, false, false, false, false];
+  var vowSel = 0;
+  LANTERNS.forEach(function(L, i){ if (store.get('okg_lantern_' + L.id) === '1') lanternOn[i] = true; });
+  (function(){
+    var v = parseInt(store.get('okg_lantern_vow'), 10);
+    vowSel = (v >= 1 && v <= 8) ? v : 0;
+  })();
+
+  function lanternLabel(L, full){
+    if (LANG === 'en') return L.tri + ' ' + L.glyph + ' ' + L.enA + ' · ' + L.enB;
+    return L.tri + ' ' + L.glyph + ' ' + L.koA + '·' + L.koB;
+  }
+  (function buildAltar(){
+    var altar = $('altar');
+    if (!altar) return;
+    LANTERNS.forEach(function(L, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'lamp'; b.setAttribute('data-lantern', String(L.id));
+      b.setAttribute('aria-pressed', 'false');
+      var ang = (-90 + i * 45) * Math.PI / 180;
+      b.style.left = (50 + 38 * Math.cos(ang)).toFixed(2) + '%';
+      b.style.top = (50 + 38 * Math.sin(ang)).toFixed(2) + '%';
+      var g = document.createElement('span'); g.className = 'lamp-g'; g.textContent = L.glyph; g.setAttribute('aria-hidden', 'true');
+      var k = document.createElement('span'); k.className = 'lk'; k.setAttribute('aria-hidden', 'true');
+      b.appendChild(g); b.appendChild(k);
+      b.addEventListener('click', function(){ toggleLantern(i); });
+      altar.appendChild(b);
+    });
+    var seat = document.createElement('button');
+    seat.type = 'button'; seat.className = 'taiji'; seat.id = 'taijiSeat';
+    seat.innerHTML = '<span class="tj-mark" aria-hidden="true">\u262F\uFE0E</span><span class="tj-word" aria-hidden="true">無爲</span>';
+    seat.addEventListener('click', tapTaiji);
+    altar.appendChild(seat);
+
+    var grid = $('vowGrid');
+    if (grid) {
+      LANTERNS.forEach(function(L, i){
+        var cb = document.createElement('button');
+        cb.type = 'button'; cb.className = 'vow'; cb.setAttribute('data-vow', String(L.id));
+        cb.setAttribute('aria-pressed', 'false');
+        var a = document.createElement('span'); a.className = 'vw';
+        var gg = document.createElement('span'); gg.className = 'vg'; gg.textContent = L.glyph; gg.setAttribute('aria-hidden', 'true');
+        var w1 = document.createElement('span'); w1.className = 'vwa';
+        a.appendChild(gg); a.appendChild(document.createTextNode(' ')); a.appendChild(w1);
+        var w2 = document.createElement('span'); w2.className = 'vu';
+        cb.appendChild(a); cb.appendChild(w2);
+        cb.addEventListener('click', function(){ chooseVow(i); });
+        grid.appendChild(cb);
+      });
+    }
+  })();
+
+  function renderLanterns(){
+    var on = 0;
+    each(document.querySelectorAll('.lamp[data-lantern]'), function(b){
+      var id = parseInt(b.getAttribute('data-lantern'), 10);
+      var L = LANTERNS[id - 1];
+      var isOn = !!lanternOn[id - 1];
+      if (isOn) on++;
+      b.classList.toggle('on', isOn);
+      b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      b.setAttribute('aria-label', LANG === 'en'
+        ? (lanternLabel(L) + ' lantern — ' + (isOn ? 'lit, tap to dim' : 'unlit, tap to light'))
+        : (lanternLabel(L) + ' 등불 — ' + (isOn ? '켜짐, 누르면 끄기' : '꺼짐, 누르면 밝히기')));
+      var k = b.querySelector('.lk');
+      if (k) k.textContent = LANG === 'en' ? L.enB : L.koB;
+    });
+    var lc = $('lanternCount'); if (lc) lc.textContent = on;
+    var seat = $('taijiSeat');
+    if (seat) seat.setAttribute('aria-label', S('태극 자리 — 비워 둔 자리, 누르면 고요히 숨 고르기', 'Taiji seat — the empty centre, tap to rest in stillness'));
+    each(document.querySelectorAll('.vow[data-vow]'), function(cb){
+      var id = parseInt(cb.getAttribute('data-vow'), 10), L = LANTERNS[id - 1];
+      cb.setAttribute('aria-pressed', vowSel === id ? 'true' : 'false');
+      var w1 = cb.querySelector('.vwa'), w2 = cb.querySelector('.vu');
+      if (w1) w1.textContent = LANG === 'en' ? L.enA : L.koA;
+      if (w2) w2.textContent = LANG === 'en' ? L.enB : L.koB;
+      cb.setAttribute('aria-label', LANG === 'en'
+        ? (lanternLabel(L) + ' — set as today’s vow')
+        : (lanternLabel(L) + ' — 오늘의 다짐으로 고르기'));
+    });
+    var vl = $('vowLine');
+    if (vl) {
+      vl.textContent = '';
+      if (vowSel >= 1) {
+        var vL = LANTERNS[vowSel - 1];
+        var bb = document.createElement('b');
+        bb.textContent = S('오늘의 다짐 — ', 'Today’s vow — ') + lanternLabel(vL);
+        vl.appendChild(bb);
+        vl.appendChild(document.createTextNode(' — ' + (LANG === 'en' ? vL.vowEn : vL.vowKo)));
+        vl.classList.add('set');
+      } else {
+        vl.textContent = S('여덟 마음 가운데 오늘 밝힐 하나를 눌러 보세요.', 'Press one of the eight hearts to set today’s vow.');
+        vl.classList.remove('set');
+      }
+    }
+  }
+  function toggleLantern(i){
+    var L = LANTERNS[i];
+    lanternOn[i] = !lanternOn[i];
+    store.set('okg_lantern_' + L.id, lanternOn[i] ? '1' : '0');
+    renderLanterns();
+    var on = 0; lanternOn.forEach(function(x){ if (x) on++; });
+    if (lanternOn[i]) {
+      if (on === 8) {
+        playBell('singing', 0.24);
+        playBell('temple', 0.4);
+        toast(S('여덟 등불이 모두 밝아졌습니다 — 오늘의 팔성(八性)을 밝혔습니다', 'All eight lanterns are lit — the eight virtues shine today'));
+      } else {
+        playBell('singing', 0.26);
+        toast(S(lanternLabel(L) + ' 등불을 밝혔습니다', 'Lit — ' + lanternLabel(L)));
+      }
+    } else {
+      playBell('singing', 0.13);
+      toast(S(lanternLabel(L) + ' 등불을 꺼 두었습니다', 'Dimmed — ' + lanternLabel(L)));
+    }
+  }
+  function tapTaiji(){
+    playBell('temple', 0.2);
+    toast(S('태극 자리는 비워 둡니다 — 고요히 숨을 고르세요', 'The center seat stays empty — rest in stillness.'));
+  }
+  function chooseVow(i){
+    var id = i + 1, L = LANTERNS[i];
+    if (vowSel === id) {
+      vowSel = 0; store.set('okg_lantern_vow', '0'); playBell('singing', 0.12);
+    } else {
+      vowSel = id; store.set('okg_lantern_vow', String(id)); playBell('singing', 0.2);
+      toast(LANG === 'en' ? ('Today’s vow — ' + L.enA + ' · ' + L.enB) : ('오늘의 다짐 — ' + L.koA + '·' + L.koB));
+    }
+    renderLanterns();
+  }
+  if ($('lanternAllOff')) $('lanternAllOff').addEventListener('click', function(){
+    if (lanternOn.indexOf(true) === -1) { toast(S('켜 둔 등불이 없습니다', 'No lantern is lit')); return; }
+    LANTERNS.forEach(function(L, i){ lanternOn[i] = false; store.set('okg_lantern_' + L.id, '0'); });
+    renderLanterns();
+    playBell('singing', 0.15);
+    toast(S('여덟 등불을 모두 꺼 두었습니다', 'All eight lanterns are dimmed'));
+  });
+
+  /* =========================================================
+     수련 — 손가락 염주 카운터 (10성 / 108)
+     키: okg_bead_count · okg_bead_mode · okg_bead_cycles (탭 때만 쓰기)
+     ========================================================= */
+  var STARS = [
+    { ko: '비견', hanja: '比肩', en: 'Self', tipKo: '나와 같은 별 — 내 안의 또 다른 나를 곁눈질한다.', tipEn: 'The star beside me — a side glance at another self within.' },
+    { ko: '겁재', hanja: '劫財', en: 'Rival', tipKo: '겨루는 별 — 견제를 배우고, 함께 달리는 법도 익힌다.', tipEn: 'The star that vies — learn the check, and learn to run together.' },
+    { ko: '식신', hanja: '食神', en: 'Expression', tipKo: '표현하는 별 — 안의 것을 즐겁게 꺼내 놓는다.', tipEn: 'The star that expresses — what is within, brought out with delight.' },
+    { ko: '상관', hanja: '傷官', en: 'Talent', tipKo: '빼어난 재주 — 예법을 넘어 나만의 결을 만든다.', tipEn: 'The star of talent — beyond the rule, a rhythm of one’s own.' },
+    { ko: '편재', hanja: '偏財', en: 'Venture', tipKo: '거친 재물 — 넓게 뻗어 새 길을 트는 별.', tipEn: 'The star of venture — reaching wide, opening new roads.' },
+    { ko: '정재', hanja: '正財', en: 'Wealth', tipKo: '바른 재물 — 정성껏 쌓고 지키는 별.', tipEn: 'The star of wealth — built and kept with care.' },
+    { ko: '편관', hanja: '偏官', en: 'Drive', tipKo: '매운 벼리 — 나를 혹독하게 단련하는 별.', tipEn: 'The star of drive — the keen edge that tempers me.' },
+    { ko: '정관', hanja: '正官', en: 'Duty', tipKo: '바른 벼리 — 반듯하게 지켜야 할 도리를 세운다.', tipEn: 'The star of duty — the upright order to keep.' },
+    { ko: '편인', hanja: '偏印', en: 'Insight', tipKo: '곁의 배움 — 길에서 얻는 낯선 지혜.', tipEn: 'The star of insight — unfamiliar wisdom gathered on the road.' },
+    { ko: '정인', hanja: '正印', en: 'Wisdom', tipKo: '정다운 배움 — 나를 길러 주는 정다운 스승.', tipEn: 'The star of wisdom — the kind teacher who nurtures me.' }
+  ];
+  var beadState = {
+    mode: (store.get('okg_bead_mode') === '108') ? '108' : '10',
+    cycles: lsNum('okg_bead_cycles'),
+    count: lsNum('okg_bead_count')
+  };
+  function beadLimit(){ return beadState.mode === '108' ? 108 : 10; }
+  if (beadState.count >= beadLimit()) beadState.count = beadState.count % beadLimit();
+  var beadNS = 'http://www.w3.org/2000/svg';
+  var beadArmTimer = 0;
+  function disarmBeadReset(){
+    var btn = $('beadReset'); if (!btn) return;
+    btn.classList.remove('armed');
+    btn.textContent = S('초기화', 'Reset');
+    btn.setAttribute('aria-label', S('염주 현재 수와 완주 바퀴 초기화', 'Reset the mala count and cycles'));
+  }
+  function renderBead(){
+    var lim = beadLimit(), n = beadState.count;
+    each(document.querySelectorAll('[data-beadmode]'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-beadmode') === beadState.mode ? 'true' : 'false');
+    });
+    var svg = $('beadSvg');
+    if (svg) {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var C = 2 * Math.PI * 100;
+      var tr = document.createElementNS(beadNS, 'circle');
+      tr.setAttribute('cx', '120'); tr.setAttribute('cy', '120'); tr.setAttribute('r', '100'); tr.setAttribute('class', 'bead-track');
+      svg.appendChild(tr);
+      var arc = document.createElementNS(beadNS, 'circle');
+      arc.setAttribute('cx', '120'); arc.setAttribute('cy', '120'); arc.setAttribute('r', '100');
+      arc.setAttribute('class', 'bead-arc');
+      arc.setAttribute('stroke-dasharray', C.toFixed(2));
+      arc.setAttribute('stroke-dashoffset', (C * (1 - n / lim)).toFixed(2));
+      arc.setAttribute('transform', 'rotate(-90 120 120)');
+      svg.appendChild(arc);
+      for (var i = 0; i < lim; i++) {
+        var ang = (-90 + i * 360 / lim) * Math.PI / 180;
+        var c = document.createElementNS(beadNS, 'circle');
+        c.setAttribute('cx', (120 + 100 * Math.cos(ang)).toFixed(2));
+        c.setAttribute('cy', (120 + 100 * Math.sin(ang)).toFixed(2));
+        c.setAttribute('r', lim === 108 ? '2.2' : '4.8');
+        c.setAttribute('class', 'bead-dot' + (i < n ? ' lit' : ''));
+        svg.appendChild(c);
+      }
+    }
+    if ($('beadNum')) $('beadNum').textContent = n;
+    if ($('beadDen')) $('beadDen').textContent = '/ ' + lim;
+    if ($('beadCount')) $('beadCount').textContent = n;
+    if ($('beadLimit')) $('beadLimit').textContent = lim;
+    if ($('beadCycles')) $('beadCycles').textContent = beadState.cycles;
+    var btn = $('beadBtn');
+    if (btn) btn.setAttribute('aria-label', LANG === 'en' ? ('Roll one bead — next, ' + (n + 1) + ' of ' + lim) : ('염주 한 알 굴리기 — ' + (n + 1) + '번째 / ' + lim));
+    if (beadState.mode === '10') {
+      var s = STARS[n % 10] || STARS[0];
+      if ($('beadStar')) $('beadStar').textContent = LANG === 'en' ? s.en : s.ko;
+      if ($('beadHanja')) $('beadHanja').textContent = s.hanja;
+      if ($('beadTip')) $('beadTip').textContent = LANG === 'en' ? s.tipEn : s.tipKo;
+    } else {
+      if ($('beadStar')) $('beadStar').textContent = S('108알', '108 Beads');
+      if ($('beadHanja')) $('beadHanja').textContent = '百八';
+      if ($('beadTip')) $('beadTip').textContent = n === 0
+        ? S('숨을 내쉬며 첫 알을 굴려 보세요 — 108알이면 한 바퀴입니다.', 'Breathe out and roll the first bead — 108 beads make one round.')
+        : S('108알 중 ' + n + '번째 알 — 숨을 내쉬며 한 알씩.', 'Bead ' + n + ' of 108 — breathe out, one bead at a time.');
+    }
+  }
+  function beadTap(){
+    var lim = beadLimit();
+    beadState.count += 1;
+    var complete = false;
+    if (beadState.count >= lim) { beadState.count = 0; beadState.cycles += 1; complete = true; }
+    store.set('okg_bead_count', beadState.count);
+    if (complete) store.set('okg_bead_cycles', beadState.cycles);
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    if (complete) {
+      playBell('temple', 0.85);
+      spawnRipple();
+      toast(beadState.mode === '108'
+        ? S('108알을 모두 굴렸습니다 — 완주 ' + beadState.cycles + '바퀴 · 범종이 울립니다', 'All 108 beads rolled — cycles completed: ' + beadState.cycles + ' · the temple bell sounds')
+        : S('10성 한 바퀴를 마쳤습니다 — 완주 ' + beadState.cycles + '바퀴 · 범종이 울립니다', 'Ten Stars — one cycle complete, completed cycles: ' + beadState.cycles + ' · the temple bell sounds'));
+    } else {
+      playTick(beadState.mode === '10' ? 784 * Math.pow(1.0595, beadState.count) : 1046, 0.2);
+    }
+    disarmBeadReset();
+    clearTimeout(beadArmTimer);
+    var bb = $('beadBtn');
+    if (bb) { bb.classList.remove('tick'); void bb.offsetWidth; bb.classList.add('tick'); }
+    renderBead();
+  }
+  if ($('beadBtn')) $('beadBtn').addEventListener('click', beadTap);
+  each(document.querySelectorAll('[data-beadmode]'), function(b){
+    b.addEventListener('click', function(){
+      var m = b.getAttribute('data-beadmode');
+      if (m === beadState.mode) return;
+      beadState.mode = m;
+      store.set('okg_bead_mode', m);
+      var lim = beadLimit();
+      if (beadState.count >= lim) { beadState.count = beadState.count % lim; store.set('okg_bead_count', beadState.count); }
+      disarmBeadReset();
+      renderBead();
+      toast(m === '108'
+        ? S('108 모드 — 조용히 한 알씩, 108알을 굴립니다', '108 mode — quietly, one bead at a time, to 108')
+        : S('10성 모드 — 별 열 자리를 한 바퀴씩 셉니다', 'Ten Stars mode — one round of ten star seats'));
+    });
+  });
+  if ($('beadReset')) $('beadReset').addEventListener('click', function(){
+    var btn = this;
+    if (!btn.classList.contains('armed')) {
+      btn.classList.add('armed');
+      btn.textContent = S('한 번 더 누르면 비워요', 'Tap again to reset');
+      btn.setAttribute('aria-label', S('한 번 더 누르면 염주를 초기화합니다', 'Tap again to reset the mala'));
+      clearTimeout(beadArmTimer);
+      beadArmTimer = setTimeout(function(){ disarmBeadReset(); }, 3200);
+      return;
+    }
+    clearTimeout(beadArmTimer);
+    beadState.count = 0; beadState.cycles = 0;
+    store.set('okg_bead_count', '0');
+    store.set('okg_bead_cycles', '0');
+    disarmBeadReset();
+    renderBead();
+    toast(S('염주를 초기화했어요 — 처음 알부터', 'Mala reset — back to the first bead'));
+  });
+  renderLanterns();
+  renderBead();
+
+  /* =========================================================
+     전시관 — 라이트박스
+     ========================================================= */
+  var lightbox = $('lightbox');
+  var lbImg = $('lbImg');
+  var lbCap = lightbox ? lightbox.querySelector('.lb-cap') : null;
+  var lbFrom = null;
+  function openLB(btn){
+    if (!lightbox) return;
+    if (btn) {
+      var en = (LANG === 'en');
+      var inner = btn.querySelector('img');
+      var src = btn.getAttribute('data-src') || (inner ? inner.getAttribute('src') : '');
+      if (lbImg && src) {
+        lbImg.src = src;
+        lbImg.alt = (en ? btn.getAttribute('data-alt-en') : btn.getAttribute('data-alt')) || (inner ? inner.alt : S('옥경대 화보', 'Okgyeongdae panorama'));
+      }
+      if (lbCap) lbCap.textContent = (en ? btn.getAttribute('data-cap-en') : btn.getAttribute('data-cap')) || '';
+      lbFrom = btn;
+    }
+    lightbox.hidden = false;
+    document.body.classList.add('no-scroll');
+    try { $('lbClose').focus(); } catch (e) {}
+  }
+  function closeLB(){
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    if (sheet.hidden) document.body.classList.remove('no-scroll');
+    try { (lbFrom || $('openLightbox')).focus(); } catch (e) {}
+  }
+  each(document.querySelectorAll('.expo-frame'), function(btn){
+    btn.addEventListener('click', function(){ openLB(btn); });
+  });
+  if ($('lbClose')) $('lbClose').addEventListener('click', closeLB);
+  if (lightbox) lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLB(); });
+
+  /* =========================================================
+     언어 적용 — KO ↔ EN (정적 data-en 노드 + 동적 렌더러 함께)
+     ========================================================= */
+  function applyLang(lang, quiet){
+    LANG = (lang === 'en') ? 'en' : 'ko';
+    document.documentElement.lang = LANG;
+    document.title = LANG === 'en' ? 'Okgyeongdae · Future Zhen (震 ☳) Digital Mountain Sanctuary' : '옥경대 · 미래 진괘(震 ☳) 디지털 산사';
+    each(document.querySelectorAll('[data-en]'), function(el){
+      if (!el.hasAttribute('data-ko')) el.setAttribute('data-ko', el.textContent);
+      el.textContent = LANG === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-ko');
+    });
+    each(document.querySelectorAll('[data-en-aria]'), function(el){
+      if (!el.hasAttribute('data-ko-aria')) el.setAttribute('data-ko-aria', el.getAttribute('aria-label') || '');
+      el.setAttribute('aria-label', LANG === 'en' ? el.getAttribute('data-en-aria') : el.getAttribute('data-ko-aria'));
+    });
+    each(document.querySelectorAll('[data-en-ph]'), function(el){
+      if (!el.hasAttribute('data-ko-ph')) el.setAttribute('data-ko-ph', el.getAttribute('placeholder') || '');
+      el.setAttribute('placeholder', LANG === 'en' ? el.getAttribute('data-en-ph') : el.getAttribute('data-ko-ph'));
+    });
+    each(document.querySelectorAll('[data-en-alt]'), function(el){
+      if (!el.hasAttribute('data-ko-alt')) el.setAttribute('data-ko-alt', el.getAttribute('alt') || '');
+      el.setAttribute('alt', LANG === 'en' ? el.getAttribute('data-en-alt') : el.getAttribute('data-ko-alt'));
+    });
+    each(document.querySelectorAll('[data-en-href]'), function(el){
+      if (!el.hasAttribute('data-ko-href')) el.setAttribute('data-ko-href', el.getAttribute('href') || '');
+      el.setAttribute('href', LANG === 'en' ? el.getAttribute('data-en-href') : el.getAttribute('data-ko-href'));
+    });
+    var lb = $('langBtn');
+    if (lb) {
+      lb.setAttribute('data-lang', LANG);
+      lb.setAttribute('aria-label', LANG === 'en' ? 'Switch language to 한국어' : '언어 전환 — switch to English');
+    }
+    renderStats();
+    updateZoneSeen();
+    renderLanterns();
+    disarmBeadReset();
+    renderBead();
+    renderRefs();
+    syncMixUI();
+    drawBreath();
+    medDraw();
+    if ($('audioNote')) $('audioNote').textContent = audioNoteText();
+    if (curZone && sheet && !sheet.hidden) fillSheet(curZone);
+    if (!quiet) toast(LANG === 'en' ? 'Switched to English' : '한국어로 전환했습니다');
+  }
+  if ($('langBtn')) $('langBtn').addEventListener('click', function(){
+    var next = (LANG === 'en') ? 'ko' : 'en';
+    store.set('okg_lang', next);
+    applyLang(next, false);
+  });
+  var savedLang = store.get('okg_lang');
+  applyLang(savedLang === 'en' ? 'en' : 'ko', true);
+
+  /* ---------- Esc 닫기 ---------- */
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (lightbox && !lightbox.hidden) { closeLB(); return; }
+    if (sheet && !sheet.hidden) closeSheet();
+  });
+})();
+</script>
+</body>
+</html>

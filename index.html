@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07101F">
+<meta name="theme-color" content="#ECF2EF" media="(prefers-color-scheme: light)">
+<title>ESS 포털 · 우주 8괘 디지털 도량</title>
+<meta name="description" content="옥경대 · 사팔나비 서접도 위상 Lab · 서접도 마방진 퍼즐 · ESS 공부방 · 야매사주 — 다섯 전각이 한 문으로 열리는 정적 웹 포털">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ESS 포털 · 우주 8괘 디지털 도량">
+<meta property="og:description" content="옥경대 · 사팔나비 서접도 위상 Lab · 서접도 마방진 퍼즐 · ESS 공부방 · 야매사주 — 다섯 전각이 한 문으로 열리는 정적 웹 포털">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ess729.github.io/okgyeongdae/okgyeongdae-jin.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1A33'/%3E%3Crect x='10' y='12' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='35' y='12' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='10' y='26' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='35' y='26' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='10' y='40' width='44' height='8' rx='2.5' fill='%23F2D180'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =======================================================================
+   ESS 포털 · 우주 8괘 디지털 도량 — 화면의 결
+   남청(쪽빛) 밤하늘 + 금박(황동) + 청옥(옥빛) · 밤/낮 자동 대응.
+   ======================================================================= */
+:root, html[data-theme="dark"]{
+  color-scheme: dark;
+  --sans: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --serif: Hahmlet, 'Nanum Myeongjo', Batang, 'Noto Serif KR', serif;
+  --bg: #07101F;
+  --bg-glow: radial-gradient(900px 520px at 50% -10%, rgba(62,116,196,.30), transparent 68%), radial-gradient(760px 480px at 105% 104%, rgba(242,209,128,.08), transparent 70%);
+  --ink: #EDF3FC;
+  --ink-2: #A9BCD8;
+  --ink-3: #8EA2C2;
+  --jade: #BFE6D8;
+  --jade-2: #7CC7B6;
+  --gold: #F2D180;
+  --gold-2: #E0B95F;
+  --gold-soft: rgba(242,209,128,.14);
+  --gold-line: rgba(242,209,128,.38);
+  --line: rgba(191,230,216,.18);
+  --card: rgba(255,255,255,.055);
+  --card-2: rgba(255,255,255,.085);
+  --nav-bg: rgba(7,14,30,.86);
+  --shadow: 0 16px 40px rgba(0,0,0,.42);
+  --seal-bg: rgba(242,209,128,.07);
+  --on-gold: #1A1406;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    color-scheme: light;
+    --bg: #ECF2EF;
+    --bg-glow: radial-gradient(900px 520px at 50% -10%, rgba(120,180,168,.35), transparent 68%), radial-gradient(760px 480px at 105% 104%, rgba(242,209,128,.22), transparent 70%);
+    --ink: #14233A;
+    --ink-2: #41546C;
+    --ink-3: #566982;
+    --jade: #1C6B5C;
+    --jade-2: #2A8A77;
+    --gold: #8A6210;
+    --gold-2: #6F4E0A;
+    --gold-soft: rgba(160,115,25,.12);
+    --gold-line: rgba(138,98,16,.35);
+    --line: rgba(20,35,56,.16);
+    --card: rgba(255,255,255,.72);
+    --card-2: rgba(255,255,255,.92);
+    --nav-bg: rgba(250,252,250,.88);
+    --shadow: 0 12px 30px rgba(20,35,56,.10);
+    --seal-bg: rgba(255,255,255,.66);
+    --on-gold: #FFFFFF;
+  }
+}
+html[data-theme="light"]{
+  color-scheme: light;
+  --bg: #ECF2EF;
+  --bg-glow: radial-gradient(900px 520px at 50% -10%, rgba(120,180,168,.35), transparent 68%), radial-gradient(760px 480px at 105% 104%, rgba(242,209,128,.22), transparent 70%);
+  --ink: #14233A;
+  --ink-2: #41546C;
+  --ink-3: #566982;
+  --jade: #1C6B5C;
+  --jade-2: #2A8A77;
+  --gold: #8A6210;
+  --gold-2: #6F4E0A;
+  --gold-soft: rgba(160,115,25,.12);
+  --gold-line: rgba(138,98,16,.35);
+  --line: rgba(20,35,56,.16);
+  --card: rgba(255,255,255,.72);
+  --card-2: rgba(255,255,255,.92);
+  --nav-bg: rgba(250,252,250,.88);
+  --shadow: 0 12px 30px rgba(20,35,56,.10);
+  --seal-bg: rgba(255,255,255,.66);
+  --on-gold: #FFFFFF;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:16px; line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent; min-height:100vh;
+}
+body::before{content:""; position:fixed; inset:0; z-index:-1; background:var(--bg-glow), var(--bg); pointer-events:none}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+
+/* ---------- 윗머리 ---------- */
+.top{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:var(--nav-bg); backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:0; text-decoration:none}
+.brand-mark{
+  flex:none; width:40px; height:40px; border-radius:12px; display:grid; place-items:center;
+  background:linear-gradient(155deg, #F2D180, #C9953E); color:#17130A;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.12), 0 4px 14px rgba(0,0,0,.28);
+}
+.brand-mark svg{display:block; width:24px; height:24px}
+.brand-t{display:flex; flex-direction:column; min-width:0}
+.brand-t b{font-family:var(--serif); font-size:17px; font-weight:700; letter-spacing:.04em; line-height:1.25; white-space:nowrap}
+.brand-t small{font-size:11.5px; color:var(--ink-2); letter-spacing:.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.top-r{display:flex; align-items:center; gap:8px; flex:none}
+.seg{display:inline-flex; padding:3px; border-radius:999px; border:1px solid var(--gold-line); background:var(--card); gap:2px}
+.seg button{
+  appearance:none; border:0; background:transparent; color:var(--ink-2); font-size:12.5px; font-weight:700;
+  min-height:32px; padding:0 11px; border-radius:999px; cursor:pointer; letter-spacing:.03em; line-height:1;
+}
+.seg button[aria-pressed="true"]{background:var(--gold); color:var(--on-gold); box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.icon-btn{
+  appearance:none; width:40px; height:40px; border-radius:999px; border:1px solid var(--gold-line);
+  background:var(--card); color:var(--gold); font-size:17px; line-height:1; cursor:pointer; display:grid; place-items:center;
+}
+.icon-btn:active{transform:scale(.95)}
+
+/* ---------- 본문 틀 ---------- */
+.wrap{max-width:1080px; margin:0 auto; padding:14px 16px 30px}
+@media (min-width:820px){ .wrap{padding:22px 24px 40px} }
+
+/* ---------- 히어로 ---------- */
+.hero{
+  position:relative; display:grid; grid-template-columns:1fr; overflow:hidden;
+  border-radius:26px; border:1px solid var(--gold-line); background:var(--card); box-shadow:var(--shadow);
+  isolation:isolate;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:1;
+  background:radial-gradient(520px 300px at 0% 100%, rgba(242,209,128,.10), transparent 70%);
+}
+.hero-art{position:relative; order:1; height:292px; margin:0; overflow:hidden; background:#0B1A33}
+.hero-art img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 30%}
+.hero-art figcaption{
+  position:absolute; left:12px; bottom:12px; z-index:2; padding:6px 12px; border-radius:999px;
+  background:rgba(6,12,28,.62); border:1px solid rgba(242,209,128,.42); color:#F2D180;
+  font-family:var(--serif); font-size:12.5px; letter-spacing:.14em; white-space:nowrap;
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+.hero-copy{order:2; padding:18px 18px 22px; position:relative; z-index:2}
+.eyebrow{margin:0 0 8px; font-size:12px; font-weight:700; letter-spacing:.2em; color:var(--gold); text-transform:uppercase}
+.hero-copy h1{
+  margin:0; font-family:var(--serif); font-weight:800; font-size:clamp(28px, 8.2vw, 44px);
+  line-height:1.22; letter-spacing:.02em; word-break:keep-all;
+  background:linear-gradient(100deg, var(--ink) 20%, var(--gold) 115%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){ .hero-copy h1{color:var(--ink)} }
+.lead{margin:12px 0 0; font-size:15px; color:var(--ink-2); line-height:1.68; word-break:keep-all}
+.hero-chips{display:flex; flex-wrap:wrap; gap:7px; margin:14px 0 0; padding:0; list-style:none}
+.hero-chips li{
+  display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card); color:var(--jade); font-size:12px; font-weight:700; letter-spacing:.02em; line-height:1.3;
+}
+.hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 18px;
+  border-radius:14px; font-size:15px; font-weight:800; letter-spacing:.02em; text-decoration:none; cursor:pointer;
+  border:1px solid transparent; transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:linear-gradient(155deg, #F2D180, #D9AC55); color:#1A1406; box-shadow:0 6px 18px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.25)}
+.btn.ghost{background:var(--card-2); color:var(--ink); border-color:var(--gold-line)}
+.btn.ghost:hover{border-color:var(--gold)}
+@media (min-width:820px){
+  .hero{grid-template-columns:1.06fr .94fr; min-height:470px}
+  .hero-art{order:2; height:auto; min-height:470px; border-left:1px solid var(--gold-line)}
+  .hero-art img{object-position:50% 38%}
+  .hero-copy{order:1; padding:46px 44px; align-self:center}
+  .lead{font-size:16px; max-width:32em}
+}
+
+/* ---------- 다섯 전각 ---------- */
+.section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin:30px 4px 12px; flex-wrap:wrap}
+.section-head h2{
+  margin:0; display:flex; align-items:center; gap:9px; font-family:var(--serif); font-weight:800;
+  font-size:clamp(21px, 5.6vw, 27px); letter-spacing:.04em;
+}
+.section-head h2 span.lant{font-size:20px; line-height:1}
+.section-sub{margin:0; font-size:13px; color:var(--ink-2); line-height:1.5}
+.hall-grid{display:grid; grid-template-columns:1fr; gap:12px}
+@media (min-width:700px){ .hall-grid{grid-template-columns:1fr 1fr} .hall-grid > a:first-child{grid-column:1 / -1} }
+.hall{
+  position:relative; display:flex; flex-direction:column; gap:6px; min-width:0; padding:16px 17px 15px;
+  border-radius:20px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); text-decoration:none;
+  overflow:hidden; isolation:isolate; box-shadow:0 6px 20px rgba(0,0,0,.10);
+  transition:transform .12s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.hall::after{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(280px 150px at 100% 0%, var(--gold-soft), transparent 72%);
+}
+.hall:hover{border-color:var(--gold-line); box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.hall:active{transform:scale(.985)}
+.hall-top{display:flex; align-items:center; gap:9px}
+.hall-ico{font-size:26px; line-height:1}
+.hall-label{font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--gold)}
+.hall-name{font-family:var(--serif); font-size:20px; font-weight:800; letter-spacing:.03em; line-height:1.3; word-break:keep-all}
+.hall-desc{font-size:13.5px; color:var(--ink-2); line-height:1.6; word-break:keep-all}
+.hall-go{
+  margin-top:6px; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700;
+  color:var(--gold); letter-spacing:.02em;
+}
+.hall-go .arr{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1px solid var(--gold-line); font-size:12px; line-height:1}
+
+/* ---------- 형제 도량 ---------- */
+.sister{margin-top:22px}
+.sister-card{
+  display:flex; align-items:center; gap:14px; padding:16px 17px; border-radius:20px; text-decoration:none;
+  border:1px dashed var(--gold-line); background:linear-gradient(120deg, var(--gold-soft), transparent 60%), var(--card);
+  color:var(--ink); transition:border-color .2s ease, transform .12s ease;
+}
+.sister-card:hover{border-color:var(--gold)}
+.sister-card:active{transform:scale(.99)}
+.sister-mark{
+  flex:none; width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+  font-family:var(--serif); font-size:22px; font-weight:700; color:var(--jade);
+  background:var(--card-2); border:1px solid var(--line);
+}
+.sister-body{display:flex; flex-direction:column; gap:2px; min-width:0; flex:1}
+.sister-label{font-size:11.5px; font-weight:700; letter-spacing:.1em; color:var(--gold)}
+.sister-name{font-family:var(--serif); font-size:18px; font-weight:800; letter-spacing:.03em; line-height:1.3; word-break:keep-all}
+.sister-desc{font-size:12.5px; color:var(--ink-2); line-height:1.55; word-break:keep-all}
+.sister-arrow{flex:none; font-size:18px; color:var(--gold)}
+
+/* ---------- 꼬리말 ---------- */
+.foot{margin-top:34px; padding:24px 16px 10px; text-align:center; border-top:1px solid var(--line)}
+.trigrams{margin:0 0 12px; font-size:16px; letter-spacing:.5em; color:var(--ink-3); opacity:.85; padding-left:.5em}
+.aphorism{
+  margin:0 auto; max-width:640px; font-family:var(--serif); font-weight:700;
+  font-size:clamp(16px, 4.6vw, 21px); line-height:1.55; color:var(--gold); letter-spacing:.015em; text-wrap:balance; word-break:keep-all;
+}
+.aphorism .q{opacity:.75}
+.seal-box{display:flex; flex-direction:column; align-items:center; gap:8px; margin:18px 0 4px}
+.seal-svg{display:block; width:112px; height:112px; filter:drop-shadow(0 0 10px var(--gold-soft))}
+.seal-svg .sf{fill:var(--seal-bg); stroke:var(--gold); stroke-width:2.4}
+.seal-svg .sf2{fill:none; stroke:var(--gold); stroke-opacity:.55; stroke-width:1.1}
+.seal-svg .spt{fill:var(--gold)}
+.seal-svg .swing{fill:var(--gold-soft); stroke:var(--gold); stroke-width:2.1; stroke-linejoin:round}
+.seal-svg .sbody{fill:var(--gold)}
+.seal-svg .sring{fill:var(--seal-bg); stroke:var(--gold); stroke-width:2.1}
+.seal-svg .sdot{fill:var(--gold)}
+.seal-svg .st{fill:var(--gold); font-family:var(--serif); font-weight:800; font-size:17px; letter-spacing:1.6px}
+.seal-cap{margin:0; font-size:12px; color:var(--ink-3); letter-spacing:.08em}
+.foot-links{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 14px; margin:18px auto 0; padding:0; list-style:none}
+.foot-links a{font-size:13px; font-weight:600; color:var(--ink-2); text-decoration:none; padding:6px 2px}
+.foot-links a:hover{color:var(--gold)}
+.foot-legal{margin:14px 0 0; font-size:11.5px; color:var(--ink-3); line-height:1.7}
+.foot-legal a{color:var(--jade); text-decoration:none; border-bottom:1px dashed var(--gold-line)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="ESS 포털 홈">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" focusable="false"><rect x="2" y="3" width="8" height="4" rx="1.4" fill="#17130A"/><rect x="14" y="3" width="8" height="4" rx="1.4" fill="#17130A"/><rect x="2" y="10" width="8" height="4" rx="1.4" fill="#17130A"/><rect x="14" y="10" width="8" height="4" rx="1.4" fill="#17130A"/><rect x="2" y="17" width="20" height="4" rx="1.4" fill="#17130A"/></svg>
+    </span>
+    <span class="brand-t">
+      <b data-ko="ESS 포털" data-en="ESS Portal">ESS 포털</b>
+      <small data-ko="우주 8괘 디지털 도량" data-en="Cosmic Eight-Trigram Sanctuary">우주 8괘 디지털 도량</small>
+    </span>
+  </a>
+  <div class="top-r">
+    <div class="seg" role="group" aria-label="언어 — KO / EN">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="화면 테마 전환 — 자동 · 밤 · 낮" data-ko-aria="화면 테마 전환 — 자동 · 밤 · 낮" data-en-aria="Switch theme — auto · dark · light"><span id="themeIco" aria-hidden="true">◐</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 히어로 ================= -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <figure class="hero-art">
+      <img src="/okgyeongdae/okgyeongdae-jin.jpg" alt="구름 위 금빛 누각 옥경대 — 보름달과 별자리가 걸린 밤하늘" data-ko-alt="구름 위 금빛 누각 옥경대 — 보름달과 별자리가 걸린 밤하늘" data-en-alt="Okgyeongdae, a golden pavilion above the clouds under a full moon and constellations" width="756" height="1344" loading="eager" decoding="async">
+      <figcaption>昊天金闕 · 皓月朗朗</figcaption>
+    </figure>
+    <div class="hero-copy">
+      <p class="eyebrow">ESS · 玉京臺 · 宇宙八卦</p>
+      <h1 id="heroTitle" data-ko="우주 8괘 디지털 도량" data-en="Cosmic Eight-Trigram Digital Sanctuary">우주 8괘 디지털 도량</h1>
+      <p class="lead" data-ko="다섯 전각이 한 문으로 열린다 — 피클을 거치지 않고, 누르는 순간 바로 오가는 정적 웹 포털." data-en="Five halls open through one gate — a static web portal that moves the instant you tap, with no app in between.">다섯 전각이 한 문으로 열린다 — 피클을 거치지 않고, 누르는 순간 바로 오가는 정적 웹 포털.</p>
+      <ul class="hero-chips" aria-label="특징">
+        <li><span aria-hidden="true">⚡</span><span data-ko="0.1초 직통" data-en="Instant load">0.1초 직통</span></li>
+        <li><span aria-hidden="true">🔗</span><span data-ko="피클 거치지 않음" data-en="No app hop">피클 거치지 않음</span></li>
+        <li><span aria-hidden="true">🛡️</span><span data-ko="개인정보 0건" data-en="Zero personal data">개인정보 0건</span></li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn gold" href="/okgyeongdae/"><span aria-hidden="true">🏛️</span><span data-ko="옥경대 들어가기" data-en="Enter Okgyeongdae">옥경대 들어가기</span></a>
+        <a class="btn ghost" href="#halls"><span aria-hidden="true">🏮</span><span data-ko="다섯 전각" data-en="Five Halls">다섯 전각</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 다섯 전각 ================= -->
+  <section id="halls" aria-labelledby="hallsTitle">
+    <div class="section-head">
+      <h2 id="hallsTitle"><span class="lant" aria-hidden="true">🏮</span><span data-ko="다섯 전각" data-en="Five Halls">다섯 전각</span></h2>
+      <p class="section-sub" data-ko="전각을 누르면 같은 창에서 즉시 열립니다." data-en="Tap a hall to open it instantly in the same tab.">전각을 누르면 같은 창에서 즉시 열립니다.</p>
+    </div>
+
+    <div class="hall-grid">
+      <a class="hall" href="/okgyeongdae/">
+        <span class="hall-top">
+          <span class="hall-ico" aria-hidden="true">🏛️</span>
+          <span class="hall-label" data-ko="수련 · 교육 도량" data-en="Sanctuary · Academy">수련 · 교육 도량</span>
+        </span>
+        <span class="hall-name" data-ko="옥경대" data-en="Okgyeongdae">옥경대</span>
+        <span class="hall-desc" data-ko="미래 진괘(震 ☳)의 2.5D 디지털 산사 — 배치도 · 4-7-8 호흡 · 명상 타이머 · 오음계 소리 · 성찰 기록" data-en="Future Zhen (震 ☳) 2.5D digital sanctuary — map, 4-7-8 breathing, meditation timer, pentatonic sound and reflection notes">미래 진괘(震 ☳)의 2.5D 디지털 산사 — 배치도 · 4-7-8 호흡 · 명상 타이머 · 오음계 소리 · 성찰 기록</span>
+        <span class="hall-go"><span data-ko="바로 들어가기" data-en="Enter now">바로 들어가기</span><span class="arr" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="hall" href="/sapalnabi/">
+        <span class="hall-top">
+          <span class="hall-ico" aria-hidden="true">🦋</span>
+          <span class="hall-label" data-ko="위상 실험실" data-en="Topology Lab">위상 실험실</span>
+        </span>
+        <span class="hall-name" data-ko="사팔나비 · 서접도 위상 Lab" data-en="Sapalnabi · Seojeopdo Topology Lab">사팔나비 · 서접도 위상 Lab</span>
+        <span class="hall-desc" data-ko="1·2·4·8 위상 · 사원수 · D₄ 대칭 · 토러스 — 자정유 실 복사팔" data-en="1·2·4·8 topology, quaternions, D₄ symmetry and the torus">1·2·4·8 위상 · 사원수 · D₄ 대칭 · 토러스 — 자정유 실 복사팔</span>
+        <span class="hall-go"><span data-ko="바로 들어가기" data-en="Enter now">바로 들어가기</span><span class="arr" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="hall" href="/puzzle/">
+        <span class="hall-top">
+          <span class="hall-ico" aria-hidden="true">🦋</span>
+          <span class="hall-label" data-ko="퍼즐관" data-en="Puzzle Hall">퍼즐관</span>
+        </span>
+        <span class="hall-name" data-ko="서접도 마방진 퍼즐" data-en="Seojeopdo Magic Square Puzzle">서접도 마방진 퍼즐</span>
+        <span class="hall-desc" data-ko="마산 합포만 사팔나비 · 3×3 마방진 합 18" data-en="A 3×3 magic square with sum 18, inspired by the 4-4 butterfly">마산 합포만 사팔나비 · 3×3 마방진 합 18</span>
+        <span class="hall-go"><span data-ko="바로 들어가기" data-en="Enter now">바로 들어가기</span><span class="arr" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="hall" href="/ess/">
+        <span class="hall-top">
+          <span class="hall-ico" aria-hidden="true">📚</span>
+          <span class="hall-label" data-ko="장경각 · 서재" data-en="Library · Study">장경각 · 서재</span>
+        </span>
+        <span class="hall-name" data-ko="ESS 공부방" data-en="ESS Study">ESS 공부방</span>
+        <span class="hall-desc" data-ko="사자소학 · 천보진경 · 81과목 · 서접도 구궁팔괘" data-en="Sajasohak, Cheonbojingyeong, 81 Subjects and Seojeopdo Gu-gung">사자소학 · 천보진경 · 81과목 · 서접도 구궁팔괘</span>
+        <span class="hall-go"><span data-ko="바로 들어가기" data-en="Enter now">바로 들어가기</span><span class="arr" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="hall" href="/saju/">
+        <span class="hall-top">
+          <span class="hall-ico" aria-hidden="true">🎭</span>
+          <span class="hall-label" data-ko="별당 · 역학관" data-en="Saju Pavilion">별당 · 역학관</span>
+        </span>
+        <span class="hall-name" data-ko="야매사주" data-en="Yamae Saju">야매사주</span>
+        <span class="hall-desc" data-ko="2027 토정비결 144괘 · 자평명리 · 60갑자 일주 · 오늘의 일진" data-en="2027 Tojeong 144 hexagrams, Four Pillars, 60-gapja daily pillar and today's daily fortune">2027 토정비결 144괘 · 자평명리 · 60갑자 일주 · 오늘의 일진</span>
+        <span class="hall-go"><span data-ko="바로 들어가기" data-en="Enter now">바로 들어가기</span><span class="arr" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 형제 도량 · 감괘 옥경대 (외부 공식 스토어) ================= -->
+  <section class="sister" aria-labelledby="sisterTitle">
+    <h2 class="section-head" id="sisterTitle" style="margin:26px 4px 10px">
+      <span style="margin:0; display:flex; align-items:center; gap:9px; font-family:var(--serif); font-weight:800; font-size:clamp(19px,5vw,23px); letter-spacing:.04em">
+        <span class="lant" aria-hidden="true">☵</span><span data-ko="형제 도량" data-en="Sister Sanctuary">형제 도량</span>
+      </span>
+    </h2>
+    <a class="sister-card" href="https://pickle.com/s/j63SCqvgvjBwubaldwf4eQ" target="_blank" rel="noopener noreferrer">
+      <span class="sister-mark" aria-hidden="true">坎</span>
+      <span class="sister-body">
+        <span class="sister-label" data-ko="감괘 · 외부 공식 미니앱 스토어 · 새 탭" data-en="Gam ☵ · official mini-app store · new tab">감괘 · 외부 공식 미니앱 스토어 · 새 탭</span>
+        <span class="sister-name" data-ko="감괘 옥경대 · 디지털 산사" data-en="Gam (坎 ☵) Digital Sanctuary">감괘 옥경대 · 디지털 산사</span>
+        <span class="sister-desc" data-ko="坎 ☵ · 밤바다 산문 · 향/연등 · 《천보진경》 장경각 — 감괘 옥경대는 아직 이 포털 밖의 미니앱 스토어 공개 링크로 열립니다." data-en="Gam ☵ · moonlit sea gate, incense and lanterns, Cheonbojingyeong hall — this sanctuary still opens through its public mini-app store link, outside the portal.">坎 ☵ · 밤바다 산문 · 향/연등 · 《천보진경》 장경각 — 감괘 옥경대는 아직 이 포털 밖의 미니앱 스토어 공개 링크로 열립니다.</span>
+      </span>
+      <span class="sister-arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <!-- ================= 꼬리말 ================= -->
+  <footer class="foot">
+    <p class="trigrams" aria-hidden="true">☰☱☲☳☴☵☶☷</p>
+    <blockquote class="aphorism">
+      <span class="q" aria-hidden="true">“</span><span data-ko="자연수로 우주의 문을 열고, 십육수로 우주의 문을 닫네" data-en="Natural numbers open the gate of the cosmos; sixteen numbers close it.">자연수로 우주의 문을 열고, 십육수로 우주의 문을 닫네</span><span class="q" aria-hidden="true">”</span>
+    </blockquote>
+
+    <div class="seal-box">
+      <svg class="seal-svg" viewBox="0 0 120 120" role="img" aria-label="사팔나비 8점 금테 낙관">
+        <rect class="sf" x="4" y="4" width="112" height="112" rx="24"/>
+        <rect class="sf2" x="10.5" y="10.5" width="99" height="99" rx="18"/>
+        <circle class="spt" cx="42" cy="20" r="2.4"/>
+        <circle class="spt" cx="78" cy="20" r="2.4"/>
+        <circle class="spt" cx="100" cy="44" r="2.4"/>
+        <circle class="spt" cx="100" cy="76" r="2.4"/>
+        <circle class="spt" cx="78" cy="100" r="2.4"/>
+        <circle class="spt" cx="42" cy="100" r="2.4"/>
+        <circle class="spt" cx="20" cy="76" r="2.4"/>
+        <circle class="spt" cx="20" cy="44" r="2.4"/>
+        <g transform="translate(60 45) scale(.8) translate(-32 -32)">
+          <path class="swing" d="M32 28.5 C26 20 17 10.5 8.5 12.5 C4 18.5 8.5 27.5 16 30.5 C22 32.5 27 32 32 30.5 Z"/>
+          <path class="swing" d="M32 32.5 C25 35.5 17 40 13.5 46 C11.5 52 16 56.5 21.5 54 C27 50.5 30.5 42 32 35 Z"/>
+          <circle class="sring" cx="15.5" cy="19.5" r="4.4"/>
+          <circle class="sdot" cx="15.5" cy="19.5" r="1.5"/>
+          <circle class="sring" cx="23.6" cy="25.4" r="2.5"/>
+          <circle class="sdot" cx="23.6" cy="25.4" r=".8"/>
+          <circle class="sring" cx="20" cy="45.5" r="3.6"/>
+          <circle class="sdot" cx="20" cy="45.5" r="1.2"/>
+          <circle class="sring" cx="26.5" cy="39.5" r="2.2"/>
+          <circle class="sdot" cx="26.5" cy="39.5" r=".7"/>
+          <g transform="translate(64 0) scale(-1 1)">
+            <path class="swing" d="M32 28.5 C26 20 17 10.5 8.5 12.5 C4 18.5 8.5 27.5 16 30.5 C22 32.5 27 32 32 30.5 Z"/>
+            <path class="swing" d="M32 32.5 C25 35.5 17 40 13.5 46 C11.5 52 16 56.5 21.5 54 C27 50.5 30.5 42 32 35 Z"/>
+            <circle class="sring" cx="15.5" cy="19.5" r="4.4"/>
+            <circle class="sdot" cx="15.5" cy="19.5" r="1.5"/>
+            <circle class="sring" cx="23.6" cy="25.4" r="2.5"/>
+            <circle class="sdot" cx="23.6" cy="25.4" r=".8"/>
+            <circle class="sring" cx="20" cy="45.5" r="3.6"/>
+            <circle class="sdot" cx="20" cy="45.5" r="1.2"/>
+            <circle class="sring" cx="26.5" cy="39.5" r="2.2"/>
+            <circle class="sdot" cx="26.5" cy="39.5" r=".7"/>
+          </g>
+          <ellipse class="sbody" cx="32" cy="32" rx="2" ry="7.5"/>
+        </g>
+        <text class="st" x="60" y="95" text-anchor="middle">사팔나비</text>
+      </svg>
+      <p class="seal-cap" data-ko="사팔나비 · 양날개 4·4 = 8점 서접 낙관" data-en="Sapalnabi seal — two wings of four, eight points in all">사팔나비 · 양날개 4·4 = 8점 서접 낙관</p>
+    </div>
+
+    <nav aria-label="전각 바로가기">
+      <ul class="foot-links">
+        <li><a href="/okgyeongdae/" data-ko="옥경대" data-en="Okgyeongdae">옥경대</a></li>
+        <li><a href="/sapalnabi/" data-ko="사팔나비 Lab" data-en="Sapalnabi Lab">사팔나비 Lab</a></li>
+        <li><a href="/puzzle/" data-ko="서접도 퍼즐" data-en="Seojeopdo Puzzle">서접도 퍼즐</a></li>
+        <li><a href="/ess/" data-ko="ESS 공부방" data-en="ESS Study">ESS 공부방</a></li>
+        <li><a href="/saju/" data-ko="야매사주" data-en="Yamae Saju">야매사주</a></li>
+        <li><a href="https://www.youtube.com/@ESS729" target="_blank" rel="noopener noreferrer">YouTube @ESS729 ↗</a></li>
+      </ul>
+    </nav>
+
+    <p class="foot-legal">
+      <span data-ko="ESS · 玉京臺 — 개인정보를 수집하지 않습니다 · 이 포털은 브라우저 안에서만 동작합니다." data-en="ESS · Okgyeongdae — no personal data is collected · this portal runs entirely in your browser.">ESS · 玉京臺 — 개인정보를 수집하지 않습니다 · 이 포털은 브라우저 안에서만 동작합니다.</span>
+    </p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var htmlEl = document.documentElement;
+
+  /* ---------- 언어 전환 KO ↔ EN ---------- */
+  var TITLES = {
+    ko: 'ESS 포털 · 우주 8괘 디지털 도량',
+    en: 'ESS Portal · Cosmic Eight-Trigram Digital Sanctuary'
+  };
+  var DESCS = {
+    ko: '옥경대 · 사팔나비 서접도 위상 Lab · 서접도 마방진 퍼즐 · ESS 공부방 · 야매사주 — 다섯 전각이 한 문으로 열리는 정적 웹 포털',
+    en: 'Okgyeongdae, Sapalnabi Topology Lab, Seojeopdo Magic Square Puzzle, ESS Study and Yamae Saju — five halls opening through one static web portal'
+  };
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang-btn]'));
+
+  function applyLang(lang) {
+    lang = (lang === 'en') ? 'en' : 'ko';
+    htmlEl.setAttribute('lang', lang);
+    document.title = TITLES[lang];
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', DESCS[lang]);
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en]'), function (el) {
+      var v = el.getAttribute(lang === 'en' ? 'data-en' : 'data-ko');
+      if (v !== null) el.textContent = v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en-aria]'), function (el) {
+      var v = el.getAttribute(lang === 'en' ? 'data-en-aria' : 'data-ko-aria');
+      if (v !== null) el.setAttribute('aria-label', v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en-alt]'), function (el) {
+      var v = el.getAttribute(lang === 'en' ? 'data-en-alt' : 'data-ko-alt');
+      if (v !== null) el.setAttribute('alt', v);
+    });
+    langBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === lang ? 'true' : 'false');
+    });
+    try { localStorage.setItem('ess_portal_lang', lang); } catch (e) {}
+  }
+
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang-btn')); });
+  });
+
+  var saved = 'ko';
+  try { saved = localStorage.getItem('ess_portal_lang') || 'ko'; } catch (e) {}
+  applyLang(saved === 'en' ? 'en' : 'ko');
+
+  /* ---------- 테마 전환 자동 → 밤 → 낮 ---------- */
+  var themeBtn = document.getElementById('themeBtn');
+  var themeIco = document.getElementById('themeIco');
+  var THEMES = ['auto', 'dark', 'light'];
+  var ICONS = { auto: '◐', dark: '☾', light: '☀' };
+
+  function readTheme() {
+    try { return localStorage.getItem('ess_portal_theme') || 'auto'; } catch (e) { return 'auto'; }
+  }
+  function applyTheme(t) {
+    if (THEMES.indexOf(t) < 0) t = 'auto';
+    if (t === 'auto') htmlEl.removeAttribute('data-theme');
+    else htmlEl.setAttribute('data-theme', t);
+    if (themeIco) themeIco.textContent = ICONS[t];
+    if (themeBtn) themeBtn.setAttribute('data-theme-cur', t);
+    try { localStorage.setItem('ess_portal_theme', t); } catch (e) {}
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var cur = readTheme();
+      applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
+    });
+  }
+  applyTheme(readTheme());
+})();
+</script>
+</body>
+</html>

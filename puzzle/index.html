@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E7EEF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1526" media="(prefers-color-scheme: dark)">
+<title>서접도 마방진 퍼즐</title>
+<style>
+/* =======================================================================
+   서접도 마방진 퍼즐 — 화면의 결 (own-look)
+   이 페이지가 될 수 있는 것 셋 (재료도 색도 겹치지 않게):
+   1) 밤의 쪽빛 옻칠 수판 — 짙은 쪽빛 판(#1B3157)에 황동 금 숫자(#F2D180)를 박고
+      여덟 점 나비가 은은히 떠오르는 3×3 수판. 등불 아래 놓인 옻칠 수판의 물성.
+   2) 한지에 찍은 목판 인쇄 낱장 — 크림 한지(#F3EAD7)와 먹, 주홍 인주.
+   3) 봄나비 표본함 — 흰 창호지 상자와 연둣빛 날개.
+   고른 것: 1) 밤의 쪽빛 옻칠 수판.
+   까닭: 이 퍼즐은 여덟 점 나비의 무늬(서접도)를 수로 옮긴 수판이다. 숫자가 박힌 쪽빛 판 위로
+          여덟 점이 은은히 떠오르는 것이 이 페이지에만 맞는 재료다.
+   바탕: 밤 — 자정 쪽빛 #0B1526, 판 #1B3157→#142647, 황동 금 #F2D180, 글 #EAF0F9, 보조 #A6B8D1.
+         낮 — 같은 쪽빛 수판에 낮이 든 색: 안개 쪽빛 #E7EEF7(카드 #F4F8FD), 먹남빛 글 #14233B,
+               판은 그대로 옻칠 쪽빛 #1B3157, 강조 황동 갈색 #8A5C08.
+   글자 대비(4.5:1 이상): 판 위 금 8.7 / 밤 본문 15.5·보조 8.9 / 낮 본문 13.3·보조 6.6 / 강조 4.9.
+   오행 추가(v1.1): 판 위 오행 빛색 水 7.8·火 6.0·木 8.0·金 10.2·土 6.5 / 오행 배지 8.4~14.3 /
+      오행 틴트(18%) 위 숫자 #FFE9AE 6.7~9.1 / 낮 카드 위 오행 글색 6.2~7.5, 밤 카드 위 7.9~12.7.
+   자리: 화면 전체가 쪽빛 들인 바탕이고 가운데 놓인 것은 옻칠 수판 한 판. 합계 눈금이 판 가장자리에
+         박히고, 변환 단추·자유 조작·표기 토글이 수판 옆 조작판처럼 붙는다.
+   자리(v1.2.1): 탐구 탭은 ① 수판 → ② 상태 한 줄(합) → ③ 누르는 버튼 전부 → ④ 설명·정보 카드 순.
+         버튼을 수판 바로 밑에 붙여 스크롤 없이 누를 수 있게 하고, 설명 카드는 그 아래로 내렸다.
+   ======================================================================= */
+:root {
+  color-scheme: light dark;
+  --bg: #E7EEF7;
+  --bg-2: #F6F9FD;
+  --ink: #14233B;
+  --ink-2: #3F5372;
+  --line: rgba(20, 35, 59, .17);
+  --card: rgba(255, 255, 255, .66);
+  --surface: #F7FAFE;
+  --board: #1B3157;
+  --board-2: #142647;
+  --board-line: rgba(242, 209, 128, .34);
+  --gold: #F2D180;
+  --accent: #8A5C08;
+  --accent-soft: rgba(154, 106, 15, .13);
+  --on-accent: #FFFFFF;
+  --danger: #A33327;
+  --shadow: 0 12px 30px rgba(20, 35, 59, .16);
+  /* 오행 글자색(밝은 바탕 카드 위) — 대비 4.5:1 이상 */
+  --wu-water-ink: #0F5C82;
+  --wu-fire-ink: #A63A1E;
+  --wu-wood-ink: #116B45;
+  --wu-metal-ink: #6F520A;
+  --wu-earth-ink: #75470F;
+  /* 상생·상극 卍 글자색(밝은 바탕 카드 위) — 대비 6.0 / 5.6 */
+  --ss-sheng-ink: #0C6B58;
+  --ss-geuk-ink: #B23A22;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0B1526;
+    --bg-2: #13233D;
+    --ink: #EAF0F9;
+    --ink-2: #A6B8D1;
+    --line: rgba(234, 240, 249, .17);
+    --card: rgba(20, 38, 68, .72);
+    --surface: #14263F;
+    --board: #1B3157;
+    --board-2: #0F1E39;
+    --board-line: rgba(242, 209, 128, .36);
+    --gold: #F2D180;
+    --accent: #E8BE5E;
+    --accent-soft: rgba(232, 190, 94, .14);
+    --on-accent: #1A1302;
+    --danger: #F08A7A;
+    --shadow: 0 14px 34px rgba(0, 0, 0, .5);
+    /* 오행 글자색(어두운 바탕 카드 위) */
+    --wu-water-ink: #7FD4F5;
+    --wu-fire-ink: #FF9B80;
+    --wu-wood-ink: #74E0AE;
+    --wu-metal-ink: #F5E4A8;
+    --wu-earth-ink: #E7B47C;
+    /* 상생·상극 卍 글자색(어두운 바탕 카드 위) */
+    --ss-sheng-ink: #6FE7CB;
+    --ss-geuk-ink: #FF9A80;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(120% 60% at 50% -12%, var(--bg-2), transparent 62%), var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  padding: env(safe-area-inset-top) 0 calc(30px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- 머리 ---------- */
+.top { max-width: 780px; margin: 0 auto; padding: 16px 16px 4px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark { width: 46px; height: 46px; flex: none; color: var(--accent); }
+.brand-text { min-width: 0; }
+h1 {
+  font-family: "Hahmlet", serif;
+  font-weight: 800;
+  font-size: clamp(22px, 6.2vw, 28px);
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  margin: 0;
+}
+.tagline { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); }
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 14px;
+  padding: 4px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.tab {
+  min-height: 46px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink-2);
+  transition: background .25s ease, color .25s ease;
+}
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+
+main { max-width: 780px; margin: 0 auto; padding: 12px 16px 6px; }
+.panel { outline: none; }
+
+.desc {
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.sec-h {
+  font-family: "Hahmlet", serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+  margin: 14px 2px 6px;
+}
+.explore-controls > .sec-h:first-child { margin-top: 0; }
+
+/* ---------- 옻칠 수판 ---------- */
+.panel-board {
+  position: relative;
+  background:
+    radial-gradient(130% 90% at 12% 0%, rgba(255, 255, 255, .10), transparent 52%),
+    linear-gradient(158deg, var(--board) 0%, var(--board-2) 100%);
+  border-radius: 26px;
+  padding: 11px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .14);
+  overflow: hidden;
+}
+.butterfly {
+  position: absolute;
+  left: 2%; top: 0;
+  width: 96%; height: 100%;
+  color: var(--gold);
+  opacity: .24;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity .45s ease;
+}
+.butterfly.off { opacity: 0; }
+
+.magic {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 40px repeat(3, minmax(0, 1fr)) 40px;
+  grid-template-rows: 32px repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  grid-template-areas:
+    "d1 c0 c1 c2 d2"
+    "r0 a0 a1 a2 ."
+    "r1 b0 b1 b2 ."
+    "r2 x0 x1 x2 .";
+}
+.magic.compact {
+  grid-template-columns: 34px repeat(3, minmax(0, 1fr)) 34px;
+  grid-template-rows: 26px repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: "Bodoni Moda", "Pretendard", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: rgba(242, 209, 128, .8);
+  font-variant-numeric: tabular-nums;
+  transition: color .3s ease, text-shadow .3s ease, transform .3s ease;
+  min-width: 0;
+}
+.compact .sum { font-size: 13px; }
+.sum-k { font-size: 11px; opacity: .85; font-family: "Pretendard", sans-serif; }
+.sum.lit { color: #FFF3D2; text-shadow: 0 0 12px rgba(255, 226, 150, .85); transform: scale(1.08); }
+.sum.ok { color: #FFE7A6; text-shadow: 0 0 8px rgba(255, 220, 130, .35); }
+.sum.bad { color: #FF9C8A; text-shadow: 0 0 10px rgba(255, 120, 100, .45); }
+.magic.done .sum { color: #FFE9AE; text-shadow: 0 0 12px rgba(255, 220, 130, .55); }
+.sum.flash { animation: pulseSum .7s ease both; }
+@keyframes pulseSum {
+  0% { transform: scale(.92); }
+  45% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 16px;
+  border: 1px solid var(--board-line);
+  background: rgba(255, 255, 255, .055);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 3px 0 rgba(4, 10, 22, .45);
+  transition: transform .18s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cell:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 0 rgba(4, 10, 22, .45); }
+.cell .num {
+  font-family: "Bodoni Moda", "Pretendard", sans-serif;
+  font-weight: 700;
+  font-size: clamp(30px, 9.2vw, 46px);
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.compact .cell .num { font-size: clamp(26px, 8.4vw, 40px); }
+.cell .sub {
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: rgba(242, 209, 128, .92);
+  font-family: "Pretendard", sans-serif;
+  line-height: 1;
+}
+.cell.sel {
+  border-color: #FFE9AE;
+  background: rgba(255, 226, 158, .15);
+  box-shadow: 0 0 0 2px rgba(255, 226, 158, .55) inset, 0 0 18px rgba(242, 209, 128, .35);
+}
+.magic.done .cell {
+  border-color: rgba(255, 226, 158, .62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 16px rgba(242, 209, 128, .22), 0 3px 0 rgba(4, 10, 22, .45);
+}
+
+/* 퍼즐 칸 */
+.magic.compact .cell { border-radius: 14px; }
+.cell.fixed {
+  background: rgba(255, 226, 158, .15);
+  border-color: rgba(242, 209, 128, .62);
+  cursor: default;
+}
+.cell.fixed:active { transform: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 3px 0 rgba(4, 10, 22, .45); }
+.cell.empty { border-style: dashed; border-color: rgba(242, 209, 128, .42); background: rgba(255, 255, 255, .025); }
+.cell.filled { background: rgba(255, 255, 255, .09); }
+.cell.filled .num { color: #FFE9AE; }
+
+.magic.pop .cell {
+  animation: popCell .42s cubic-bezier(.2, .9, .3, 1.25) both;
+  animation-delay: calc(var(--i, 0) * 38ms);
+}
+@keyframes popCell {
+  0% { transform: scale(.86); opacity: .35; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.magic.won .cell {
+  animation: winCell .6s cubic-bezier(.2, .9, .3, 1.3) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+  border-color: #FFE9AE;
+  box-shadow: 0 0 0 1px rgba(255, 233, 174, .7) inset, 0 0 22px rgba(242, 209, 128, .45);
+}
+@keyframes winCell {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.12) rotate(-3deg); }
+  70% { transform: scale(.97) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* v1.2.1 — 수판 바로 아래에 붙는 상태 한 줄(슬림) */
+.complete-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--accent);
+  text-align: center;
+}
+.complete-note .spark {
+  flex: none;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* ---------- 탐구 조작판 ----------
+   v1.2.1 자리 순서: ① 수판 → ② 상태 한 줄 → ③ 버튼(변환 4단계 · 자유 조작 · 표기·투영) → ④ 설명·정보 카드.
+   좁은 화면에서 수판과 버튼이 한 화면에 최대한 같이 보이도록 여백·패딩만 살짝 줄였다.
+   터치 타깃은 모두 44px 이상 유지. */
+.explore-grid { display: grid; gap: 10px; }
+.explore-grid > * { min-width: 0; }
+.explore-info { display: grid; gap: 10px; }
+.explore-info .desc { margin: 0; }
+.explore-info .wu-info, .explore-info .ss-info { margin: 0; }
+@media (min-width: 820px) {
+  .explore-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .explore-boardcol { grid-column: 1; grid-row: 1 / span 2; }
+  .explore-controls { grid-column: 2; grid-row: 1; }
+  .explore-info { grid-column: 2; grid-row: 2; }
+}
+
+.stages { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.stage-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.28;
+  text-align: left;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+.stage-btn:active { transform: scale(.98); }
+.stage-btn .n {
+  flex: none;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: "Bodoni Moda", serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+.stage-btn .dim { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.stage-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.stage-btn[aria-pressed="true"] .n { background: var(--accent); color: var(--on-accent); }
+
+.moves { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.move-btn {
+  min-height: 46px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14.5px;
+  transition: transform .12s ease, border-color .2s ease, background .2s ease;
+}
+.move-btn:active { transform: scale(.97); background: var(--accent-soft); border-color: var(--accent); }
+
+.toggles { display: grid; gap: 6px; }
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 10px 6px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14.5px;
+  text-align: left;
+  transition: border-color .2s ease, background .2s ease;
+}
+.tg-state {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  background: transparent;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.toggle-btn[aria-pressed="true"] { border-color: var(--accent); }
+.toggle-btn[aria-pressed="true"] .tg-state { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* ---------- 오행(하도) · 卍 화살표 ---------- */
+.wu-water { --wu: #7FD4F5; --wu-rgb: 127, 212, 245; --wu-ink: var(--wu-water-ink); }
+.wu-fire  { --wu: #FF9478; --wu-rgb: 255, 148, 120; --wu-ink: var(--wu-fire-ink); }
+.wu-wood  { --wu: #72E0AC; --wu-rgb: 114, 224, 172; --wu-ink: var(--wu-wood-ink); }
+.wu-metal { --wu: #F5E4A8; --wu-rgb: 245, 228, 168; --wu-ink: var(--wu-metal-ink); }
+.wu-earth { --wu: #E3AE72; --wu-rgb: 227, 174, 114; --wu-ink: var(--wu-earth-ink); }
+
+.wu-svg {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cell .wu-badge {
+  position: absolute;
+  top: 3px; right: 4px;
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: 6px;
+  border: 1px solid var(--wu);
+  background: rgba(7, 16, 32, .82);
+  color: var(--wu);
+  font-family: "Hahmlet", "Pretendard", serif;
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  pointer-events: none;
+}
+
+.magic.wu-on .cell.wu-cell {
+  border-color: rgba(var(--wu-rgb), .64);
+  background: linear-gradient(158deg, rgba(var(--wu-rgb), .18), rgba(var(--wu-rgb), .08));
+}
+.magic.wu-on .cell.wu-cell .num { color: #FFE9AE; font-size: clamp(26px, 8vw, 40px); }
+.magic.wu-on .cell.wu-cell.sel {
+  border-color: #FFE9AE;
+  box-shadow: 0 0 0 2px rgba(255, 226, 158, .55) inset, 0 0 18px rgba(242, 209, 128, .35);
+}
+
+.wu-info {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 11px 13px 12px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.wu-guide, .wu-sheng, .wu-hint { margin: 0; }
+.wu-guide { font-size: 14px; font-weight: 700; line-height: 1.55; color: var(--ink); }
+.wu-g { font-weight: 800; color: var(--wu-ink); }
+.wu-sep { color: var(--ink-2); }
+.wu-spin {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.wu-sheng { font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.wu-k { color: var(--ink-2); font-weight: 700; }
+.wu-hint { font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.wu-hint b { color: var(--ink); font-weight: 700; }
+
+.wu-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wu-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--wu-ink);
+  color: var(--wu-ink);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.wu-chip b { font-family: "Hahmlet", serif; font-weight: 800; font-size: 13px; }
+.wu-chip.is-center { background: var(--wu-ink); color: var(--bg); }
+
+/* ---------- 상생·상극 卍 두 획 ---------- */
+.ss-svg { z-index: 0; }
+.ss-info {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 11px 13px 12px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.ss-title { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.55; color: var(--ink); }
+.ss-title b { font-weight: 800; color: var(--wu-water-ink); }
+.ss-row { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.55; color: var(--ink); }
+.ss-row b { font-weight: 800; }
+.ss-row.ss-sheng b, .eq.ss-sheng { color: var(--ss-sheng-ink); }
+.ss-row.ss-geuk b, .eq.ss-geuk { color: var(--ss-geuk-ink); }
+.ss-hint { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.ss-hint b { color: var(--ink); font-weight: 700; }
+.ss-figure { margin: 8px 0 12px; display: grid; justify-items: center; gap: 6px; }
+.ss-fig { display: block; width: min(100%, 268px); height: auto; border-radius: 18px; box-shadow: 0 6px 18px rgba(4, 10, 22, .25); }
+.ss-cap { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); text-align: center; }
+
+/* ---------- 도전 ---------- */
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.mode-btn {
+  min-height: 58px;
+  padding: 7px 6px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 15.5px;
+  line-height: 1.2;
+  transition: border-color .2s ease, background .2s ease;
+}
+.mode-btn small { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
+.mode-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.mode-btn[aria-pressed="true"] small { color: var(--accent); }
+
+.solve-grid { display: grid; gap: 14px; }
+.solve-grid > * { min-width: 0; }
+@media (min-width: 820px) {
+  .solve-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); align-items: start; }
+}
+.solve-side { min-width: 0; }
+
+.celebrate {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  text-align: center;
+  font-family: "Hahmlet", serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  animation: celebrateIn .5s cubic-bezier(.2, .9, .3, 1.3) both;
+}
+@keyframes celebrateIn {
+  0% { transform: scale(.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.solve-msg { margin: 0 0 10px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); min-height: 1.3em; }
+.solve-msg.bad { color: var(--danger); }
+
+.tray-label { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 68px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1.5px dashed var(--line);
+}
+.tray.pulse { animation: trayPulse .45s ease; }
+@keyframes trayPulse {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.tile {
+  min-width: 54px;
+  min-height: 52px;
+  padding: 0 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Bodoni Moda", "Pretendard", sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+  box-shadow: 0 2px 0 rgba(8, 18, 36, .16);
+  transition: transform .14s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  font-variant-numeric: tabular-nums;
+}
+.tile:active { transform: translateY(2px) scale(.98); }
+.tile[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(138, 92, 8, .25), 0 0 0 1px var(--accent) inset;
+}
+.tray-empty { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
+
+.solve-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.ghost-btn {
+  min-height: 46px;
+  padding: 0 17px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.ghost-btn:active { background: var(--accent-soft); border-color: var(--accent); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  background: transparent;
+}
+.badge.got { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+
+/* ---------- 원리 ---------- */
+.note { display: grid; gap: 2px; }
+.note h2 {
+  font-family: "Hahmlet", serif;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 22px 0 6px;
+  line-height: 1.35;
+}
+.note h2:first-child { margin-top: 4px; }
+.note p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.7; color: var(--ink); }
+.note strong { font-weight: 800; color: var(--accent); }
+.eqbox {
+  margin: 6px 0 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+}
+.eq {
+  margin: 0;
+  font-family: "Bodoni Moda", "Pretendard", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.eq .arrow { color: var(--accent); }
+.eq-note { font-size: 13px; color: var(--ink-2); margin: 2px 0 0; }
+
+.footnote {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 0 14px;
+}
+.footnote summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.footnote ul { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 6px; }
+.footnote li { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+
+.cta-wrap { margin: 22px 0 6px; }
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(138, 92, 8, .25);
+  transition: transform .12s ease;
+}
+.cta:active { transform: scale(.985); }
+
+/* ---------- 한국어 줄바꿈: 낱말 안에서 끊지 않는다 ---------- */
+.note, .note p, .note li, .desc, .celebrate, .solve-msg, .tray-label, .tray-empty, .complete-note,
+.tagline, .stage-btn, .move-btn, .toggle-btn, .mode-btn, .badge, .eq-note, .footnote li,
+.wu-info, .wu-guide, .wu-sheng, .wu-hint, .ss-info, .ss-title, .ss-row, .ss-hint, .ss-cap {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* ---------- 전각 회랑 바로가기 바 (공식 스토어 공개 링크만 · 정적 a 태그) ---------- */
+.qx-bar { margin: 14px 0 6px; padding: 12px 12px 10px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.qx-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 8px; }
+.qx-title { display: inline-flex; align-items: center; gap: 6px; font-family: "Hahmlet", serif; font-size: 17px; font-weight: 800; letter-spacing: .01em; color: var(--accent); line-height: 1.3; }
+.qx-hint { font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
+.qx-scroll { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity; padding: 2px; margin: -2px; min-width: 0; max-width: 100%; }
+.qx-scroll::-webkit-scrollbar { display: none; }
+.qx-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; scroll-snap-align: start; -webkit-tap-highlight-color: transparent; transition: border-color .2s, background .2s; }
+.qx-chip:hover { border-color: var(--accent); }
+.qx-chip:active { transform: translateY(1px); }
+.qx-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.qx-ico { flex: none; font-size: 16px; line-height: 1; }
+.qx-arrow { flex: none; color: var(--accent); font-size: 13px; line-height: 1; }
+.qx-note { margin: 8px 2px 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+@media (min-width: 820px) { .qx-hint { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M32 33 C26 16 10 10 7 21 C4 31 18 36 30 37"/>
+        <path d="M32 33 C38 16 54 10 57 21 C60 31 46 36 34 37"/>
+        <path d="M31 37 C22 39 12 45 15 53 C18 60 27 51 31 41"/>
+        <path d="M33 37 C42 39 52 45 49 53 C46 60 37 51 33 41"/>
+      </g>
+      <ellipse cx="32" cy="34" rx="1.8" ry="8" fill="currentColor"/>
+      <g fill="currentColor">
+        <circle cx="16" cy="21" r="2.6"/><circle cx="23" cy="28" r="2.2"/>
+        <circle cx="19" cy="43" r="2.2"/><circle cx="24" cy="38" r="2"/>
+        <circle cx="48" cy="21" r="2.6"/><circle cx="41" cy="28" r="2.2"/>
+        <circle cx="45" cy="43" r="2.2"/><circle cx="40" cy="38" r="2"/>
+      </g>
+    </svg>
+    <div class="brand-text">
+      <h1>서접도 마방진 퍼즐</h1>
+      <p class="tagline">합이 같아지는 3×3 수판 — 누르고, 돌리고, 맞춰 보세요</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="화면 고르기">
+    <button type="button" class="tab" role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="true" tabindex="0" data-tab="explore">탐구</button>
+    <button type="button" class="tab" role="tab" id="tab-solve" aria-controls="panel-solve" aria-selected="false" tabindex="-1" data-tab="solve">도전</button>
+    <button type="button" class="tab" role="tab" id="tab-principle" aria-controls="panel-principle" aria-selected="false" tabindex="-1" data-tab="principle">원리</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= 탐구 ================= -->
+  <section class="panel" id="panel-explore" role="tabpanel" aria-labelledby="tab-explore" tabindex="0">
+    <div class="explore-grid">
+      <div class="explore-boardcol">
+        <div class="panel-board">
+          <svg class="butterfly" id="butterflyPlane" viewBox="0 0 300 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M150 132 C122 62 48 38 34 80 C26 112 84 134 142 140"/>
+              <path d="M150 132 C178 62 252 38 266 80 C274 112 216 134 158 140"/>
+              <path d="M144 140 C100 148 48 172 58 210 C70 242 122 202 146 160"/>
+              <path d="M156 140 C200 148 252 172 242 210 C230 242 178 202 154 160"/>
+              <path d="M147 110 C140 88 128 74 116 64"/>
+              <path d="M153 110 C160 88 172 74 184 64"/>
+            </g>
+            <ellipse cx="150" cy="130" rx="6.5" ry="30" fill="currentColor" opacity=".9"/>
+            <g fill="currentColor">
+              <circle cx="76" cy="78" r="8"/><circle cx="112" cy="104" r="6.5"/>
+              <circle cx="92" cy="190" r="6.5"/><circle cx="116" cy="166" r="6"/>
+              <circle cx="224" cy="78" r="8"/><circle cx="188" cy="104" r="6.5"/>
+              <circle cx="208" cy="190" r="6.5"/><circle cx="184" cy="166" r="6"/>
+            </g>
+          </svg>
+          <div class="magic" id="magicGrid" role="group" aria-label="3×3 탐구 수판">
+            <svg class="wu-svg" id="wuSvg" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="wuAh-water" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7FD4F5"/></marker>
+                <marker id="wuAh-fire" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#FF9478"/></marker>
+                <marker id="wuAh-wood" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#72E0AC"/></marker>
+                <marker id="wuAh-metal" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F5E4A8"/></marker>
+                <marker id="wuAh-earth" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#E3AE72"/></marker>
+              </defs>
+              <g id="wuArrows"></g>
+            </svg>
+            <svg class="wu-svg ss-svg" id="ssSvg" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="ssAh-sheng" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F6D77E"/></marker>
+                <marker id="ssAh-geuk" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#FFB49F"/></marker>
+              </defs>
+              <g id="ssLines"></g>
+            </svg>
+            <div class="sum" style="grid-area:d1" aria-label="대각선 왼쪽 위에서 오른쪽 아래로의 합"><span class="sum-k" aria-hidden="true">↘</span><span class="sum-v" data-line="d1">·</span></div>
+            <div class="sum" style="grid-area:c0"><span class="sum-v" data-line="c0">·</span></div>
+            <div class="sum" style="grid-area:c1"><span class="sum-v" data-line="c1">·</span></div>
+            <div class="sum" style="grid-area:c2"><span class="sum-v" data-line="c2">·</span></div>
+            <div class="sum" style="grid-area:d2" aria-label="대각선 오른쪽 위에서 왼쪽 아래로의 합"><span class="sum-k" aria-hidden="true">↗</span><span class="sum-v" data-line="d2">·</span></div>
+
+            <div class="sum" style="grid-area:r0"><span class="sum-v" data-line="r0">·</span></div>
+            <button type="button" class="cell" data-r="0" data-c="0" style="grid-area:a0"><span class="num"></span><span class="sub" hidden>1·6</span><span class="wu-badge" hidden></span></button>
+            <button type="button" class="cell" data-r="0" data-c="1" style="grid-area:a1"><span class="num"></span><span class="sub" hidden>1·6</span><span class="wu-badge" hidden></span></button>
+            <button type="button" class="cell" data-r="0" data-c="2" style="grid-area:a2"><span class="num"></span><span class="sub" hidden>1·6</span><span class="wu-badge" hidden></span></button>
+
+            <div class="sum" style="grid-area:r1"><span class="sum-v" data-line="r1">·</span></div>
+            <button type="button" class="cell" data-r="1" data-c="0" style="grid-area:b0"><span class="num"></span><span class="sub" hidden>1·6</span><span class="wu-badge" hidden></span></button>
+            <button type="button" class="cell" data-r="1" data-c="1" style="grid-area:b1"><span class="num"></span><span class="sub" hidden>1·6</span><span class="wu-badge" hidden></span></button>
+            <button type="button" class="cell" data-r="1" data-c="2" style="grid-area:b2"><span class="num"></span><span class="sub" hidden>1·6</span><span class="wu-badge" hidden></span></button>
+
+            <div class="sum" style="grid-area:r2"><span class="sum-v" data-line="r2">·</span></div>
+            <button type="button" class="cell" data-r="2" data-c="0" style="grid-area:x0"><span class="num"></span><span class="sub" hidden>1·6</span><span class="wu-badge" hidden></span></button>
+            <button type="button" class="cell" data-r="2" data-c="1" style="grid-area:x1"><span class="num"></span><span class="sub" hidden>1·6</span><span class="wu-badge" hidden></span></button>
+            <button type="button" class="cell" data-r="2" data-c="2" style="grid-area:x2"><span class="num"></span><span class="sub" hidden>1·6</span><span class="wu-badge" hidden></span></button>
+          </div>
+        </div>
+        <p class="complete-note" id="completeNote" role="status" hidden><span class="spark" aria-hidden="true"></span><span id="completeText"></span></p>
+      </div>
+
+      <div class="explore-controls">
+        <h2 class="sec-h">변환 4단계</h2>
+        <div class="stages" role="group" aria-label="변환 4단계">
+          <button type="button" class="stage-btn" data-stage="0" aria-pressed="true"><span class="n">1</span><span>표준 낙서 <span class="dim">합 15 · 중심 5</span></span></button>
+          <button type="button" class="stage-btn" data-stage="1" aria-pressed="false"><span class="n">2</span><span>+1 등식의 성질 <span class="dim">합 18 · 중심 6</span></span></button>
+          <button type="button" class="stage-btn" data-stage="2" aria-pressed="false"><span class="n">3</span><span>Y축 대칭이동 · 서접도 <span class="dim">합 18 · 아랫줄 7·2·9</span></span></button>
+          <button type="button" class="stage-btn" data-stage="3" aria-pressed="false"><span class="n">4</span><span>90° 회전 · 구결 배열 <span class="dim">합 18 · 오사구 십육이 삼팔칠</span></span></button>
+        </div>
+
+        <h2 class="sec-h">자유 조작</h2>
+        <div class="moves" role="group" aria-label="자유 조작">
+          <button type="button" class="move-btn" data-move="rotL">↺ 90° 좌회전</button>
+          <button type="button" class="move-btn" data-move="rotR">↻ 90° 우회전</button>
+          <button type="button" class="move-btn" data-move="mirrorY">↔ 좌우 대칭(Y축)</button>
+          <button type="button" class="move-btn" data-move="mirrorX">↕ 상하 대칭(X축)</button>
+        </div>
+
+        <h2 class="sec-h">표기 · 투영</h2>
+        <div class="toggles" role="group" aria-label="표기와 투영">
+          <button type="button" class="toggle-btn" id="btnWuxing" aria-pressed="false"><span>오행 4쌍</span><span class="tg-state">꺼짐</span></button>
+          <button type="button" class="toggle-btn" id="btnSs" aria-pressed="false"><span>상생·상극 卍</span><span class="tg-state">꺼짐</span></button>
+          <button type="button" class="toggle-btn" id="btnZero" aria-pressed="false"><span>10 ↔ 0 표기</span><span class="tg-state">꺼짐</span></button>
+          <button type="button" class="toggle-btn" id="btnOneSix" aria-pressed="false"><span>중심 6 ↔ 1·6 병기</span><span class="tg-state">꺼짐</span></button>
+          <button type="button" class="toggle-btn" id="btnButterfly" aria-pressed="true"><span>8점 나비 투영</span><span class="tg-state">켜짐</span></button>
+        </div>
+      </div>
+
+      <div class="explore-info">
+        <p class="desc" id="stageDesc" aria-live="polite"></p>
+        <div class="wu-info" id="wuInfo" hidden aria-live="polite">
+          <p class="wu-guide" id="wuGuide"></p>
+          <p class="wu-sheng" id="wuSheng"></p>
+          <ul class="wu-legend" id="wuLegend" aria-label="하도 오행 대응표">
+            <li class="wu-chip wu-water" data-wu="water"><b>水</b> 1·6</li>
+            <li class="wu-chip wu-fire" data-wu="fire"><b>火</b> 2·7</li>
+            <li class="wu-chip wu-wood" data-wu="wood"><b>木</b> 3·8</li>
+            <li class="wu-chip wu-metal" data-wu="metal"><b>金</b> 4·9</li>
+            <li class="wu-chip wu-earth" data-wu="earth"><b>土</b> 5·10</li>
+          </ul>
+          <p class="wu-hint" id="wuHint">화살표는 같은 오행 두 수가 모두 격자에 있을 때만 짝을 이어요. <b>↔ Y축 · ↕ X축 대칭</b>을 누르면 회전 방향(시계 ↻ / 반시계 ↺)이 반대로 뒤집혀요.</p>
+        </div>
+        <div class="ss-info" id="ssInfo" hidden aria-live="polite">
+          <p class="ss-title">상생·상극 卍 — 두 획이 중심 <b>6(水)</b>에서 직교</p>
+          <p class="ss-row ss-sheng" id="ssShengRow"><b>상생</b>: 5(土) → 4(金) → 6(水) → 8(木) → 7(火) (土生金 · 金生水 · 水生木 · 木生火)</p>
+          <p class="ss-row ss-geuk" id="ssGeukRow"><b>상극</b>: 3(木) → 10(土) → 6(水) → 2(火) → 9(金) (木克土 · 土克水 · 水克火 · 火克金)</p>
+          <p class="ss-hint" id="ssHint" hidden><b>상생·상극 卍</b>은 2~10 배열(② +1 · ③ 서접도 · ④ 구결 회전)에서 나타나요. ① 표준 낙서(1~9)에는 10이 없어 두 획을 다 그릴 수 없어요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 도전 ================= -->
+  <section class="panel" id="panel-solve" role="tabpanel" aria-labelledby="tab-solve" tabindex="0" hidden>
+    <div class="modes" role="group" aria-label="문제 모드">
+      <button type="button" class="mode-btn" data-mode="easy" aria-pressed="true">입문<small>힌트 5칸</small></button>
+      <button type="button" class="mode-btn" data-mode="hard" aria-pressed="false">도전<small>중심 6만 고정</small></button>
+      <button type="button" class="mode-btn" data-mode="free" aria-pressed="false">자유 배치<small>9칸 모두 내가</small></button>
+    </div>
+    <p class="desc" id="solveDesc" aria-live="polite"></p>
+
+    <div class="solve-grid">
+      <div class="panel-board">
+        <div class="magic compact" id="puzzleGrid" role="group" aria-label="3×3 퍼즐 판">
+          <div class="sum" style="grid-area:d1" aria-label="대각선 왼쪽 위에서 오른쪽 아래로의 합"><span class="sum-k" aria-hidden="true">↘</span><span class="sum-v" data-line="d1">·</span></div>
+          <div class="sum" style="grid-area:c0"><span class="sum-v" data-line="c0">·</span></div>
+          <div class="sum" style="grid-area:c1"><span class="sum-v" data-line="c1">·</span></div>
+          <div class="sum" style="grid-area:c2"><span class="sum-v" data-line="c2">·</span></div>
+          <div class="sum" style="grid-area:d2" aria-label="대각선 오른쪽 위에서 왼쪽 아래로의 합"><span class="sum-k" aria-hidden="true">↗</span><span class="sum-v" data-line="d2">·</span></div>
+
+          <div class="sum" style="grid-area:r0"><span class="sum-v" data-line="r0">·</span></div>
+          <button type="button" class="cell pcell" data-r="0" data-c="0" style="grid-area:a0"><span class="num"></span></button>
+          <button type="button" class="cell pcell" data-r="0" data-c="1" style="grid-area:a1"><span class="num"></span></button>
+          <button type="button" class="cell pcell" data-r="0" data-c="2" style="grid-area:a2"><span class="num"></span></button>
+
+          <div class="sum" style="grid-area:r1"><span class="sum-v" data-line="r1">·</span></div>
+          <button type="button" class="cell pcell" data-r="1" data-c="0" style="grid-area:b0"><span class="num"></span></button>
+          <button type="button" class="cell pcell" data-r="1" data-c="1" style="grid-area:b1"><span class="num"></span></button>
+          <button type="button" class="cell pcell" data-r="1" data-c="2" style="grid-area:b2"><span class="num"></span></button>
+
+          <div class="sum" style="grid-area:r2"><span class="sum-v" data-line="r2">·</span></div>
+          <button type="button" class="cell pcell" data-r="2" data-c="0" style="grid-area:x0"><span class="num"></span></button>
+          <button type="button" class="cell pcell" data-r="2" data-c="1" style="grid-area:x1"><span class="num"></span></button>
+          <button type="button" class="cell pcell" data-r="2" data-c="2" style="grid-area:x2"><span class="num"></span></button>
+        </div>
+      </div>
+
+      <div class="solve-side">
+        <p class="celebrate" id="celebrate" role="status" aria-live="assertive" hidden></p>
+        <p class="solve-msg" id="solveMsg" aria-live="polite"></p>
+        <p class="tray-label" id="trayLabel">남은 숫자 타일 — 타일을 고르고 빈칸을 누르세요</p>
+        <div class="tray" id="tray" role="group" aria-label="남은 숫자 타일"></div>
+        <p class="tray-empty" id="trayEmpty" hidden>타일을 모두 놓았어요.</p>
+        <div class="solve-foot">
+          <button type="button" class="ghost-btn" id="resetBtn">처음부터 다시</button>
+          <div class="badges" aria-label="완주 기록">
+            <span class="badge" id="badgeEasy">입문 · 아직</span>
+            <span class="badge" id="badgeHard">도전 · 아직</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 원리 ================= -->
+  <section class="panel" id="panel-principle" role="tabpanel" aria-labelledby="tab-principle" tabindex="0" hidden>
+    <article class="note">
+      <h2>왜 합이 15에서 18로 바뀔까</h2>
+      <p>낙서(洛書)라 불리는 3×3 배열은 1부터 9까지를 한 번씩 놓아 가로 3줄, 세로 3줄, 대각선 2줄 — 여덟 줄의 합이 모두 15가 되게 만든 수리 모델이에요.</p>
+      <div class="eqbox" aria-label="등식의 성질 예시">
+        <p class="eq">4 + 9 + 2 = 15</p>
+        <p class="eq"><span class="arrow">↓</span> 한 줄의 세 칸에 모두 +1</p>
+        <p class="eq">(4+1) + (9+1) + (2+1) = 5 + 10 + 3 = 18</p>
+        <p class="eq-note">한 줄에 있는 세 칸이 각각 1씩 커지니, 합은 1×3 = 3만큼 커져요.</p>
+      </div>
+      <p>같은 수를 더한 식은 여전히 등식이라는 <strong>등식의 성질</strong> 그대로, <strong>15 + 3 = 18</strong>. 중심 5도 6이 돼요. 아홉 칸에 모두 +1을 했으니 숫자는 2~10이 되고, 중심 6을 1·6으로 짝지어 읽기도 해요.</p>
+
+      <h2>뒤집고 돌려도 18인 까닭</h2>
+      <p>좌우 대칭(Y축), 상하 대칭(X축), 90° 회전은 칸의 자리만 옮길 뿐 숫자를 바꾸지 않아요. 원래 한 줄이던 세 칸은 옮긴 뒤에도 여전히 한 줄로 가고, 새로 생기는 줄도 원래의 다른 한 줄을 그대로 가져오니 합은 언제나 똑같이 18 — <strong>대칭이동 · 회전 불변성</strong>이에요.</p>
+      <p>+1 낙서를 좌우로 뒤집으면 아랫줄이 7·2·9가 되고(서접도 배열), 이것을 반시계로 90° 돌리면 세 가로줄이 5·4·9 / 10·6·2 / 3·8·7 — 곧 <strong>오사구 · 십육이 · 삼팔칠</strong>이 돼요.</p>
+
+      <h2>여덟 줄과 여덟 점</h2>
+      <p>3×3의 줄은 가로 3 + 세로 3 + 대각선 2 = <strong>8줄</strong>. 날개 한쪽에 점이 4개인 나비를 양날개 펼치면 4×2 = <strong>8점</strong>. 여덟 줄이 모두 같은 합을 이룰 때 여덟 점이 모두 켜지는 셈이에요.</p>
+      <p>중심 6은 하도·낙서 수리에서 짝지어 읽는 1·6(一六共宗) 표기로 함께 보기도 해요. 탐구 탭에서 ‘중심 6 ↔ 1·6 병기’를 켜면 확인할 수 있어요.</p>
+
+      <h2>오행 4쌍 회전 대칭 (卍 구조)</h2>
+      <div class="eqbox" aria-label="하도 수리 오행 대응표">
+        <ul class="wu-legend">
+          <li class="wu-chip wu-water"><b>水</b> 1·6</li>
+          <li class="wu-chip wu-fire"><b>火</b> 2·7</li>
+          <li class="wu-chip wu-wood"><b>木</b> 3·8</li>
+          <li class="wu-chip wu-metal"><b>金</b> 4·9</li>
+          <li class="wu-chip wu-earth"><b>土</b> 5·10</li>
+        </ul>
+        <p class="eq">1·6 水 · 2·7 火 · 3·8 木 · 4·9 金 · 5·10 土</p>
+        <p class="eq-note">생수(1~5)와 성수(6~10)가 한 짝 — 낙서의 1~9도, +1 배열의 2~10도 이 다섯 짝 안에서 돌아요.</p>
+      </div>
+      <p>서접도 배열 <strong>3 10 5 / 8 6 4 / 7 2 9</strong>에서는 중심 6(水)을 빼고 남은 네 짝이 외곽 네 변에 하나씩 놓여요 — 木(8→3) 왼쪽, 土(10→5) 위, 金(4→9) 오른쪽, 火(2→7) 아래. 네 짝을 각각 이으면 <strong>8→3(성수→생수) · 10→5(성수→생수) · 4→9(생수→성수) · 2→7(생수→성수)</strong>로, 한 날개를 90° 돌린 것이 다음 날개와 겹치는 <strong>4방 회전 대칭(卍 · 바람개비) 구조</strong>가 돼요.</p>
+      <p>좌우(Y축)·상하(X축) 대칭을 하면 날개가 놓인 자리는 그대로지만 회전 방향이 시계 ↔ 반시계로 뒤집히고, 90° 회전(구결 배열 <strong>5 4 9 / 10 6 2 / 3 8 7</strong>)에서는 화살표 전체가 90° 함께 돌아요. 표준 낙서(중심 5 土)에서는 중심이 土이므로 날개가 木·金·火·水로 바뀌어(水 6→1) 역시 4방 회전 대칭이에요. 탐구 탭에서 <strong>‘오행 4쌍’</strong>을 켜면 확인할 수 있어요.</p>
+
+      <h2>상생·상극 卍 교차</h2>
+      <p>오행의 수리에는 두 가지 진행이 있어요. 서로 낳는 <strong>상생(相生)</strong> — 木生火 · 火生土 · 土生金 · 金生水 · 水生木, 서로 누르는 <strong>상극(相克)</strong> — 木克土 · 土克水 · 水克火 · 火克金 · 金克木. 하도 짝(1·6 水, 2·7 火, 3·8 木, 4·9 金, 5·10 土)으로 서접도의 2~10 아홉 수를 오행으로 옮기면, 이 두 진행이 수판 위의 두 획으로 그대로 따라 그려져요.</p>
+      <div class="eqbox" aria-label="상생·상극 두 획의 경로">
+        <p class="eq ss-eq ss-sheng">상생: 5(土) → 4(金) → 6(水) → 8(木) → 7(火)</p>
+        <p class="eq-note">土生金 · 金生水 · 水生木 · 木生火 — 한 걸음마다 이웃한 칸 (5→4 ↓, 4→6 ←, 6→8 ←, 8→7 ↓)</p>
+        <p class="eq ss-eq ss-geuk">상극: 3(木) → 10(土) → 6(水) → 2(火) → 9(金)</p>
+        <p class="eq-note">木克土 · 土克水 · 水克火 · 火克金 — 한 걸음마다 이웃한 칸 (3→10 →, 10→6 ↓, 6→2 ↓, 2→9 →)</p>
+      </div>
+      <figure class="ss-figure">
+        <svg class="ss-fig" viewBox="0 0 264 240" role="img" aria-label="서접도에서 상생 획 5→4→6→8→7과 상극 획 3→10→6→2→9가 중심 6에서 직각으로 교차하는 卍 그림">
+          <defs>
+            <marker id="ssFigSheng" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F6D77E"/></marker>
+            <marker id="ssFigGeuk" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#FFB49F"/></marker>
+          </defs>
+          <rect x="0" y="0" width="264" height="240" rx="20" fill="#1B3157"/>
+          <g fill="none" stroke-width="3" stroke-linecap="round">
+            <path d="M222 68 L222 92" stroke="#6FE7CB" marker-end="url(#ssFigSheng)"/>
+            <path d="M194 120 L160 120" stroke="#6FE7CB" marker-end="url(#ssFigSheng)"/>
+            <path d="M104 120 L70 120" stroke="#6FE7CB" marker-end="url(#ssFigSheng)"/>
+            <path d="M42 148 L42 172" stroke="#6FE7CB" marker-end="url(#ssFigSheng)"/>
+            <path d="M70 40 L104 40" stroke="#FF7A5C" marker-end="url(#ssFigGeuk)"/>
+            <path d="M132 68 L132 92" stroke="#FF7A5C" marker-end="url(#ssFigGeuk)"/>
+            <path d="M132 148 L132 172" stroke="#FF7A5C" marker-end="url(#ssFigGeuk)"/>
+            <path d="M160 200 L194 200" stroke="#FF7A5C" marker-end="url(#ssFigGeuk)"/>
+          </g>
+          <g font-family="Bodoni Moda, Pretendard, sans-serif" font-weight="700" font-size="24" fill="#FFE9AE" text-anchor="middle">
+            <text x="42" y="49">3</text>
+            <text x="132" y="49">10</text>
+            <text x="222" y="49">5</text>
+            <text x="42" y="129">8</text>
+            <text x="132" y="129">6</text>
+            <text x="222" y="129">4</text>
+            <text x="42" y="209">7</text>
+            <text x="132" y="209">2</text>
+            <text x="222" y="209">9</text>
+          </g>
+        </svg>
+        <figcaption class="ss-cap">서접도 3 10 5 / 8 6 4 / 7 2 9 — 상생(청록 · 금)과 상극(주홍 · 산호) 두 획이 6에서 직각으로 교차</figcaption>
+      </figure>
+      <p>두 획은 모두 중심 <strong>6(水)</strong>을 지나요. 6에 이르기 전후로 상생 획은 가운데 가로줄 <strong>4–6–8</strong>을, 상극 획은 가운데 세로줄 <strong>10–6–2</strong>를 따라가니, 6에서 정확히 직각으로 교차해 <strong>卍</strong> 모양이 돼요. 상생 획은 4(오른쪽 가운데)와 8(왼쪽 가운데)에서, 상극 획은 10(위 가운데)과 2(아래 가운데)에서 직각으로 꺾여요.</p>
+      <p>90° 회전(④ 구결 배열 5 4 9 / 10 6 2 / 3 8 7)에서는 수의 자리가 함께 돌아 두 획도 통째로 90° 돌아가요. 좌우(Y축)·상하(X축) 대칭에서는 모양이 거울상이 되며 팔이 감는 방향(시계 ↔ 반시계)이 뒤집혀요.</p>
+      <p>① 표준 낙서(1~9)에는 10이 없고, 5(土)가 한가운데라 4(金)가 모서리에 놓여 5→4가 이웃한 칸이 되지 않아요. 그래서 상생·상극 두 획은 2~10 배열(②·③·④)에서만 그려져요. 탐구 탭에서 <strong>‘상생·상극 卍’</strong>을 켜면 확인할 수 있어요.</p>
+
+      <details class="footnote">
+        <summary>자료 메모 (펼쳐 보기)</summary>
+        <ul>
+          <li>전수 구결 <strong>오사구 · 십육이 · 삼팔칠</strong> — 90° 회전 배열의 세 가로줄을 읽은 말.</li>
+          <li>1994년에 수집한 필사본 도식(‘瑞蝶之太極 相生相克圖’)과 근대 한국 수리 사상 문헌을 비교 연구 중이에요.</li>
+          <li>2024년에 촬영한 나비 영상 — 한쪽 날개에 점 4개, 양쪽 합쳐 8점.</li>
+          <li>2026-12-27, 이 배열을 <strong>서접도(瑞蝶圖)</strong>라 이름 붙이고 퍼즐로 정리했어요.</li>
+          <li>같은 날, 상생 획(5→4→6→8→7)과 상극 획(3→10→6→2→9)이 중심 6에서 직교하는 卍 모양을 더했어요.</li>
+        </ul>
+      </details>
+
+      <p class="cta-wrap"><a class="cta" href="prompt:서접도 마방진 퍼즐 보고 쇼츠 대본이나 활용 아이디어 같이 짜 줘">활용 아이디어 함께 짜기</a></p>
+    </article>
+  </section>
+
+  <!-- 전각 회랑 바로가기 바 — 다른 다섯 전각으로 한 번에 (공식 스토어 공개 링크만) -->
+  <nav class="qx-bar" id="qxBar" aria-label="전각 회랑 — 포털과 다른 전각 바로가기">
+    <div class="qx-head">
+      <span class="qx-title"><span aria-hidden="true">🏮</span> 전각 회랑</span>
+      <span class="qx-hint" aria-hidden="true">옆으로 밀어 보기 →</span>
+    </div>
+    <div class="qx-scroll">
+      <a class="qx-chip" href="/"><span class="qx-ico" aria-hidden="true">🏠</span>포털<span class="qx-arrow" aria-hidden="true">→</span></a>
+      <a class="qx-chip" href="/okgyeongdae/"><span class="qx-ico" aria-hidden="true">🏛️</span>옥경대<span class="qx-arrow" aria-hidden="true">→</span></a>
+      <a class="qx-chip" href="/ess/"><span class="qx-ico" aria-hidden="true">📚</span>ESS 공부방<span class="qx-arrow" aria-hidden="true">→</span></a>
+      <a class="qx-chip" href="/sapalnabi/"><span class="qx-ico" aria-hidden="true">🦋</span>사팔나비 Lab<span class="qx-arrow" aria-hidden="true">→</span></a>
+      <a class="qx-chip" href="/saju/"><span class="qx-ico" aria-hidden="true">🎭</span>야매사주<span class="qx-arrow" aria-hidden="true">→</span></a>
+      <a class="qx-chip" href="https://pickle.com/s/j63SCqvgvjBwubaldwf4eQ" target="_blank" rel="noopener noreferrer"><span class="qx-ico" aria-hidden="true">🌊</span>감괘 옥경대<span class="qx-arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="qx-note">포털 안 전각들은 바로 열리며, 감괘 옥경대는 스토어 링크로 새 탭에서 열립니다.</p>
+  </nav>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================= 순수 로직 (검증 대상) ======================= */
+  var STAGES = [
+    {
+      id: 'standard', sum: 15,
+      grid: [[4, 9, 2], [3, 5, 7], [8, 1, 6]],
+      desc: '① 표준 낙서 — 1부터 9까지 한 번씩. 가로·세로·대각선 여덟 줄이 모두 15, 중심은 5예요.'
+    },
+    {
+      id: 'plus1', sum: 18,
+      grid: [[5, 10, 3], [4, 6, 8], [9, 2, 7]],
+      desc: '② +1 등식의 성질 — 모든 칸에 1을 더했어요. 한 줄 세 칸이 각각 1씩 커져 15+3=18, 중심은 6.'
+    },
+    {
+      id: 'mirror-y', sum: 18,
+      grid: [[3, 10, 5], [8, 6, 4], [7, 2, 9]],
+      desc: '③ Y축 대칭이동 · 서접도 — 좌우를 맞바꿔 뒤집었어요. 합은 18 그대로, 아랫줄은 7·2·9, 중심은 6.'
+    },
+    {
+      id: 'rot90', sum: 18,
+      grid: [[5, 4, 9], [10, 6, 2], [3, 8, 7]],
+      desc: '④ 90° 회전 · 구결 배열 — 반시계로 90° 돌렸어요. 세 가로줄이 오사구 · 십육이 · 삼팔칠.'
+    }
+  ];
+
+  var LINE_KEYS = ['r0', 'r1', 'r2', 'c0', 'c1', 'c2', 'd1', 'd2'];
+
+  function cloneGrid(g) { return g.map(function (row) { return row.slice(); }); }
+
+  function calcSums(g) {
+    return {
+      r0: g[0][0] + g[0][1] + g[0][2],
+      r1: g[1][0] + g[1][1] + g[1][2],
+      r2: g[2][0] + g[2][1] + g[2][2],
+      c0: g[0][0] + g[1][0] + g[2][0],
+      c1: g[0][1] + g[1][1] + g[2][1],
+      c2: g[0][2] + g[1][2] + g[2][2],
+      d1: g[0][0] + g[1][1] + g[2][2],
+      d2: g[0][2] + g[1][1] + g[2][0]
+    };
+  }
+
+  function allLinesEqual(g) {
+    var s = calcSums(g), v = s[LINE_KEYS[0]], i;
+    for (i = 1; i < LINE_KEYS.length; i++) {
+      if (s[LINE_KEYS[i]] !== v) return { equal: false, sum: v };
+    }
+    return { equal: true, sum: v };
+  }
+
+  function isMagicDone(g) {
+    var r = allLinesEqual(g);
+    return r.equal && (r.sum === 15 || r.sum === 18);
+  }
+
+  function rotL(g) { // 90° 반시계 회전
+    var out = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i, j;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) out[i][j] = g[j][2 - i];
+    return out;
+  }
+  function rotR(g) { // 90° 시계 회전
+    var out = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i, j;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) out[i][j] = g[2 - j][i];
+    return out;
+  }
+  function mirrorY(g) { // 좌우 대칭 (Y축)
+    return g.map(function (row) { return row.slice().reverse(); });
+  }
+  function mirrorX(g) { // 상하 대칭 (X축)
+    return [g[2].slice(), g[1].slice(), g[0].slice()];
+  }
+
+  function gridsEqual(a, b) {
+    var i, j;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) if (a[i][j] !== b[i][j]) return false;
+    return true;
+  }
+  function findStage(g) {
+    var i;
+    for (i = 0; i < STAGES.length; i++) if (gridsEqual(STAGES[i].grid, g)) return i;
+    return -1;
+  }
+
+  /* ======================= 오행(하도) · 卍 화살표 (순수 로직) =======================
+     하도 수리 짝: 1·6 水, 2·7 火, 3·8 木, 4·9 金, 5·10 土.
+     화살표 방향은 수(數)에 붙어 있다 — 서접도(중심 6 水, 3 10 5 / 8 6 4 / 7 2 9)에서 네 날개가
+     시계 방향 바람개비(卍)를 이루도록 8→3, 10→5, 4→9, 2→7 로 정했고, 1~9 표준 낙서(중심 5 土)에서는
+     외곽 네 짝이 木·金·火·水라서 水만 6→1 로 이으면 똑같이 4방 회전 대칭(시계)이 된다.
+     두 수가 모두 격자에 있을 때만 화살표를 그린다(중심 수의 짝은 격자에 없으므로 빠진다) —
+     그래서 X·Y축 대칭을 하면 방향이 뒤집히고(회전 방향 반대로), 90° 회전하면 화살표도 따라 돈다. */
+  var WUXING = [
+    { key: 'water', hanja: '水', name: '물',   color: '#7FD4F5', pair: [1, 6],  from: 6,  to: 1 },
+    { key: 'fire',  hanja: '火', name: '불',   color: '#FF9478', pair: [2, 7],  from: 2,  to: 7 },
+    { key: 'wood',  hanja: '木', name: '나무', color: '#72E0AC', pair: [3, 8],  from: 8,  to: 3 },
+    { key: 'metal', hanja: '金', name: '쇠',   color: '#F5E4A8', pair: [4, 9],  from: 4,  to: 9 },
+    { key: 'earth', hanja: '土', name: '흙',   color: '#E3AE72', pair: [5, 10], from: 10, to: 5 }
+  ];
+  /* 중심 오행별 날개 순서 — 각 배열에서 시계 방향으로 도는 순서 */
+  var WUXING_WING_ORDER = {
+    water: ['wood', 'earth', 'metal', 'fire'], /* 중심 水(6): 서접도 — 木 · 土 · 金 · 火 */
+    earth: ['wood', 'metal', 'fire', 'water']  /* 중심 土(5): 표준 낙서 — 木 · 金 · 火 · 水 */
+  };
+
+  function wuxingOf(n) {
+    for (var i = 0; i < WUXING.length; i++) {
+      if (WUXING[i].pair[0] === n || WUXING[i].pair[1] === n) return WUXING[i];
+    }
+    return null;
+  }
+  function isShengNumber(n) { return n >= 1 && n <= 5; } /* 생수 1~5, 성수 6~10 */
+  function findNumber(g, n) {
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) if (g[r][c] === n) return { r: r, c: c };
+    return null;
+  }
+  function round1(n) { return Math.round(n * 10) / 10; }
+
+  function wuxingArrows(g) {
+    var centerVal = g[1][1];
+    var centerEl = wuxingOf(centerVal);
+    var arrows = [];
+    for (var i = 0; i < WUXING.length; i++) {
+      var el = WUXING[i];
+      if (centerEl && el.key === centerEl.key) continue; /* 중심 오행은 날개에서 빠진다 */
+      var a = findNumber(g, el.from), b = findNumber(g, el.to);
+      if (!a || !b) continue; /* 두 수가 모두 있어야 화살표 */
+      arrows.push({
+        key: el.key, hanja: el.hanja, name: el.name, color: el.color,
+        from: el.from, to: el.to,
+        fr: a.r, fc: a.c, tr: b.r, tc: b.c,
+        shengToSeong: isShengNumber(el.from) && !isShengNumber(el.to),
+        seongToSheng: !isShengNumber(el.from) && isShengNumber(el.to)
+      });
+    }
+    /* 회전 방향: 화면 좌표(행=아래)에서 중심(1,1)→출발 × 중심→도착 외적. +면 시계, -면 반시계. */
+    var spinSum = 0;
+    arrows.forEach(function (a) {
+      spinSum += (a.fc - 1) * (a.tr - 1) - (a.fr - 1) * (a.tc - 1);
+    });
+    var spin = spinSum > 0 ? 1 : (spinSum < 0 ? -1 : 0);
+    var order = WUXING_WING_ORDER[centerEl ? centerEl.key : 'water'] || WUXING_WING_ORDER.water;
+    arrows.sort(function (p, q) { return order.indexOf(p.key) - order.indexOf(q.key); });
+    return { center: centerEl, centerVal: centerVal, arrows: arrows, spin: spin };
+  }
+
+  /* 화살표 기하: 셀 중심 좌표(centers[r][c] = {x, y}, px)를 받아 살짝 휜 2차 베지에 경로를 만든다.
+     출발 셀 중심에서 30%, 도착 셀 중심에서 32% 앞에서 시작·끝나고(숫자를 덜 가리도록 v1.2에서 넓힘),
+     중점은 격자 중심 쪽으로 길이의 16%만큼 부풀린다 — 네 날개가 한 중심을 감고 도는 모양이 된다. */
+  var WU_TRIM_START = 0.30, WU_TRIM_END = 0.32;
+  function wuxingArrowPaths(g, centers) {
+    var info = wuxingArrows(g);
+    var cx = centers[1][1].x, cy = centers[1][1].y;
+    var out = [];
+    info.arrows.forEach(function (a) {
+      var A = centers[a.fr][a.fc], B = centers[a.tr][a.tc];
+      if (!A || !B) return;
+      var dx = B.x - A.x, dy = B.y - A.y;
+      var len = Math.sqrt(dx * dx + dy * dy);
+      if (!(len > 0)) return;
+      var ux = dx / len, uy = dy / len;
+      var sx = A.x + ux * len * WU_TRIM_START, sy = A.y + uy * len * WU_TRIM_START;
+      var ex = B.x - ux * len * WU_TRIM_END, ey = B.y - uy * len * WU_TRIM_END;
+      var mx = (sx + ex) / 2, my = (sy + ey) / 2;
+      var nx = -uy, ny = ux;
+      if ((cx - mx) * nx + (cy - my) * ny < 0) { nx = -nx; ny = -ny; }
+      var bulge = len * 0.16;
+      var qx = mx + nx * bulge, qy = my + ny * bulge;
+      out.push({
+        key: a.key, hanja: a.hanja, color: a.color, from: a.from, to: a.to,
+        fr: a.fr, fc: a.fc, tr: a.tr, tc: a.tc,
+        x1: round1(sx), y1: round1(sy), cx: round1(qx), cy: round1(qy), x2: round1(ex), y2: round1(ey),
+        d: 'M' + round1(sx) + ' ' + round1(sy) + ' Q' + round1(qx) + ' ' + round1(qy) + ' ' + round1(ex) + ' ' + round1(ey)
+      });
+    });
+    return { arrows: out, spin: info.spin, center: info.center };
+  }
+
+  /* ======================= 상생·상극 卍 두 획 (순수 로직) =======================
+     하도 수리 상생: 土生金 · 金生水 · 水生木 · 木生火 → 5(土) → 4(金) → 6(水) → 8(木) → 7(火)
+     하도 수리 상극: 木克土 · 土克水 · 水克火 · 火克金 → 3(木) → 10(土) → 6(水) → 2(火) → 9(金)
+     서접도 [[3,10,5],[8,6,4],[7,2,9]]에서 상생 획은 (0,2)→(1,2)→(1,1)→(1,0)→(2,0),
+     상극 획은 (0,0)→(0,1)→(1,1)→(2,1)→(2,2) — 중심 6(水)에서 가운데 가로줄(4–6–8)과
+     가운데 세로줄(10–6–2)이 직각으로 만나 卍이 된다.
+     좌표는 지금 격자에 놓인 수(數)의 자리에서 매번 계산하므로 90° 회전·Y/X축 대칭을 누르면
+     두 획 전체가 함께 돌고 뒤집힌다. 두 획의 다섯 수가 모두 격자에 있을 때(2~10 배열)만 그린다. */
+  var SS_LINES = [
+    { key: 'sheng', label: '상생', hanja: '相生', color: '#6FE7CB', nums: [5, 4, 6, 8, 7], rules: ['土生金', '金生水', '水生木', '木生火'] },
+    { key: 'geuk',  label: '상극', hanja: '相克', color: '#FF7A5C', nums: [3, 10, 6, 2, 9], rules: ['木克土', '土克水', '水克火', '火克金'] }
+  ];
+  var SS_TRIM = 0.32; /* 셀 한 변의 32% — 두 자리 수(10)까지 비켜선다 */
+  var SS_TRIM_CENTER = 0.25; /* 중심 6은 한 자리 수라 더 가깝게 — 6에서의 교차가 한눈에 읽히도록 */
+
+  function ssLinePoints(g, nums) {
+    var pts = [];
+    for (var i = 0; i < nums.length; i++) {
+      var p = findNumber(g, nums[i]);
+      if (!p) return null;
+      pts.push({ n: nums[i], r: p.r, c: p.c });
+    }
+    return pts;
+  }
+
+  function ssLineInfo(g) {
+    var lines = SS_LINES.map(function (L) {
+      var pts = ssLinePoints(g, L.nums);
+      return { key: L.key, label: L.label, hanja: L.hanja, color: L.color, nums: L.nums.slice(), rules: L.rules.slice(), ok: !!pts, pts: pts || [] };
+    });
+    var ready = lines.every(function (l) { return l.ok; });
+    return { ready: ready, lines: lines, center: findNumber(g, 6) };
+  }
+
+  function ssColorOf(key) {
+    for (var i = 0; i < SS_LINES.length; i++) if (SS_LINES[i].key === key) return SS_LINES[i].color;
+    return '#FFFFFF';
+  }
+
+  /* 두 획을 '이웃한 수 → 이웃한 수' 구간마다 잘라 보이는 선분으로 돌려준다.
+     각 수의 자리(중심)에서 trim(셀 한 변의 32%)만큼 비운 곳부터 다음 수의 같은 지점까지 —
+     숫자 위를 지나지 않고, 회전·대칭이면 centers에 담긴 현재 자리를 따라 함께 간다. */
+  function ssSegments(g, centers, trim) {
+    var info = ssLineInfo(g);
+    var t = (typeof trim === 'number' && trim > 0) ? trim : 0;
+    var out = { ready: info.ready, lines: [], center: info.center };
+    if (!info.ready) return out;
+    info.lines.forEach(function (L) {
+      var segs = [];
+      for (var i = 0; i < L.pts.length - 1; i++) {
+        var p = L.pts[i], q = L.pts[i + 1];
+        var A = centers[p.r] && centers[p.r][p.c];
+        var B = centers[q.r] && centers[q.r][q.c];
+        if (!A || !B) continue;
+        var dx = B.x - A.x, dy = B.y - A.y;
+        var len = Math.sqrt(dx * dx + dy * dy);
+        if (!(len > 0)) continue;
+        var ux = dx / len, uy = dy / len;
+        var cRatio = SS_TRIM_CENTER / SS_TRIM;
+        var cutA = Math.min(p.n === 6 ? t * cRatio : t, len / 2 - 0.5);
+        var cutB = Math.min(q.n === 6 ? t * cRatio : t, len / 2 - 0.5);
+        if (!(cutA >= 0)) cutA = 0;
+        if (!(cutB >= 0)) cutB = 0;
+        if (cutA + cutB > len - 1) { var half = (len - 1) / 2; cutA = Math.min(cutA, half); cutB = Math.min(cutB, half); }
+        var x1 = A.x + ux * cutA, y1 = A.y + uy * cutA;
+        var x2 = B.x - ux * cutB, y2 = B.y - uy * cutB;
+        if ((x2 - x1) * ux + (y2 - y1) * uy < 2) continue; /* 보이는 구간이 2px도 안 되면 건너뛴다 */
+        segs.push({
+          line: L.key, from: p.n, to: q.n, fr: p.r, fc: p.c, tr: q.r, tc: q.c,
+          x1: round1(x1), y1: round1(y1), x2: round1(x2), y2: round1(y2),
+          d: 'M' + round1(x1) + ' ' + round1(y1) + ' L' + round1(x2) + ' ' + round1(y2)
+        });
+      }
+      out.lines.push({ key: L.key, label: L.label, hanja: L.hanja, color: L.color, segs: segs });
+    });
+    return out;
+  }
+
+  var PUZZLES = {
+    easy: { fixed: [[5, null, 9], [null, 6, null], [3, null, 7]] },
+    hard: { fixed: [[null, null, null], [null, 6, null], [null, null, null]] },
+    free: { fixed: [[null, null, null], [null, null, null], [null, null, null]] }
+  };
+  var ALL_NUMBERS = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+  var KEYS = { easy: 'seoj_clear_easy', hard: 'seoj_clear_hard', mode: 'seoj_last_mode' };
+
+  function trayFor(fixed) {
+    var used = {}, i, j;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) if (fixed[i][j] != null) used[fixed[i][j]] = true;
+    return ALL_NUMBERS.filter(function (n) { return !used[n]; });
+  }
+
+  var PUZZLE_LINES = {
+    r0: [[0, 0], [0, 1], [0, 2]], r1: [[1, 0], [1, 1], [1, 2]], r2: [[2, 0], [2, 1], [2, 2]],
+    c0: [[0, 0], [1, 0], [2, 0]], c1: [[0, 1], [1, 1], [2, 1]], c2: [[0, 2], [1, 2], [2, 2]],
+    d1: [[0, 0], [1, 1], [2, 2]], d2: [[0, 2], [1, 1], [2, 0]]
+  };
+
+  /* ======================= 저장 (읽기는 로드 때, 쓰기는 사용자 동작 때만) ======================= */
+  function lsGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+  function lsSet(key, val) { try { window.localStorage.setItem(key, val); } catch (e) { /* 저장소를 못 쓰는 곳이면 조용히 넘어간다 */ } }
+
+  function $(id) { return document.getElementById(id); }
+  function toArray(list) { return Array.prototype.slice.call(list); }
+
+  /* ======================= 탭 ======================= */
+  var TABS = toArray(document.querySelectorAll('.tab'));
+  var PANELS = {
+    explore: $('panel-explore'),
+    solve: $('panel-solve'),
+    principle: $('panel-principle')
+  };
+
+  function selectTab(name, focus, persist) {
+    if (!PANELS[name]) return;
+    TABS.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      PANELS[t.getAttribute('data-tab')].hidden = !on;
+      if (on && focus) t.focus();
+    });
+    if (persist) { try { window.sessionStorage.setItem('seoj_tab', name); } catch (e) { /* 무시 */ } }
+    if (name === 'explore') scheduleWuArrows();
+  }
+
+  TABS.forEach(function (tab, idx) {
+    tab.addEventListener('click', function () { selectTab(tab.getAttribute('data-tab'), false, true); });
+    tab.addEventListener('keydown', function (ev) {
+      var next = -1;
+      if (ev.key === 'ArrowRight') next = (idx + 1) % TABS.length;
+      else if (ev.key === 'ArrowLeft') next = (idx - 1 + TABS.length) % TABS.length;
+      else if (ev.key === 'Home') next = 0;
+      else if (ev.key === 'End') next = TABS.length - 1;
+      if (next >= 0) { ev.preventDefault(); selectTab(TABS[next].getAttribute('data-tab'), true, true); }
+    });
+  });
+
+  /* ======================= 탐구 ======================= */
+  var magicGrid = $('magicGrid');
+  var expCells = toArray(magicGrid.querySelectorAll('.cell'));
+  var expSumEls = {};
+  toArray(magicGrid.querySelectorAll('.sum-v')).forEach(function (el) { expSumEls[el.getAttribute('data-line')] = el; });
+  expCells.forEach(function (el, i) { el.style.setProperty('--i', i); });
+
+  var stageBtns = toArray(document.querySelectorAll('.stage-btn'));
+  var moveBtns = toArray(document.querySelectorAll('.move-btn'));
+  var stageDesc = $('stageDesc');
+  var completeNote = $('completeNote');
+  var completeText = $('completeText');
+  var butterflyPlane = $('butterflyPlane');
+  var btnZero = $('btnZero');
+  var btnOneSix = $('btnOneSix');
+  var btnButterfly = $('btnButterfly');
+  var btnWuxing = $('btnWuxing');
+  var wuSvg = $('wuSvg');
+  var wuArrowsG = $('wuArrows');
+  var wuInfo = $('wuInfo');
+  var wuGuide = $('wuGuide');
+  var wuSheng = $('wuSheng');
+  var wuLegend = $('wuLegend');
+  var btnSs = $('btnSs');
+  var ssSvg = $('ssSvg');
+  var ssLinesG = $('ssLines');
+  var ssInfo = $('ssInfo');
+  var ssShengRow = $('ssShengRow');
+  var ssGeukRow = $('ssGeukRow');
+  var ssHint = $('ssHint');
+
+  var exp = {
+    grid: cloneGrid(STAGES[0].grid),
+    stage: 0,
+    showZero: false,
+    showOneSix: false,
+    showButterfly: true,
+    showWuxing: false,
+    showSs: false,
+    sel: null
+  };
+
+  function linesOfCell(r, c) {
+    var lines = ['r' + r, 'c' + c];
+    if (r === c) lines.push('d1');
+    if (r + c === 2) lines.push('d2');
+    return lines;
+  }
+
+  function paintExploreSums() {
+    var s = calcSums(exp.grid);
+    var done = isMagicDone(exp.grid);
+    LINE_KEYS.forEach(function (k) {
+      expSumEls[k].textContent = String(s[k]);
+      expSumEls[k].parentNode.classList.remove('lit');
+    });
+    if (exp.sel) {
+      linesOfCell(exp.sel.r, exp.sel.c).forEach(function (k) {
+        if (expSumEls[k]) expSumEls[k].parentNode.classList.add('lit');
+      });
+    }
+    magicGrid.classList.toggle('done', done);
+    completeNote.hidden = !done;
+    if (done) completeText.textContent = '여덟 줄 모두 합 ' + s.r0;
+  }
+
+  function renderExplore() {
+    var info = wuxingArrows(exp.grid);
+    expCells.forEach(function (el) {
+      var r = +el.getAttribute('data-r'), c = +el.getAttribute('data-c');
+      var v = exp.grid[r][c];
+      var isSel = !!(exp.sel && exp.sel.r === r && exp.sel.c === c);
+      var showSub = exp.showOneSix && v === 6;
+      var w = exp.showWuxing ? wuxingOf(v) : null;
+      el.querySelector('.num').textContent = (exp.showZero && v === 10) ? '0' : String(v);
+      el.querySelector('.sub').hidden = !showSub;
+      el.classList.toggle('sel', isSel);
+      el.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+      el.setAttribute('aria-label', (r + 1) + '행 ' + (c + 1) + '열, ' + v
+        + (showSub ? ', 중심 1·6 병기' : '')
+        + (w ? ', ' + w.hanja + ' ' + w.pair.join('·') + ' 오행' : ''));
+    });
+    paintExploreSums();
+    renderWuxing(info);
+    renderSs();
+  }
+
+  /* ---------- 오행 · 卍 화살표 그리기 ---------- */
+  function mkSpan(cls, text) {
+    var s = document.createElement('span');
+    if (cls) s.className = cls;
+    s.textContent = text;
+    return s;
+  }
+
+  function renderWuxing(info) {
+    var on = exp.showWuxing;
+    magicGrid.classList.toggle('wu-on', on);
+    expCells.forEach(function (el) {
+      var r = +el.getAttribute('data-r'), c = +el.getAttribute('data-c');
+      var w = wuxingOf(exp.grid[r][c]);
+      WUXING.forEach(function (x) { el.classList.remove('wu-' + x.key); });
+      el.classList.remove('wu-cell');
+      var badge = el.querySelector('.wu-badge');
+      if (on && w) {
+        el.classList.add('wu-cell', 'wu-' + w.key);
+        badge.hidden = false;
+        badge.textContent = w.hanja;
+      } else {
+        badge.hidden = true;
+        badge.textContent = '';
+      }
+    });
+    wuInfo.hidden = !on;
+    if (!on) { wuArrowsG.textContent = ''; return; }
+
+    var cEl = info.center;
+    var cPair = cEl.pair[0] === info.centerVal ? [cEl.pair[0], cEl.pair[1]] : [cEl.pair[1], cEl.pair[0]]; /* 중심 수 먼저: 6·1 / 5·10 */
+    wuGuide.textContent = '';
+    info.arrows.forEach(function (a, i) {
+      if (i > 0) wuGuide.appendChild(mkSpan('wu-sep', ' · '));
+      wuGuide.appendChild(mkSpan('wu-g wu-' + a.key, a.hanja + '(' + a.from + '→' + a.to + ')'));
+    });
+    wuGuide.appendChild(mkSpan('wu-sep', ' — 중심 ' + cEl.hanja + '(' + cPair.join('·') + ') 주위 4쌍 회전 대칭 · '));
+    wuGuide.appendChild(mkSpan('wu-spin ' + (info.spin > 0 ? 'cw' : 'ccw'), info.spin > 0 ? '지금 방향: 시계 ↻' : '지금 방향: 반시계 ↺'));
+
+    var toSeong = [], toSheng = [];
+    info.arrows.forEach(function (a) {
+      var node = mkSpan('wu-g wu-' + a.key, a.hanja + ' ' + a.from + '→' + a.to);
+      if (isShengNumber(a.from)) toSeong.push(node); else toSheng.push(node);
+    });
+    wuSheng.textContent = '';
+    wuSheng.appendChild(mkSpan('wu-k', '생수(1~5) → 성수(6~10): '));
+    toSeong.forEach(function (n, i) { if (i) wuSheng.appendChild(mkSpan('wu-sep', ' · ')); wuSheng.appendChild(n); });
+    wuSheng.appendChild(mkSpan('wu-k', ' ／ 성수(6~10) → 생수(1~5): '));
+    toSheng.forEach(function (n, i) { if (i) wuSheng.appendChild(mkSpan('wu-sep', ' · ')); wuSheng.appendChild(n); });
+
+    toArray(wuLegend.querySelectorAll('.wu-chip')).forEach(function (li) {
+      li.classList.toggle('is-center', li.getAttribute('data-wu') === cEl.key);
+    });
+
+    drawWuArrows();
+  }
+
+  /* 실제 셀의 화면 좌표(getBoundingClientRect)로 중심점 9개를 만든다 — 격자·화면이 바뀌면 다시 계산 */
+  function cellCentersFromLayout() {
+    if (typeof magicGrid.getBoundingClientRect !== 'function') return null;
+    var gr = magicGrid.getBoundingClientRect();
+    if (!gr || gr.width < 40 || gr.height < 40) return null;
+    var centers = [[null, null, null], [null, null, null], [null, null, null]];
+    for (var i = 0; i < expCells.length; i++) {
+      var el = expCells[i];
+      var rc = el.getBoundingClientRect();
+      var r = +el.getAttribute('data-r'), c = +el.getAttribute('data-c');
+      centers[r][c] = { x: rc.left - gr.left + rc.width / 2, y: rc.top - gr.top + rc.height / 2, w: rc.width, h: rc.height };
+    }
+    return { rect: gr, centers: centers };
+  }
+
+  function drawWuArrows() {
+    wuArrowsG.textContent = '';
+    if (!exp.showWuxing) return;
+    var lay = cellCentersFromLayout();
+    if (!lay) return;
+    wuSvg.setAttribute('viewBox', '0 0 ' + round1(lay.rect.width) + ' ' + round1(lay.rect.height));
+    var paths = wuxingArrowPaths(exp.grid, lay.centers);
+    var sw = Math.max(3, lay.rect.width * 0.011);
+    var svgNs = wuSvg.namespaceURI || null;
+    paths.arrows.forEach(function (a) {
+      var p = document.createElementNS(svgNs, 'path');
+      p.setAttribute('d', a.d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', a.color);
+      p.setAttribute('stroke-width', String(round1(sw)));
+      p.setAttribute('stroke-linecap', 'round');
+      p.setAttribute('marker-end', 'url(#wuAh-' + a.key + ')');
+      p.setAttribute('class', 'wu-arrow wu-arrow-' + a.key);
+      p.setAttribute('data-wu', a.key);
+      p.setAttribute('data-from', String(a.from));
+      p.setAttribute('data-to', String(a.to));
+      wuArrowsG.appendChild(p);
+    });
+  }
+
+  var wuRafPending = false;
+  function scheduleWuArrows() {
+    if (!exp.showWuxing && !exp.showSs) return;
+    if (typeof window.requestAnimationFrame === 'function') {
+      if (wuRafPending) return;
+      wuRafPending = true;
+      window.requestAnimationFrame(function () { wuRafPending = false; drawWuArrows(); drawSsLines(); });
+    } else {
+      drawWuArrows();
+      drawSsLines();
+    }
+  }
+
+  /* ---------- 상생·상극 卍 두 획 그리기 ---------- */
+  function renderSs() {
+    var on = exp.showSs;
+    magicGrid.classList.toggle('ss-on', on);
+    ssInfo.hidden = !on;
+    if (!on) { ssLinesG.textContent = ''; return; }
+    drawSsLines();
+  }
+
+  function drawSsLines() {
+    ssLinesG.textContent = '';
+    if (!exp.showSs) return;
+    var info = ssLineInfo(exp.grid);
+    ssShengRow.hidden = !info.ready;
+    ssGeukRow.hidden = !info.ready;
+    ssHint.hidden = info.ready; /* ① 표준 낙서(10 없음)에서는 경로 대신 안내 문구만 */
+    if (!info.ready) return;
+    var lay = cellCentersFromLayout();
+    if (!lay) return;
+    ssSvg.setAttribute('viewBox', '0 0 ' + round1(lay.rect.width) + ' ' + round1(lay.rect.height));
+    var c0 = lay.centers[1][1] || lay.centers[0][0];
+    var cell = Math.min(c0.w || 0, c0.h || 0);
+    if (!(cell > 0)) {
+      var a = lay.centers[0][0], b = lay.centers[0][2], d = lay.centers[2][0];
+      if (a && b && d) cell = Math.min(Math.abs(b.x - a.x), Math.abs(d.y - a.y)) / 2;
+    }
+    var segInfo = ssSegments(exp.grid, lay.centers, cell * SS_TRIM);
+    var sw = Math.max(2.2, lay.rect.width * 0.008);
+    var svgNs = ssSvg.namespaceURI || null;
+    var glowG = document.createElementNS(svgNs, 'g');
+    glowG.setAttribute('class', 'ss-glow-layer');
+    var lineG = document.createElementNS(svgNs, 'g');
+    lineG.setAttribute('class', 'ss-line-layer');
+    segInfo.lines.forEach(function (L) {
+      L.segs.forEach(function (s) {
+        var g = document.createElementNS(svgNs, 'path');
+        g.setAttribute('d', s.d);
+        g.setAttribute('fill', 'none');
+        g.setAttribute('stroke', L.color);
+        g.setAttribute('stroke-width', String(round1(sw * 3.4)));
+        g.setAttribute('stroke-linecap', 'round');
+        g.setAttribute('stroke-linejoin', 'round');
+        g.setAttribute('opacity', '0.2');
+        g.setAttribute('class', 'ss-glow ss-glow-' + L.key);
+        g.setAttribute('data-line', L.key);
+        glowG.appendChild(g);
+      });
+    });
+    segInfo.lines.forEach(function (L) {
+      L.segs.forEach(function (s) {
+        var p = document.createElementNS(svgNs, 'path');
+        p.setAttribute('d', s.d);
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', L.color);
+        p.setAttribute('stroke-width', String(round1(sw)));
+        p.setAttribute('stroke-linecap', 'round');
+        p.setAttribute('stroke-linejoin', 'round');
+        p.setAttribute('marker-end', 'url(#ssAh-' + L.key + ')');
+        p.setAttribute('class', 'ss-line ss-line-' + L.key);
+        p.setAttribute('data-line', L.key);
+        p.setAttribute('data-from', String(s.from));
+        p.setAttribute('data-to', String(s.to));
+        lineG.appendChild(p);
+      });
+    });
+    ssLinesG.appendChild(glowG);
+    ssLinesG.appendChild(lineG);
+  }
+
+  function updateStageButtons() {
+    stageBtns.forEach(function (btn, i) {
+      btn.setAttribute('aria-pressed', i === exp.stage ? 'true' : 'false');
+    });
+  }
+
+  function animateExplore() {
+    magicGrid.classList.remove('pop');
+    void magicGrid.offsetWidth;
+    magicGrid.classList.add('pop');
+    LINE_KEYS.forEach(function (k) {
+      var badge = expSumEls[k].parentNode;
+      badge.classList.remove('flash');
+      void badge.offsetWidth;
+      badge.classList.add('flash');
+    });
+  }
+
+  function goStage(i, animate) {
+    if (i < 0 || i >= STAGES.length) return;
+    exp.grid = cloneGrid(STAGES[i].grid);
+    exp.stage = i;
+    exp.sel = null;
+    renderExplore();
+    updateStageButtons();
+    stageDesc.textContent = STAGES[i].desc;
+    if (animate !== false) animateExplore();
+  }
+
+  function applyMove(kind) {
+    var g = exp.grid;
+    if (kind === 'rotL') g = rotL(g);
+    else if (kind === 'rotR') g = rotR(g);
+    else if (kind === 'mirrorY') g = mirrorY(g);
+    else if (kind === 'mirrorX') g = mirrorX(g);
+    else return;
+    exp.grid = g;
+    exp.stage = findStage(g);
+    exp.sel = null;
+    renderExplore();
+    updateStageButtons();
+    var s = calcSums(g);
+    if (exp.stage >= 0) {
+      stageDesc.textContent = STAGES[exp.stage].desc + ' (돌리고 뒤집다 이 배열에 닿았어요.)';
+    } else {
+      stageDesc.textContent = '자유 변형 — 대칭·회전은 칸만 옮길 뿐이라 여덟 줄의 합 ' + s.r0 + '은 그대로예요.';
+    }
+    animateExplore();
+  }
+
+  stageBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { goStage(+btn.getAttribute('data-stage'), true); });
+  });
+  moveBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { applyMove(btn.getAttribute('data-move')); });
+  });
+  expCells.forEach(function (el) {
+    el.addEventListener('click', function () {
+      var r = +el.getAttribute('data-r'), c = +el.getAttribute('data-c');
+      if (exp.sel && exp.sel.r === r && exp.sel.c === c) exp.sel = null;
+      else exp.sel = { r: r, c: c };
+      renderExplore();
+    });
+  });
+
+  function refreshToggle(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.querySelector('.tg-state').textContent = on ? '켜짐' : '꺼짐';
+  }
+
+  btnZero.addEventListener('click', function () {
+    exp.showZero = !exp.showZero;
+    refreshToggle(btnZero, exp.showZero);
+    renderExplore();
+  });
+  btnOneSix.addEventListener('click', function () {
+    exp.showOneSix = !exp.showOneSix;
+    refreshToggle(btnOneSix, exp.showOneSix);
+    renderExplore();
+  });
+  btnButterfly.addEventListener('click', function () {
+    exp.showButterfly = !exp.showButterfly;
+    refreshToggle(btnButterfly, exp.showButterfly);
+    butterflyPlane.classList.toggle('off', !exp.showButterfly);
+  });
+  btnWuxing.addEventListener('click', function () {
+    exp.showWuxing = !exp.showWuxing;
+    refreshToggle(btnWuxing, exp.showWuxing);
+    renderExplore();
+  });
+  btnSs.addEventListener('click', function () {
+    exp.showSs = !exp.showSs;
+    refreshToggle(btnSs, exp.showSs);
+    renderExplore();
+  });
+  if (typeof window.addEventListener === 'function') window.addEventListener('resize', scheduleWuArrows);
+  if (typeof window.ResizeObserver === 'function') {
+    try { new window.ResizeObserver(scheduleWuArrows).observe(magicGrid); } catch (e) { /* 무시 */ }
+  }
+
+  /* ======================= 도전 ======================= */
+  var puzzleGrid = $('puzzleGrid');
+  var pCells = toArray(puzzleGrid.querySelectorAll('.cell'));
+  var pSumEls = {};
+  toArray(puzzleGrid.querySelectorAll('.sum-v')).forEach(function (el) { pSumEls[el.getAttribute('data-line')] = el; });
+  pCells.forEach(function (el, i) { el.style.setProperty('--i', i); });
+
+  var modeBtns = toArray(document.querySelectorAll('.mode-btn'));
+  var solveDesc = $('solveDesc');
+  var solveMsg = $('solveMsg');
+  var celebrate = $('celebrate');
+  var trayEl = $('tray');
+  var trayEmpty = $('trayEmpty');
+  var resetBtn = $('resetBtn');
+  var badgeEasy = $('badgeEasy');
+  var badgeHard = $('badgeHard');
+
+  var MODE_DESC = {
+    easy: '입문 — 고정된 다섯 칸(가운데 6과 네 모서리 5·9·3·7)이 힌트예요. 남은 네 숫자를 빈칸에 채워 여덟 줄을 모두 18로 맞춰 보세요.',
+    hard: '도전 — 가운데 6만 놓여 있어요. 2~10 가운데 남은 여덟 숫자를 모두 채워 여덟 줄을 18로 맞춰 보세요.',
+    free: '자유 배치 — 2부터 10까지 아홉 숫자를 아무 칸에나 놓아 보세요. 여덟 줄이 모두 18이면 축하가 터져요.'
+  };
+
+  var pz = {
+    mode: 'easy',
+    fixed: null,
+    placed: [[null, null, null], [null, null, null], [null, null, null]],
+    tray: [],
+    selTile: null,
+    selCell: null,
+    solved: false
+  };
+
+  function pVal(r, c) {
+    var f = pz.fixed[r][c];
+    return f !== null ? f : pz.placed[r][c];
+  }
+
+  function renderPuzzle() {
+    pCells.forEach(function (el) {
+      var r = +el.getAttribute('data-r'), c = +el.getAttribute('data-c');
+      var f = pz.fixed[r][c], p = pz.placed[r][c];
+      var numEl = el.querySelector('.num');
+      el.classList.remove('fixed', 'filled', 'empty', 'sel');
+      if (f !== null) {
+        numEl.textContent = String(f);
+        el.classList.add('fixed');
+        el.setAttribute('aria-disabled', 'true');
+        el.setAttribute('aria-label', (r + 1) + '행 ' + (c + 1) + '열, 고정된 힌트 ' + f);
+      } else if (p !== null) {
+        numEl.textContent = String(p);
+        el.classList.add('filled');
+        el.removeAttribute('aria-disabled');
+        el.setAttribute('aria-label', (r + 1) + '행 ' + (c + 1) + '열, 내가 놓은 ' + p + ' — 누르면 타일로 되돌아가요');
+      } else {
+        numEl.textContent = '';
+        el.classList.add('empty');
+        el.removeAttribute('aria-disabled');
+        var label = (r + 1) + '행 ' + (c + 1) + '열, 빈칸';
+        if (pz.selCell && pz.selCell.r === r && pz.selCell.c === c) {
+          el.classList.add('sel');
+          label += ', 고른 칸';
+        }
+        el.setAttribute('aria-label', label);
+      }
+    });
+  }
+
+  function calcPuzzleLines() {
+    var lines = {};
+    LINE_KEYS.forEach(function (k) {
+      var vs = PUZZLE_LINES[k].map(function (rc) { return pVal(rc[0], rc[1]); });
+      var complete = vs.every(function (v) { return v !== null; });
+      lines[k] = { complete: complete, sum: complete ? (vs[0] + vs[1] + vs[2]) : null };
+    });
+    return lines;
+  }
+
+  function badgeClear(key) {
+    var v = lsGet(key);
+    return !!(v && v !== '0' && v !== 'false');
+  }
+
+  function updateBadges() {
+    var e = badgeClear(KEYS.easy), h = badgeClear(KEYS.hard);
+    badgeEasy.textContent = e ? '입문 완주 ✓' : '입문 · 아직';
+    badgeEasy.classList.toggle('got', e);
+    badgeHard.textContent = h ? '도전 완주 ✓' : '도전 · 아직';
+    badgeHard.classList.toggle('got', h);
+  }
+
+  function renderTray() {
+    trayEl.innerHTML = '';
+    pz.tray.forEach(function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tile';
+      b.textContent = String(n);
+      b.setAttribute('data-val', String(n));
+      b.setAttribute('aria-pressed', pz.selTile === n ? 'true' : 'false');
+      b.setAttribute('aria-label', '숫자 타일 ' + n + (pz.selTile === n ? ', 고름' : ''));
+      trayEl.appendChild(b);
+    });
+    trayEmpty.hidden = pz.tray.length !== 0;
+  }
+
+  function resetCelebration() {
+    pz.solved = false;
+    puzzleGrid.classList.remove('won');
+    celebrate.hidden = true;
+    celebrate.textContent = '';
+  }
+
+  function handlePuzzleWin() {
+    if (pz.solved) return;
+    pz.solved = true;
+    puzzleGrid.classList.add('won');
+    celebrate.hidden = false;
+    if (pz.mode === 'free') {
+      celebrate.textContent = '축하해요! 자유 배치로도 여덟 줄이 모두 18이에요.';
+    } else if (pz.mode === 'easy') {
+      celebrate.textContent = '완성! 여덟 줄이 모두 18이에요. 입문 완주 기록을 남겼어요.';
+      if (!badgeClear(KEYS.easy)) lsSet(KEYS.easy, '1');
+      updateBadges();
+    } else {
+      celebrate.textContent = '완성! 여덟 줄이 모두 18이에요. 도전 완주 기록을 남겼어요.';
+      if (!badgeClear(KEYS.hard)) lsSet(KEYS.hard, '1');
+      updateBadges();
+    }
+    solveMsg.classList.remove('bad');
+    solveMsg.textContent = '';
+  }
+
+  function updatePuzzleSums() {
+    var lines = calcPuzzleLines();
+    var allCellsFilled = true, i, j;
+    LINE_KEYS.forEach(function (k) {
+      var badge = pSumEls[k].parentNode;
+      badge.classList.remove('ok', 'bad');
+      if (lines[k].complete) {
+        pSumEls[k].textContent = String(lines[k].sum);
+        badge.classList.add(lines[k].sum === 18 ? 'ok' : 'bad');
+      } else {
+        pSumEls[k].textContent = '·';
+        allCellsFilled = false;
+      }
+    });
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) if (pVal(i, j) === null) allCellsFilled = false;
+
+    if (allCellsFilled) {
+      var win = LINE_KEYS.every(function (k) { return lines[k].sum === 18; });
+      if (win) {
+        handlePuzzleWin();
+      } else {
+        if (pz.solved) resetCelebration();
+        solveMsg.textContent = '꽉 찼어요! 하지만 빨간 줄이 있어요 — 그 줄의 합을 18로 맞춰 보세요.';
+        solveMsg.classList.add('bad');
+      }
+    } else {
+      if (pz.solved) resetCelebration();
+      solveMsg.classList.remove('bad');
+      solveMsg.textContent = '';
+    }
+  }
+
+  function afterPuzzleChange() {
+    if (pz.solved) resetCelebration();
+    solveMsg.classList.remove('bad');
+    solveMsg.textContent = '';
+    renderPuzzle();
+    renderTray();
+    updatePuzzleSums();
+  }
+
+  function placeTile(r, c, n) {
+    if (pz.fixed[r][c] !== null || pz.placed[r][c] !== null) return;
+    pz.placed[r][c] = n;
+    pz.tray = pz.tray.filter(function (x) { return x !== n; });
+    pz.selTile = null;
+    pz.selCell = null;
+    afterPuzzleChange();
+  }
+
+  function onTileClick(n) {
+    if (pz.selCell) {
+      var r = pz.selCell.r, c = pz.selCell.c;
+      if (pz.fixed[r][c] === null && pz.placed[r][c] === null) { placeTile(r, c, n); return; }
+      pz.selCell = null;
+    }
+    pz.selTile = (pz.selTile === n) ? null : n;
+    solveMsg.classList.remove('bad');
+    renderPuzzle();
+    renderTray();
+    if (pz.selTile !== null) solveMsg.textContent = '타일 ' + n + '을 골랐어요 — 빈칸을 눌러 놓으세요.';
+    else solveMsg.textContent = '';
+  }
+
+  function onPCellClick(r, c) {
+    if (pz.fixed[r][c] !== null) return;
+    var p = pz.placed[r][c];
+    if (p !== null) {
+      pz.placed[r][c] = null;
+      pz.tray.push(p);
+      pz.tray.sort(function (a, b) { return a - b; });
+      pz.selTile = null;
+      pz.selCell = null;
+      afterPuzzleChange();
+      return;
+    }
+    if (pz.selTile !== null) {
+      placeTile(r, c, pz.selTile);
+      return;
+    }
+    if (pz.selCell && pz.selCell.r === r && pz.selCell.c === c) pz.selCell = null;
+    else pz.selCell = { r: r, c: c };
+    renderPuzzle();
+    solveMsg.classList.remove('bad');
+    if (pz.selCell) {
+      trayEl.classList.remove('pulse');
+      void trayEl.offsetWidth;
+      trayEl.classList.add('pulse');
+      solveMsg.textContent = '빈칸을 골랐어요 — 아래에서 숫자 타일을 누르세요.';
+    } else {
+      solveMsg.textContent = '';
+    }
+  }
+
+  function startPuzzle(mode, opts) {
+    opts = opts || {};
+    pz.mode = mode;
+    pz.fixed = cloneGrid(PUZZLES[mode].fixed);
+    pz.placed = [[null, null, null], [null, null, null], [null, null, null]];
+    pz.tray = trayFor(pz.fixed);
+    pz.selTile = null;
+    pz.selCell = null;
+    pz.solved = false;
+    puzzleGrid.classList.remove('won');
+    celebrate.hidden = true;
+    celebrate.textContent = '';
+    solveMsg.textContent = '';
+    solveMsg.classList.remove('bad');
+    modeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode ? 'true' : 'false');
+    });
+    solveDesc.textContent = MODE_DESC[mode];
+    if (opts.saveMode) lsSet(KEYS.mode, mode);
+    renderPuzzle();
+    renderTray();
+    updatePuzzleSums();
+    updateBadges();
+  }
+
+  modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { startPuzzle(b.getAttribute('data-mode'), { saveMode: true }); });
+  });
+  resetBtn.addEventListener('click', function () { startPuzzle(pz.mode); });
+  trayEl.addEventListener('click', function (ev) {
+    var t = ev.target.closest ? ev.target.closest('.tile') : null;
+    if (!t) return;
+    onTileClick(+t.getAttribute('data-val'));
+  });
+  pCells.forEach(function (el) {
+    el.addEventListener('click', function () {
+      onPCellClick(+el.getAttribute('data-r'), +el.getAttribute('data-c'));
+    });
+  });
+
+  /* ======================= 시작 (로드는 읽기만) ======================= */
+  var savedTab = null;
+  try { savedTab = window.sessionStorage.getItem('seoj_tab'); } catch (e) { savedTab = null; }
+  selectTab(PANELS[savedTab] ? savedTab : 'explore', false, false);
+
+  goStage(0, false);
+  refreshToggle(btnZero, exp.showZero);
+  refreshToggle(btnOneSix, exp.showOneSix);
+  refreshToggle(btnButterfly, exp.showButterfly);
+  refreshToggle(btnWuxing, exp.showWuxing);
+  refreshToggle(btnSs, exp.showSs);
+  butterflyPlane.classList.toggle('off', !exp.showButterfly);
+
+  var savedMode = lsGet(KEYS.mode);
+  /* 처음 여는 화면: 중심 6만 놓인 도전(타일 2,3,4,5,7,8,9,10). 사용자가 고른 모드가 저장돼 있으면 그 모드로. */
+  var firstMode = (savedMode === 'easy' || savedMode === 'hard' || savedMode === 'free') ? savedMode : 'hard';
+  startPuzzle(firstMode);
+})();
+</script>
+</body>
+</html>
