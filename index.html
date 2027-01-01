@@ -48,10 +48,13 @@
   --son-line: rgba(102,207,210,.36);
   --son-glow: rgba(102,207,210,.20);
   --son-deep: rgba(56,116,214,.16);
-  --li-rose: #FFB3A7;
-  --li-line: rgba(255,143,143,.38);
-  --li-glow: rgba(255,128,150,.22);
-  --li-deep: rgba(255,170,120,.14);
+  --li-rose: #FF6BB5;
+  --li-line: rgba(255,46,136,.42);
+  --li-glow: rgba(255,46,136,.30);
+  --li-deep: rgba(126,18,62,.52);
+  --li-gold: #F5C15D;
+  --li-gold-soft: rgba(245,193,93,.16);
+  --li-velvet: rgba(92,16,52,.62);
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
@@ -78,10 +81,13 @@
     --son-line: rgba(14,107,115,.34);
     --son-glow: rgba(64,196,214,.18);
     --son-deep: rgba(88,170,230,.14);
-    --li-rose: #A63A56;
-    --li-line: rgba(166,58,86,.34);
-    --li-glow: rgba(255,140,150,.20);
-    --li-deep: rgba(255,190,140,.16);
+    --li-rose: #B0175C;
+    --li-line: rgba(176,23,92,.38);
+    --li-glow: rgba(255,46,136,.22);
+    --li-deep: rgba(245,193,93,.26);
+    --li-gold: #9A6B0E;
+    --li-gold-soft: rgba(245,193,93,.24);
+    --li-velvet: rgba(255,232,240,.92);
   }
 }
 html[data-theme="light"]{
@@ -108,10 +114,13 @@ html[data-theme="light"]{
   --son-line: rgba(14,107,115,.34);
   --son-glow: rgba(64,196,214,.18);
   --son-deep: rgba(88,170,230,.14);
-  --li-rose: #A63A56;
-  --li-line: rgba(166,58,86,.34);
-  --li-glow: rgba(255,140,150,.20);
-  --li-deep: rgba(255,190,140,.16);
+  --li-rose: #B0175C;
+  --li-line: rgba(176,23,92,.38);
+  --li-glow: rgba(255,46,136,.22);
+  --li-deep: rgba(245,193,93,.26);
+  --li-gold: #9A6B0E;
+  --li-gold-soft: rgba(245,193,93,.24);
+  --li-velvet: rgba(255,232,240,.92);
 }
 
 *{box-sizing:border-box}
@@ -255,13 +264,17 @@ button{font-family:inherit}
 .hall.son .hall-label,.hall.son .hall-go{color:var(--son-teal)}
 .hall.son .hall-go .arr{border-color:var(--son-line)}
 
-/* ---------- 마이티처의 옥경대 — 로즈골드 · 코랄 핑크(離 ☲) 톤 ---------- */
-.hall.li{border-color:var(--li-line)}
+/* ---------- 마이티처의 옥경대 — 딥 벨벳 버건디 · 핫 마젠타 · 태양 골드(離 ☲) 톤 ---------- */
+.hall.li{
+  border-color:var(--li-line);
+  background:linear-gradient(158deg, var(--li-velvet) 0%, var(--card-2) 48%, var(--card-2) 100%);
+}
 .hall.li::after{
   background:radial-gradient(300px 170px at 100% 0%, var(--li-glow), transparent 72%),
+             radial-gradient(240px 140px at 0% 0%, var(--li-gold-soft), transparent 78%),
              radial-gradient(260px 150px at 0% 100%, var(--li-deep), transparent 75%);
 }
-.hall.li:hover{border-color:var(--li-rose)}
+.hall.li:hover{border-color:var(--li-gold)}
 .hall.li .hall-label,.hall.li .hall-go{color:var(--li-rose)}
 .hall.li .hall-go .arr{border-color:var(--li-line)}
 
@@ -381,11 +394,11 @@ button{font-family:inherit}
 
       <a class="hall li" href="/li/">
         <span class="hall-top">
-          <span class="hall-ico" aria-hidden="true">🌸</span>
-          <span class="hall-label" data-ko="사랑 정원 · 햇살" data-en="Love Garden · Sunlight">사랑 정원 · 햇살</span>
+          <span class="hall-ico" aria-hidden="true">🌞</span>
+          <span class="hall-label" data-ko="사랑 정원 · 마젠타 태양" data-en="Love Garden · Magenta Sun">사랑 정원 · 마젠타 태양</span>
         </span>
         <span class="hall-name" data-ko="마이티처의 옥경대 · 리괘(離 ☲)" data-en="Mighty Teacher's Okgyeongdae · Li (離 ☲)">마이티처의 옥경대 · 리괘(離 ☲)</span>
-        <span class="hall-desc" data-ko="햇살 머무는 원형 유리 온실 정원 — 리괘(離 ☲) 유리 돔 · 연꽃 연못 · 하트 등불 · 마이티처의 온기 카드 16장 · 화합의 약속" data-en="A sunlit circular glass conservatory — Li (離 ☲) dome, lotus pond, heart lanterns, Mighty Teacher's sixteen warmth cards and promises of harmony">햇살 머무는 원형 유리 온실 정원 — 리괘(離 ☲) 유리 돔 · 연꽃 연못 · 하트 등불 · 마이티처의 온기 카드 16장 · 화합의 약속</span>
+        <span class="hall-desc" data-ko="타오르는 마젠타 태양의 사랑 정원 — 딥 벨벳 버건디 · 3D 태양 연꽃 등롱 · 온기 카드 16장 · 후천 8괘 방위판 · 사계절 룩북 · 오음 종소리 · 화합의 약속 10" data-en="A love garden of the blazing magenta sun — deep velvet burgundy, 3D solar lotus lantern, sixteen warmth cards, Later Heaven eight-trigram compass, seasonal lookbook, pentatonic bell and ten promises of harmony">타오르는 마젠타 태양의 사랑 정원 — 딥 벨벳 버건디 · 3D 태양 연꽃 등롱 · 온기 카드 16장 · 후천 8괘 방위판 · 사계절 룩북 · 오음 종소리 · 화합의 약속 10</span>
         <span class="hall-go"><span data-ko="바로 들어가기" data-en="Enter now">바로 들어가기</span><span class="arr" aria-hidden="true">→</span></span>
       </a>
 
