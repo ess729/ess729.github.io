@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0A1838">
+<meta name="theme-color" content="#EEF5FB" media="(prefers-color-scheme: light)">
+<title>하이티처의 옥경대 · 손괘(巽 ☴) 천문 도서관</title>
+<meta name="description" content="바람 부는 천문 도서관 — 푸른 유리 돔 천문대와 곡선형 열린 도서관 회랑. 지혜가 바람처럼, 세상에 퍼지다. 손괘(巽 ☴) 옥경대.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="하이티처의 옥경대 · 손괘(巽 ☴) 천문 도서관">
+<meta property="og:description" content="바람 부는 천문 도서관 — 손괘 巽 ☴ · 지혜가 바람처럼, 세상에 퍼지다">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1838'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23F2D180' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='21' ry='8' fill='none' stroke='%23BFE6D8' stroke-width='2.4' transform='rotate(-24 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23F2D180'/%3E%3C/svg%3E">
+<style>
+/* =======================================================================
+   하이티처의 옥경대 — 손괘(巽 ☴) 바람 부는 천문 도서관
+   팔레트: 딥 사파이어 · 청옥(테일) · 문라이트 화이트 · 골드 천구의 라인.
+   밤(기본): #071026 / 청옥 #9FE8E0 / 문라이트 #F2F8FF / 골드 #F2D180
+   낮(밝은 설정): #EEF5FB / 청옥 #0E6B73 / 먹빛 남청 #0E2038 / 골드 #7A5606
+   가독성: 본문·보조·강조 모두 4.5:1 이상.
+   ======================================================================= */
+:root, html[data-theme="dark"]{
+  color-scheme: dark;
+  --sans: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --serif: Hahmlet, 'Nanum Myeongjo', Batang, 'Noto Serif KR', serif;
+  --bg: #071026;
+  --bg-glow: radial-gradient(920px 540px at 50% -8%, rgba(56,116,214,.34), transparent 68%),
+             radial-gradient(780px 480px at 108% 102%, rgba(64,196,214,.14), transparent 70%),
+             radial-gradient(620px 420px at -8% 60%, rgba(242,209,128,.08), transparent 72%);
+  --ink: #F2F8FF;
+  --ink-2: #C3D6F2;
+  --ink-3: #9FB6D9;
+  --teal: #9FE8E0;
+  --teal-2: #66CFD2;
+  --teal-soft: rgba(102,207,210,.14);
+  --gold: #F2D180;
+  --gold-2: #E0B95F;
+  --gold-soft: rgba(242,209,128,.14);
+  --gold-line: rgba(242,209,128,.40);
+  --line: rgba(159,232,224,.20);
+  --card: rgba(255,255,255,.06);
+  --card-2: rgba(255,255,255,.10);
+  --nav-bg: rgba(6,14,34,.88);
+  --track: rgba(255,255,255,.14);
+  --on-gold: #1A1406;
+  --on-teal: #06343A;
+  --toast-bg: #F2D180;
+  --toast-ink: #1A1406;
+  --shadow: 0 18px 44px rgba(0,0,0,.44);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    color-scheme: light;
+    --bg: #EEF5FB;
+    --bg-glow: radial-gradient(900px 520px at 50% -10%, rgba(88,170,230,.30), transparent 68%),
+               radial-gradient(760px 480px at 106% 102%, rgba(64,196,214,.18), transparent 70%);
+    --ink: #0E2038;
+    --ink-2: #2F4868;
+    --ink-3: #46617F;
+    --teal: #0E6B73;
+    --teal-2: #0A8A94;
+    --teal-soft: rgba(14,107,115,.10);
+    --gold: #7A5606;
+    --gold-2: #63460A;
+    --gold-soft: rgba(150,108,12,.12);
+    --gold-line: rgba(122,86,6,.36);
+    --line: rgba(14,32,56,.15);
+    --card: rgba(255,255,255,.78);
+    --card-2: rgba(255,255,255,.95);
+    --nav-bg: rgba(246,251,255,.90);
+    --track: rgba(14,32,56,.14);
+    --on-gold: #FFFFFF;
+    --on-teal: #FFFFFF;
+    --toast-bg: #0E2038;
+    --toast-ink: #F2F8FF;
+    --shadow: 0 14px 34px rgba(14,32,56,.12);
+  }
+}
+html[data-theme="light"]{
+  color-scheme: light;
+  --bg: #EEF5FB;
+  --bg-glow: radial-gradient(900px 520px at 50% -10%, rgba(88,170,230,.30), transparent 68%),
+             radial-gradient(760px 480px at 106% 102%, rgba(64,196,214,.18), transparent 70%);
+  --ink: #0E2038;
+  --ink-2: #2F4868;
+  --ink-3: #46617F;
+  --teal: #0E6B73;
+  --teal-2: #0A8A94;
+  --teal-soft: rgba(14,107,115,.10);
+  --gold: #7A5606;
+  --gold-2: #63460A;
+  --gold-soft: rgba(150,108,12,.12);
+  --gold-line: rgba(122,86,6,.36);
+  --line: rgba(14,32,56,.15);
+  --card: rgba(255,255,255,.78);
+  --card-2: rgba(255,255,255,.95);
+  --nav-bg: rgba(246,251,255,.90);
+  --track: rgba(14,32,56,.14);
+  --on-gold: #FFFFFF;
+  --on-teal: #FFFFFF;
+  --toast-bg: #0E2038;
+  --toast-ink: #F2F8FF;
+  --shadow: 0 14px 34px rgba(14,32,56,.12);
+}
+*, *::before, *::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; background:var(--bg); background-image:var(--bg-glow); background-attachment:fixed;
+  color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6;
+  word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased;
+}
+button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+
+.wrap{width:100%; max-width:880px; margin:0 auto; padding:calc(12px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom))}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:20px;
+  box-shadow:var(--shadow); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+html[data-wide] .wrap{max-width:900px}
+@media (min-width:700px){
+  .wrap{padding-left:22px; padding-right:22px}
+}
+
+/* ---------- 헤더 ---------- */
+.top{display:flex; align-items:center; gap:11px; padding:6px 2px 12px}
+.emblem{flex:none; width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+  background:radial-gradient(circle at 35% 28%, rgba(159,232,224,.28), rgba(10,24,56,.55) 72%);
+  border:1px solid var(--gold-line); box-shadow:inset 0 0 18px rgba(242,209,128,.16)}
+.emblem svg{width:34px; height:34px; display:block}
+.top-txt{flex:1; min-width:0}
+.top h1{font-family:var(--serif); font-size:21px; font-weight:800; letter-spacing:.01em; line-height:1.25}
+.top-sub{font-size:12.5px; color:var(--ink-3); line-height:1.4; margin-top:1px}
+.theme-btn{flex:none; width:46px; height:46px; border-radius:14px; border:1px solid var(--line);
+  background:var(--card); display:grid; place-items:center; font-size:20px; transition:transform .15s}
+.theme-btn:active{transform:scale(.94)}
+
+/* ---------- 탭 ---------- */
+.tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px; margin-bottom:12px; position:sticky; top:0; z-index:40;
+  border-radius:18px; background:var(--nav-bg); border:1px solid var(--line); box-shadow:var(--shadow);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+.tab{min-height:46px; border:0; border-radius:13px; background:transparent; color:var(--ink-2);
+  font-size:13px; font-weight:700; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1.15;
+  padding:5px 2px; transition:background .18s, color .18s}
+.tab .ti{font-size:17px; line-height:1}
+.tab[aria-selected="true"]{background:var(--gold-soft); color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold-line)}
+.tab:active{transform:scale(.97)}
+@media (max-width:350px){ .tab{font-size:11.5px} }
+
+.panel{display:flex; flex-direction:column; gap:14px}
+.panel[hidden]{display:none}
+.panel:focus{outline:none}
+
+/* ---------- 히어로 ---------- */
+/* ---------- 입구 초상 (웰컴 게이트) ---------- */
+.gate{padding:0; overflow:hidden; position:relative}
+.gate-frame{position:relative; display:block; background:#0A1838}
+.gate-img{display:block; width:100%; height:auto; aspect-ratio: 900 / 985; object-fit:cover; object-position: top center}
+.gate-veil{position:absolute; left:0; right:0; bottom:0; height:42%; pointer-events:none;
+  background:linear-gradient(180deg, rgba(4,10,28,0) 0%, rgba(4,10,28,.58) 52%, rgba(4,10,28,.92) 100%)}
+.gate-badge{position:absolute; left:12px; top:12px; font-size:11.5px; font-weight:700; letter-spacing:.03em;
+  color:#F2D180; padding:4px 11px; border-radius:999px; background:rgba(7,16,38,.72); border:1px solid rgba(242,209,128,.50); backdrop-filter:blur(6px)}
+.gate-label{position:absolute; left:15px; right:15px; bottom:13px; display:flex; flex-direction:column; gap:2px; pointer-events:none}
+.gate-name{font-family:var(--serif); font-size:23px; font-weight:800; line-height:1.25; color:#F6FAFF; text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.gate-name small{font-family:var(--sans); font-size:12.5px; font-weight:700; letter-spacing:.06em; color:#F2D180; margin-left:6px; vertical-align:2px}
+.gate-sub{font-size:12.5px; font-weight:600; line-height:1.5; color:#D9E7FC; text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@media (min-width:720px){ .gate{max-width:480px; margin:0 auto} }
+.hero{padding:18px 16px 16px; position:relative; overflow:hidden}
+.hero::before{content:""; position:absolute; inset:-40% -20% auto; height:70%; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(102,207,210,.18), transparent 70%)}
+.hero-kicker{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--teal); letter-spacing:.06em;
+  padding:4px 11px; border-radius:999px; border:1px solid var(--line); background:var(--teal-soft); position:relative}
+.hero-title{font-family:var(--serif); font-size:27px; font-weight:800; line-height:1.32; margin-top:11px; letter-spacing:.01em; position:relative; text-wrap:balance}
+.hero-title em{font-style:normal; color:var(--gold)}
+.hero-quote{margin-top:10px; font-family:var(--serif); font-size:15px; color:var(--ink-2); line-height:1.72; position:relative}
+.hero-quote b{color:var(--teal); font-weight:700}
+.hero-cite{margin-top:8px; font-size:12.5px; color:var(--ink-3); position:relative}
+.world{display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; position:relative}
+.world span{font-size:12.5px; font-weight:700; color:var(--ink-2); padding:5px 11px; border-radius:999px; background:var(--card-2); border:1px solid var(--line)}
+.world span i{font-style:normal; color:var(--teal); margin-left:4px; font-weight:600; font-size:11.5px}
+
+/* ---------- 천구의 무대 ---------- */
+.stage{padding:10px 10px 12px; overflow:hidden}
+.stage-frame{position:relative; border-radius:16px; overflow:hidden; background:#0A1A40; border:1px solid var(--line)}
+#heroCv{display:block; width:100%; height:auto; touch-action:manipulation}
+.stage-badge{position:absolute; left:12px; top:11px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700;
+  background:rgba(7,16,38,.62); color:#F2F8FF; border:1px solid rgba(242,209,128,.40); backdrop-filter:blur(6px)}
+.stage-deg{position:absolute; right:12px; top:11px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700;
+  background:rgba(7,16,38,.62); color:#9FE8E0; border:1px solid rgba(159,232,224,.35); backdrop-filter:blur(6px); font-variant-numeric:tabular-nums}
+.ctrl-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px 4px 2px}
+.seg{display:inline-flex; padding:4px; gap:4px; border-radius:999px; background:var(--card-2); border:1px solid var(--line); flex-wrap:wrap}
+.seg button{min-height:40px; padding:0 14px; border:0; border-radius:999px; background:transparent; color:var(--ink-2); font-size:13.5px; font-weight:700; white-space:nowrap; transition:background .18s, color .18s}
+.seg button[aria-pressed="true"]{background:var(--gold); color:var(--on-gold)}
+.seg button:active{transform:scale(.96)}
+.wind-box{flex:1 1 190px; min-width:180px; display:flex; align-items:center; gap:10px; padding:6px 12px; border-radius:14px; background:var(--card-2); border:1px solid var(--line); min-height:48px}
+.wind-box label{font-size:13px; font-weight:700; color:var(--ink-2); white-space:nowrap}
+.wind-box output{font-size:12.5px; font-weight:700; color:var(--teal); white-space:nowrap; min-width:48px; text-align:right; font-variant-numeric:tabular-nums}
+input[type="range"]{-webkit-appearance:none; appearance:none; flex:1; min-width:70px; height:28px; background:transparent; accent-color:var(--gold)}
+input[type="range"]::-webkit-slider-runnable-track{height:6px; border-radius:999px; background:var(--track)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none; width:24px; height:24px; margin-top:-9px; border-radius:50%; background:var(--gold); border:3px solid var(--bg); box-shadow:0 2px 8px rgba(0,0,0,.3)}
+input[type="range"]::-moz-range-track{height:6px; border-radius:999px; background:var(--track)}
+input[type="range"]::-moz-range-thumb{width:20px; height:20px; border-radius:50%; background:var(--gold); border:3px solid var(--bg)}
+.tg{border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); border-radius:14px; min-height:48px; padding:0 14px; font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; gap:7px; transition:background .18s, color .18s, border-color .18s}
+.tg .dot{width:9px; height:9px; border-radius:50%; background:var(--ink-3); transition:background .18s, box-shadow .18s}
+.tg[aria-pressed="true"]{color:var(--teal); border-color:var(--teal-2); background:var(--teal-soft)}
+.tg[aria-pressed="true"] .dot{background:var(--teal); box-shadow:0 0 8px var(--teal)}
+.tg:active{transform:scale(.96)}
+
+/* ---------- 층 카드 ---------- */
+.sec-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:4px 4px 0; margin-top:4px}
+.sec-h h2{font-family:var(--serif); font-size:19px; font-weight:800; letter-spacing:.02em}
+.sec-h span{font-size:12.5px; color:var(--ink-3); font-weight:600}
+.floor-list{display:grid; grid-template-columns:1fr; gap:10px}
+.floor-btn{display:flex; align-items:center; gap:12px; text-align:left; width:100%; padding:14px 14px; min-height:76px; border-radius:18px; border:1px solid var(--line);
+  background:var(--card); color:inherit; transition:border-color .18s, transform .12s}
+.floor-btn:active{transform:scale(.985)}
+.floor-btn:hover{border-color:var(--gold-line)}
+.floor-no{flex:none; width:48px; height:46px; border-radius:14px; display:grid; place-items:center; font-family:var(--serif); font-weight:800; font-size:15px; line-height:1; letter-spacing:.01em; text-align:center;
+  background:var(--teal-soft); color:var(--teal); border:1px solid var(--line)}
+.floor-txt{flex:1; min-width:0}
+.floor-txt strong{display:block; font-family:var(--serif); font-size:16.5px; font-weight:800; line-height:1.3}
+.floor-txt span{display:block; font-size:13px; color:var(--ink-2); line-height:1.5; margin-top:2px}
+.floor-go{flex:none; color:var(--gold); font-size:18px; font-weight:700}
+
+/* ---------- 서가 ---------- */
+.shelf-top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px 16px 0}
+.shelf-top h2{font-family:var(--serif); font-size:20px; font-weight:800}
+.shelf-count{font-size:12.5px; font-weight:700; color:var(--gold); padding:3px 10px; border-radius:999px; background:var(--gold-soft); border:1px solid var(--gold-line); white-space:nowrap; font-variant-numeric:tabular-nums}
+.shelf-note{margin:9px 16px 0; padding:10px 12px; border-radius:13px; background:var(--teal-soft); border:1px dashed var(--line); font-size:13px; line-height:1.6; color:var(--ink-2); word-break:keep-all}
+.shelf-note b{color:var(--teal); font-weight:700}
+.cat-row{display:flex; gap:7px; overflow-x:auto; padding:10px 16px 2px; scrollbar-width:none}
+.cat-row::-webkit-scrollbar{display:none}
+.cat-chip{flex:none; min-height:38px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:var(--card-2); color:var(--ink-2); font-size:13px; font-weight:700; white-space:nowrap}
+.cat-chip[aria-pressed="true"]{background:var(--teal); color:var(--on-teal); border-color:transparent}
+.card-scene{perspective:1400px; padding:12px 16px 0; min-height:272px}
+.wis-card{position:relative; width:100%; min-height:250px; border:0; padding:0; background:transparent; text-align:left; display:block; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.75,.25,1); border-radius:20px}
+.wis-card.flipped{transform:rotateY(180deg)}
+.wis-face{position:absolute; inset:0; border-radius:20px; backface-visibility:hidden; -webkit-backface-visibility:hidden; padding:17px 17px 15px; display:flex; flex-direction:column;
+  border:1px solid var(--gold-line); background:linear-gradient(160deg, var(--card-2), var(--card)); box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.wis-back{transform:rotateY(180deg); border-color:var(--teal-2); background:linear-gradient(160deg, var(--teal-soft), var(--card-2))}
+.wis-front{font:inherit; color:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; width:100%}
+.wis-front:active{transform:scale(.99)}
+.wis-tag{display:inline-flex; align-self:flex-start; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--gold-soft); color:var(--gold); letter-spacing:.04em}
+.wis-back .wis-tag{background:var(--teal-soft); color:var(--teal)}
+.wis-q{font-family:var(--serif); font-size:21px; font-weight:800; line-height:1.42; margin-top:14px; flex:1; text-wrap:balance}
+.wis-hint{font-size:12.5px; color:var(--ink-3); display:flex; align-items:center; gap:6px}
+.wis-hint .flip-ico{display:inline-block; animation:flipHint 2.2s ease-in-out infinite}
+@keyframes flipHint{0%,70%,100%{transform:rotateY(0)} 82%{transform:rotateY(180deg)}}
+.wis-body{font-size:15.5px; line-height:1.78; margin-top:12px; flex:1; color:var(--ink); -webkit-user-select:text; user-select:text; -webkit-touch-callout:default}
+.wis-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; flex-wrap:wrap}
+.wis-src{font-size:12px; color:var(--ink-3)}
+.wis-acts{display:inline-flex; align-items:center; justify-content:flex-end; gap:6px; flex-wrap:wrap}
+.copy-btn{min-height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--gold-line); background:var(--gold-soft); color:var(--gold); font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+.copy-btn.back-btn{background:transparent; border-color:var(--line); color:var(--ink-2)}
+.copy-btn:active{transform:scale(.95)}
+.nav-row{display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:8px; padding:12px 16px 16px}
+.nav-row button{min-height:48px; border-radius:14px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font-size:14.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:5px}
+.nav-row button:active{transform:scale(.96)}
+.nav-row .draw{background:var(--gold); color:var(--on-gold); border-color:transparent}
+
+/* ---------- 손괘 해설 ---------- */
+.gua{padding:16px}
+.gua-head{display:flex; align-items:center; gap:14px}
+.gua-fig{flex:none; width:74px; padding:10px 8px; border-radius:16px; background:rgba(7,16,38,.86); border:1px solid var(--gold-line); display:flex; flex-direction:column; gap:7px}
+.gua-fig i{display:block; height:8px; border-radius:4px; background:#F2D180}
+.gua-fig i.break{background:linear-gradient(90deg,#F2D180 0 42%, transparent 42% 58%, #F2D180 58%)}
+.gua-title{flex:1; min-width:0}
+.gua-title h2{font-family:var(--serif); font-size:20px; font-weight:800; line-height:1.3}
+.gua-title p{font-size:13px; color:var(--ink-2); margin-top:3px; line-height:1.5}
+.gua-body{font-size:14.5px; line-height:1.8; color:var(--ink-2); margin-top:13px}
+.gua-body b{color:var(--teal); font-weight:700}
+.gua-facts{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:13px}
+.gua-fact{padding:10px 12px; border-radius:14px; background:var(--card-2); border:1px solid var(--line)}
+.gua-fact small{display:block; font-size:11.5px; color:var(--ink-3); font-weight:700; letter-spacing:.04em}
+.gua-fact b{display:block; font-size:14.5px; font-weight:700; margin-top:1px}
+
+/* ---------- 천문·바람 ---------- */
+.sky-wrap{padding:12px 12px 14px}
+.sky-frame{position:relative; border-radius:16px; overflow:hidden; background:#081428; border:1px solid var(--line)}
+#skyCv{display:block; width:100%; height:auto; touch-action:none; cursor:grab}
+#skyCv:active{cursor:grabbing}
+.sky-status{display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding:10px 4px 0; font-size:13px; font-weight:700; color:var(--ink-2); line-height:1.4}
+.sky-status b{color:var(--gold); font-size:14.5px; font-variant-numeric:tabular-nums; font-weight:800}
+.sky-hint{position:absolute; left:50%; bottom:10px; transform:translateX(-50%); font-size:12px; font-weight:600; color:#DCE9FF; background:rgba(7,16,38,.66); padding:5px 12px; border-radius:999px; white-space:nowrap; pointer-events:none; transition:opacity .5s}
+.sky-ctrl{display:flex; flex-wrap:wrap; gap:8px; padding:12px 2px 0; align-items:center}
+.term-ring{padding:14px 12px 14px}
+.term-ring h3, .wind-h{font-family:var(--serif); font-size:17px; font-weight:800; padding:0 4px; line-height:1.35}
+.term-ring h3 small, .wind-h small{display:block; font-family:var(--sans); font-size:12px; color:var(--ink-3); font-weight:600; margin-top:2px}
+#ringCv{display:block; width:100%; max-width:420px; margin:8px auto 0; height:auto; touch-action:manipulation; cursor:pointer}
+.term-detail{margin:8px 4px 0; padding:12px 14px; border-radius:14px; background:var(--card-2); border:1px solid var(--line); min-height:84px}
+.term-detail .td-top{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.term-detail b{font-family:var(--serif); font-size:18px; font-weight:800}
+.term-detail span{font-size:12.5px; color:var(--teal); font-weight:700}
+.term-detail p{font-size:13.5px; color:var(--ink-2); line-height:1.6; margin-top:4px}
+.term-chips{display:flex; flex-wrap:wrap; gap:6px; padding:10px 4px 2px}
+.term-chips button{min-height:38px; padding:0 11px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); font-size:12.5px; font-weight:700}
+.term-chips button[aria-pressed="true"]{background:var(--gold); color:var(--on-gold); border-color:transparent}
+.wind-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:10px 4px 2px}
+.wind-item{padding:11px 12px; border-radius:14px; background:var(--card); border:1px solid var(--line); display:flex; gap:9px; align-items:flex-start}
+.wind-item .wi{flex:none; font-size:18px; line-height:1.2}
+.wind-item b{display:block; font-size:14px; font-weight:800}
+.wind-item span{display:block; font-size:12.5px; color:var(--ink-2); line-height:1.5; margin-top:1px}
+.compass-card{padding:14px 12px 12px}
+.compass-card h3{font-family:var(--serif); font-size:17px; font-weight:800; padding:0 4px}
+.compass-card p{font-size:12.5px; color:var(--ink-3); padding:2px 4px 0}
+.luoshu{display:block; width:100%; max-width:330px; margin:6px auto 0; height:auto}
+
+/* ---------- 약속·회랑 ---------- */
+.pledge{padding:16px}
+.pledge-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.pledge-head h2{font-family:var(--serif); font-size:19px; font-weight:800}
+.pbar{flex:1; height:10px; border-radius:999px; background:var(--track); overflow:hidden; margin-top:11px; max-width:100%}
+.pbar i{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, var(--teal-2), var(--gold)); transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.pmeta{display:flex; justify-content:space-between; align-items:center; margin-top:7px; font-size:12.5px; color:var(--ink-3); font-weight:600}
+.pledge-list{list-style:none; margin:11px 0 0; padding:0; display:flex; flex-direction:column; gap:7px}
+.pledge-list li{display:flex}
+.pl-item{flex:1; display:flex; align-items:center; gap:11px; min-height:52px; padding:8px 12px; border-radius:14px; background:var(--card-2); border:1px solid var(--line); color:var(--ink); font-size:14.5px; line-height:1.42; text-align:left; transition:border-color .18s, background .18s}
+.pl-item:active{transform:scale(.985)}
+.pl-item .box{flex:none; width:27px; height:27px; border-radius:9px; border:2px solid var(--ink-3); display:grid; place-items:center; transition:background .18s, border-color .18s}
+.pl-item .box svg{width:16px; height:16px; opacity:0; transform:scale(.4); transition:opacity .18s, transform .25s cubic-bezier(.2,1.5,.4,1)}
+.pl-item[aria-pressed="true"]{border-color:var(--gold-line); background:var(--gold-soft)}
+.pl-item[aria-pressed="true"] .box{background:var(--gold); border-color:var(--gold)}
+.pl-item[aria-pressed="true"] .box svg{opacity:1; transform:scale(1)}
+.pl-item[aria-pressed="true"] .pl-txt{color:var(--ink-2)}
+.pl-sep{font-size:12.5px; font-weight:700; color:var(--gold); letter-spacing:.05em; margin:8px 4px 0; padding-top:4px; border-top:1px dashed var(--gold-line)}
+.pl-sep:first-child{margin-top:2px; border-top:0; padding-top:0}
+.pledge-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap}
+.pledge-note{font-size:12px; color:var(--ink-3); line-height:1.5; flex:1 1 190px}
+.reset-btn{min-height:42px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink-2); font-size:13px; font-weight:700}
+.reset-btn:active{transform:scale(.96)}
+
+.corridor{padding:16px}
+.corridor-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.corridor-head h2{font-family:var(--serif); font-size:19px; font-weight:800}
+.corridor-head span{font-size:12px; font-weight:700; color:var(--gold); padding:3px 10px; border-radius:999px; background:var(--gold-soft); border:1px solid var(--gold-line)}
+.corridor-sub{font-size:13px; color:var(--ink-2); margin-top:5px; line-height:1.55}
+.corridor-list{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+.corridor-card{display:flex; flex-direction:column; gap:3px; padding:12px 12px 11px; border-radius:16px; background:var(--card-2); border:1px solid var(--line); text-decoration:none; color:inherit; min-height:84px; transition:border-color .18s, transform .12s}
+.corridor-card:active{transform:scale(.97)}
+.corridor-card:hover{border-color:var(--gold-line)}
+.corridor-card .ci{font-size:20px; line-height:1.2}
+.corridor-card b{font-family:var(--serif); font-size:15px; font-weight:800; line-height:1.3}
+.corridor-card small{font-size:11.5px; color:var(--ink-3); line-height:1.45; margin-top:1px}
+.corridor-card.soon{opacity:.72; border-style:dashed; cursor:default}
+.corridor-card.soon:active{transform:none}
+.corridor-card .tagline{display:inline-block; margin-top:4px; font-size:10.5px; font-weight:700; color:var(--teal); letter-spacing:.03em}
+.corridor-card code{font-family:JetBrains Mono, monospace; font-size:10.5px; padding:0 3px; border-radius:4px; background:var(--card); border:1px solid var(--line)}
+
+/* ---------- 토스트 ---------- */
+.toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%, 18px); z-index:200;
+  max-width:min(88vw, 360px); padding:11px 18px; border-radius:999px; background:var(--toast-bg); color:var(--toast-ink);
+  font-size:14px; font-weight:700; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.35); opacity:0; pointer-events:none;
+  transition:opacity .22s, transform .28s cubic-bezier(.2,.9,.3,1.2); white-space:normal; line-height:1.4}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width:720px){
+  .floor-list{grid-template-columns:repeat(3,1fr)}
+  .floor-btn{flex-direction:column; align-items:stretch; text-align:left}
+  .floor-go{align-self:flex-end}
+  .wind-grid{grid-template-columns:repeat(4,1fr)}
+  .corridor-list{grid-template-columns:repeat(3,1fr)}
+  .gua-facts{grid-template-columns:repeat(4,1fr)}
+  .hero-title{font-size:31px}
+}
+@media (prefers-reduced-motion: reduce){
+  .wis-hint .flip-ico{animation:none}
+  .wis-card{transition:none}
+  .pbar i{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ====== 헤더 ====== -->
+  <header class="top">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="19" stroke="#F2D180" stroke-width="2.6"/>
+        <ellipse cx="32" cy="32" rx="21" ry="7.5" stroke="#9FE8E0" stroke-width="2.2" transform="rotate(-24 32 32)"/>
+        <ellipse cx="32" cy="32" rx="21" ry="7.5" stroke="#F2D180" stroke-width="1.8" opacity=".8" transform="rotate(62 32 32)"/>
+        <circle cx="32" cy="32" r="4.6" fill="#F2D180"/>
+        <circle cx="18" cy="24" r="1.8" fill="#9FE8E0"/>
+        <circle cx="47" cy="42" r="1.8" fill="#9FE8E0"/>
+      </svg>
+    </div>
+    <div class="top-txt">
+      <h1>하이티처의 옥경대</h1>
+      <p class="top-sub">손괘(巽 ☴) · 바람 부는 천문 도서관</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="밤/낮 화면 전환" title="밤/낮 화면 전환">🌙</button>
+  </header>
+
+  <!-- ====== 탭 ====== -->
+  <nav class="tabs" role="tablist" aria-label="옥경대 손괘 탭">
+    <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home" type="button"><span class="ti" aria-hidden="true">🔭</span>천문 도서관</button>
+    <button class="tab" role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="false" data-tab="shelf" type="button"><span class="ti" aria-hidden="true">📖</span>지혜 서가</button>
+    <button class="tab" role="tab" id="tab-sky" aria-controls="panel-sky" aria-selected="false" data-tab="sky" type="button"><span class="ti" aria-hidden="true">🌌</span>천문·바람</button>
+    <button class="tab" role="tab" id="tab-pledge" aria-controls="panel-pledge" aria-selected="false" data-tab="pledge" type="button"><span class="ti" aria-hidden="true">🧭</span>약속·회랑</button>
+  </nav>
+
+  <!-- ===================== 1. 천문 도서관 (홈) ===================== -->
+  <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+
+    <section class="card gate" aria-label="옥경대 입구 — 하이티처">
+      <div class="gate-frame">
+        <img class="gate-img" src="assets/high-teacher.jpg" width="900" height="985" alt="하이티처 — 봄 벚꽃과 바다, 마창대교가 내려다보이는 옥경대 입구에 선 모습. 안경과 지구본 귀걸이, 남청 블라우스." loading="eager" decoding="async">
+        <span class="gate-badge">🌬️ 옥경대 입구 · 손괘 巽 ☴</span>
+        <span class="gate-veil" aria-hidden="true"></span>
+        <div class="gate-label">
+          <strong class="gate-name">하이티처<small>HIGH TEACHER</small></strong>
+          <span class="gate-sub">지혜 · 사랑 · 도전 — Wisdom · Love · Challenge</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hero" aria-label="하이티처의 인사">
+      <span class="hero-kicker">🌬️ 손괘 巽 ☴ · 동남쪽 바람의 자리</span>
+      <h2 class="hero-title">지혜가 <em>바람처럼</em>,<br>세상에 퍼지다</h2>
+      <p class="hero-quote">“배움은 나눔이 되고, 지혜는 <b>사랑</b>이 되며,<br>함께하는 세상은 더 빛납니다.”</p>
+      <p class="hero-cite">— 하이티처</p>
+      <div class="world">
+        <span>동본<i>One Origin</i></span>
+        <span>홍익<i>Benefit All</i></span>
+        <span>공영<i>Prosper Together</i></span>
+      </div>
+    </section>
+
+    <section class="card stage" aria-label="천구의와 유리 돔 — 바람과 별빛">
+      <div class="stage-frame">
+        <canvas id="heroCv" width="720" height="520" role="img" aria-label="푸른 유리 돔 천문대 안에서 돌아가는 황금 천구의와 바람결"></canvas>
+        <span class="stage-badge" id="moodBadge">🌅 새벽 바람</span>
+        <span class="stage-deg" id="helixDeg">赤道 0°</span>
+      </div>
+      <div class="ctrl-row">
+        <div class="seg" role="group" aria-label="시간대·분위기 전환">
+          <button type="button" data-mood="dawn" aria-pressed="true">🌅 새벽 바람</button>
+          <button type="button" data-mood="day" aria-pressed="false">☀️ 맑은 낮</button>
+          <button type="button" data-mood="night" aria-pressed="false">🌌 별밤 관측</button>
+        </div>
+        <div class="wind-box">
+          <label for="windRange">바람</label>
+          <input type="range" id="windRange" min="0" max="3" step="0.5" value="1.5" aria-label="바람의 세기">
+          <output id="windOut" for="windRange">보통</output>
+        </div>
+        <button type="button" class="tg" id="twinkleBtn" aria-pressed="true"><span class="dot" aria-hidden="true"></span>별자리 반짝임</button>
+      </div>
+    </section>
+
+    <div class="sec-h"><h2>세 층의 옥경대</h2><span>누르면 그 층으로 안내합니다</span></div>
+    <div class="floor-list">
+      <button type="button" class="floor-btn" data-goto="sky">
+        <span class="floor-no">1층</span>
+        <span class="floor-txt"><strong>바람의 마당</strong><span>동남쪽에서 바람이 먼저 드는 열린 마당 — 바람·별자리·방위를 돌려 봅니다</span></span>
+        <span class="floor-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="floor-btn" data-goto="shelf">
+        <span class="floor-no">2층</span>
+        <span class="floor-txt"><strong>지식융합관</strong><span>우주·과학·지혜·공존·논리 — 하이티처의 배움 카드 16장을 손으로 넘깁니다</span></span>
+        <span class="floor-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="floor-btn" data-goto="sky">
+        <span class="floor-no">3층</span>
+        <span class="floor-txt"><strong>천문지혜관</strong><span>북극성과 별자리, 혼천의, 24절기와 8괘 방위 — 하늘을 손으로 돌려 봅니다</span></span>
+        <span class="floor-go" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== 2. 지혜 서가 ===================== -->
+  <section class="panel" id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" tabindex="0" hidden>
+    <section class="card shelf" aria-label="배움 카드 서가">
+      <div class="shelf-top">
+        <h2>📖 지혜 서가</h2>
+        <span class="shelf-count" id="shelfCount">1 / 16</span>
+      </div>
+      <p class="shelf-note"><span aria-hidden="true">🌬️</span> 이 서가는 <b>하이티처가 직접 써 내려갈 글로 채워질 서가</b>입니다. 지금은 자리를 잡아 둔 샘플 카드이고, 하이티처의 글이 도착하면 한 장씩 갈아 끼웁니다.</p>
+      <div class="cat-row" id="catRow" role="group" aria-label="갈래 고르기"></div>
+      <div class="card-scene">
+        <div class="wis-card" id="wisCard" aria-expanded="false">
+          <button type="button" class="wis-face wis-front" id="wisFlipFront" aria-label="배움 카드 — 누르면 생각이 펼쳐집니다">
+            <span class="wis-tag" id="wisCat">우주</span>
+            <span class="wis-q" id="wisQ">별빛은 옛 편지다.</span>
+            <span class="wis-hint"><span class="flip-ico" aria-hidden="true">🔄</span> 카드를 누르면 생각이 펼쳐집니다</span>
+          </button>
+          <div class="wis-face wis-back">
+            <span class="wis-tag" id="wisCat2">우주</span>
+            <p class="wis-body" id="wisBody">밤하늘의 별빛은 수백 년, 수천 년 전에 떠난 빛입니다. 우리가 별을 “지금” 본다고 느낄 때, 사실은 오래전 그 별이 건넨 편지를 읽고 있습니다.</p>
+            <div class="wis-foot">
+              <span class="wis-src" id="wisSrc">— 지혜 서가 샘플 카드</span>
+              <span class="wis-acts">
+                <button type="button" class="copy-btn" id="copyBtn" aria-label="이 카드 복사">📋 복사</button>
+                <button type="button" class="copy-btn back-btn" id="flipBack">↩ 접기</button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button type="button" id="prevCard">← 이전</button>
+        <button type="button" id="drawCard" class="draw">🎲 랜덤 뽑기</button>
+        <button type="button" id="nextCard">다음 →</button>
+      </div>
+    </section>
+
+    <section class="card gua" aria-label="손괘 해설">
+      <div class="gua-head">
+        <div class="gua-fig" aria-hidden="true"><i></i><i></i><i class="break"></i></div>
+        <div class="gua-title">
+          <h2>손괘 巽 ☴ — 바람</h2>
+          <p>위 두 효는 굳게 이어지고, 아래 한 효가 비어 있습니다</p>
+        </div>
+      </div>
+      <p class="gua-body">손괘는 <b>단단한 양효 둘 위에 유연한 음효 하나</b>가 아래에서 받치고 있는 모양입니다. 바람은 밀어붙이지 않고 <b>틈을 찾아 스며들어</b> 결국 온 세상을 바꿉니다. 지혜도 그렇습니다 — 소리는 크게 내지 않아도 좋은 생각 하나가 오래 스며들어 사람과 세상을 바꿉니다.</p>
+      <div class="gua-facts">
+        <div class="gua-fact"><small>자연</small><b>바람 · 風</b></div>
+        <div class="gua-fact"><small>방위</small><b>동남쪽 · 東南</b></div>
+        <div class="gua-fact"><small>결</small><b>겸손하게 스며듦</b></div>
+        <div class="gua-fact"><small>옥경대의 자리</small><b>하이티처의 천문 도서관</b></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== 3. 천문·바람 ===================== -->
+  <section class="panel" id="panel-sky" role="tabpanel" aria-labelledby="tab-sky" tabindex="0" hidden>
+
+    <section class="card sky-wrap" aria-label="북극성과 별자리 — 손으로 돌리는 밤하늘">
+      <div class="sky-frame">
+        <canvas id="skyCv" width="720" height="720" role="img" aria-label="북극성을 중심으로 도는 별자리 지도 — 손가락으로 끌어 회전"></canvas>
+        <span class="sky-hint" id="skyHint">👉 밤하늘을 좌우로 밀어 돌려 보세요</span>
+      </div>
+      <div class="sky-status"><span id="seasonBadge">🌸 봄 하늘</span><span aria-hidden="true">·</span><span>관측 시각 <b id="skyTime">21:00</b></span><span aria-hidden="true">·</span><span>북극성 중심 회전</span></div>
+      <div class="sky-ctrl">
+        <div class="seg" role="group" aria-label="계절 하늘">
+          <button type="button" data-season="spring" aria-pressed="true">🌸 봄</button>
+          <button type="button" data-season="summer" aria-pressed="false">🌿 여름</button>
+          <button type="button" data-season="autumn" aria-pressed="false">🍁 가을</button>
+          <button type="button" data-season="winter" aria-pressed="false">❄️ 겨울</button>
+        </div>
+        <button type="button" class="tg" id="ringBtn" aria-pressed="true"><span class="dot" aria-hidden="true"></span>혼천의 고리</button>
+        <button type="button" class="tg" id="skyReset">↺ 북극성 자리로</button>
+      </div>
+    </section>
+
+    <section class="card term-ring" aria-label="24절기 바퀴">
+      <h3>🌾 24절기 바퀴 <small>바퀴를 눌러 절기를 골라 보세요 — 오늘에 가까운 절기에 금빛 표시</small></h3>
+      <canvas id="ringCv" width="680" height="680" role="img" aria-label="24절기와 사계절, 8괘 방위를 담은 원형 바퀴"></canvas>
+      <div class="term-detail" id="termDetail" aria-live="polite">
+        <div class="td-top"><b id="tdName">동지</b><span id="tdWhen">12월 21~22일 · 겨울</span></div>
+        <p id="tdDesc">한 해에서 밤이 가장 긴 날. 여기서부터 낮이 아주 조금씩 다시 길어집니다.</p>
+      </div>
+      <div class="term-chips" id="termChips" role="group" aria-label="24절기 빠른 선택"></div>
+    </section>
+
+    <div class="sec-h"><h2>사계절의 바람</h2><span>계절마다 드는 문이 다릅니다</span></div>
+    <div class="wind-grid">
+      <div class="wind-item"><span class="wi" aria-hidden="true">🌸</span><div><b>봄 · 동풍</b><span>동쪽에서 불어와 얼었던 땅을 깨웁니다. 씨앗이 눈을 뜨는 바람.</span></div></div>
+      <div class="wind-item"><span class="wi" aria-hidden="true">🌿</span><div><b>여름 · 남풍</b><span>남쪽에서 불어와 하늘을 데웁니다. 비구름을 몰고 오는 바람.</span></div></div>
+      <div class="wind-item"><span class="wi" aria-hidden="true">🍁</span><div><b>가을 · 서풍</b><span>서쪽에서 불어와 열매를 영글게 합니다. 낟알을 고르는 바람.</span></div></div>
+      <div class="wind-item"><span class="wi" aria-hidden="true">❄️</span><div><b>겨울 · 북풍</b><span>북쪽에서 불어와 온 세상을 맑게 씻습니다. 별이 가장 또렷한 바람.</span></div></div>
+    </div>
+
+    <section class="card compass-card" aria-label="8괘 방위와 손괘">
+      <h3>🧭 8괘 방위 — 동남쪽의 손괘 巽</h3>
+      <p>후천 8괘 배치에서 손괘(☴)는 동남쪽, 바람의 자리입니다. 금빛으로 빛나는 자리가 하이티처의 옥경대입니다.</p>
+      <svg class="luoshu" id="luoshuSvg" viewBox="0 0 320 320" role="img" aria-label="후천 8괘 방위 그림 — 북쪽 위, 동남쪽 손괘 巽이 금빛으로 강조됨"></svg>
+    </section>
+  </section>
+
+  <!-- ===================== 4. 약속·회랑 ===================== -->
+  <section class="panel" id="panel-pledge" role="tabpanel" aria-labelledby="tab-pledge" tabindex="0" hidden>
+    <section class="card pledge" aria-label="하이티처의 약속 실천">
+      <div class="pledge-head">
+        <h2>🤝 하이티처의 약속</h2>
+        <span class="shelf-count" id="pledgeCount">0 / 9</span>
+      </div>
+      <p class="corridor-sub">지혜로 배우고 · 사랑으로 나누며 · 함께 성장하는 행복한 세상. 오늘 해 낸 만큼 눌러 두면 기억됩니다.</p>
+      <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="pbar"><i id="pbarFill"></i></div>
+      <div class="pmeta"><span id="pbarTxt">오늘의 실천 0</span><span id="pbarPct">0%</span></div>
+
+      <ul class="pledge-list" id="pledgeList">
+        <li class="pl-sep">지혜로 배우기</li>
+        <li><button type="button" class="pl-item" data-pledge="learn-read" aria-pressed="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#1A1406" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pl-txt">오늘 새로 배운 것 한 가지를 적어 둔다</span></button></li>
+        <li><button type="button" class="pl-item" data-pledge="learn-question" aria-pressed="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#1A1406" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pl-txt">좋은 질문 하나를 품어 본다</span></button></li>
+        <li><button type="button" class="pl-item" data-pledge="learn-listen" aria-pressed="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#1A1406" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pl-txt">내 생각이 다르다는 말을 끝까지 들어 본다</span></button></li>
+        <li class="pl-sep">사랑으로 나누기</li>
+        <li><button type="button" class="pl-item" data-pledge="love-share" aria-pressed="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#1A1406" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pl-txt">배운 것을 누군가에게 쉬운 말로 나눈다</span></button></li>
+        <li><button type="button" class="pl-item" data-pledge="love-thanks" aria-pressed="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#1A1406" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pl-txt">고맙다는 말 한 번을 아끼지 않는다</span></button></li>
+        <li><button type="button" class="pl-item" data-pledge="love-help" aria-pressed="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#1A1406" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pl-txt">도움이 필요한 사람 곁에 조용히 머문다</span></button></li>
+        <li class="pl-sep">함께 성장하기</li>
+        <li><button type="button" class="pl-item" data-pledge="grow-sky" aria-pressed="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#1A1406" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pl-txt">하늘을 한 번 올려다보고 별 하나를 기억한다</span></button></li>
+        <li><button type="button" class="pl-item" data-pledge="grow-wind" aria-pressed="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#1A1406" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pl-txt">바람을 한 번 느껴 보고 오늘의 숨을 고른다</span></button></li>
+        <li><button type="button" class="pl-item" data-pledge="grow-together" aria-pressed="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#1A1406" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pl-txt">누군가와 함께 오늘을 조금 더 나아진다</span></button></li>
+      </ul>
+      <div class="pledge-foot">
+        <p class="pledge-note">체크 표시는 이 기기와 피클 미니앱에 저장되어 다시 열어도 그대로 남습니다.</p>
+        <button type="button" class="reset-btn" id="pledgeReset">오늘은 새로 시작</button>
+      </div>
+    </section>
+
+    <section class="card corridor" aria-label="전각 회랑 바로가기">
+      <div class="corridor-head">
+        <h2>🏮 전각 회랑</h2>
+        <span>6곳 + 짓는 중 1곳</span>
+      </div>
+      <p class="corridor-sub">바람의 옥경대에서 이어지는 다른 전각으로 바로 걸어갑니다. (웹 포털이 열린 탭에서 열립니다)</p>
+      <div class="corridor-list">
+        <a class="corridor-card" href="https://ess729.github.io/">
+          <span class="ci" aria-hidden="true">🏠</span><b>우주 8괘 포털</b><small>여섯 전각이 한 문으로 열리는 마당</small>
+        </a>
+        <a class="corridor-card" href="https://ess729.github.io/okgyeongdae/">
+          <span class="ci" aria-hidden="true">🏛️</span><b>옥경대 · 진괘(震 ☳)</b><small>장남의 산사 · 우레와 수련 도량</small>
+        </a>
+        <a class="corridor-card" href="https://ess729.github.io/gam/">
+          <span class="ci" aria-hidden="true">🌊</span><b>옥경대 · 감괘(坎 ☵)</b><small>형제 도량 · 밤바다 산문</small>
+        </a>
+        <div class="corridor-card soon" aria-disabled="true">
+          <span class="ci" aria-hidden="true">☀️</span><b>옥경대 · 리괘(離 ☲)</b><small>마이티처의 햇살 사랑 정원 · <code>/li/</code> 자리</small><span class="tagline">통찰이 건축 중</span>
+        </div>
+        <a class="corridor-card" href="https://ess729.github.io/ess/">
+          <span class="ci" aria-hidden="true">📚</span><b>ESS 공부방</b><small>사자소학 · 천보진경 · 81과목</small>
+        </a>
+        <a class="corridor-card" href="https://ess729.github.io/sapalnabi/">
+          <span class="ci" aria-hidden="true">🦋</span><b>사팔나비 · 위상 Lab</b><small>1·2·4·8 사원수와 토러스</small>
+        </a>
+        <a class="corridor-card" href="https://ess729.github.io/puzzle/">
+          <span class="ci" aria-hidden="true">🧩</span><b>서접도 마방진 퍼즐</b><small>3×3 마방진 합 18</small>
+        </a>
+        <a class="corridor-card" href="https://ess729.github.io/saju/">
+          <span class="ci" aria-hidden="true">🎭</span><b>야매사주</b><small>2027 토정비결 · 60갑자</small>
+        </a>
+        <div class="corridor-card soon" aria-disabled="true">
+          <span class="ci" aria-hidden="true">🌬️</span><b>손괘 옥경대</b><small>지금 이 자리 — 바람 부는 천문 도서관</small><span class="tagline">바로 여기</span>
+        </div>
+      </div>
+    </section>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   0. 저장 키 · 작은 도우미
+   ===================================================================== */
+var NS = 'highteacher.';
+var K = {
+  mood: NS + 'mood',
+  wind: NS + 'wind',
+  twinkle: NS + 'twinkle',
+  theme: NS + 'theme',
+  season: NS + 'season',
+  ring: NS + 'ring',
+  card: NS + 'card',
+  pledge: NS + 'pledge.'     // + 항목 id (항목마다 개별 키)
+};
+var TABS = ['home', 'shelf', 'sky', 'pledge'];
+
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function ssGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+function ssSet(k, v){ try{ sessionStorage.setItem(k, v); }catch(e){} }
+function $(id){ return document.getElementById(id); }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t){ return a + (b - a) * t; }
+function reduceMotion(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+
+var toastTimer = 0;
+function toast(msg){
+  var el = $('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1900);
+}
+
+function copyText(text, bodyEl){
+  var ok = false;
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+  }catch(e){ ok = false; }
+  if(ok){ toast('📋 카드를 복사했어요'); return; }
+  // 복사가 막히면 화면의 카드 글자를 골라 두어 길게 눌러 복사할 수 있게 합니다
+  try{
+    if(bodyEl){
+      var sel = window.getSelection(), r = document.createRange();
+      r.selectNodeContents(bodyEl); sel.removeAllRanges(); sel.addRange(r);
+    }
+  }catch(e){}
+  toast('카드 글자를 길게 눌러 복사해 주세요');
+}
+
+/* =====================================================================
+   1. 테마 (밤/낮) — pages.css와 같은 변수를 문서 루트에 명시
+   ===================================================================== */
+var root = document.documentElement;
+function systemLight(){ try{ return window.matchMedia('(prefers-color-scheme: light)').matches; }catch(e){ return false; } }
+function currentTheme(){ var t = root.getAttribute('data-theme'); if(t === 'dark' || t === 'light') return t; return systemLight() ? 'light' : 'dark'; }
+function themeBtnPaint(){
+  var b = $('themeBtn');
+  if(!b) return;
+  var t = currentTheme();
+  b.textContent = t === 'dark' ? '🌙' : '☀️';
+  b.setAttribute('aria-label', t === 'dark' ? '지금 밤 화면 — 낮 화면으로 바꾸기' : '지금 낮 화면 — 밤 화면으로 바꾸기');
+}
+(function initTheme(){
+  var saved = lsGet(K.theme);
+  if(saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  themeBtnPaint();
+  $('themeBtn').addEventListener('click', function(){
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    lsSet(K.theme, next);
+    themeBtnPaint();
+    toast(next === 'dark' ? '🌙 별밤 화면' : '☀️ 맑은 낮 화면');
+  });
+})();
+
+/* =====================================================================
+   2. 탭 전환 (sessionStorage에 현재 탭 기억)
+   ===================================================================== */
+var currentTab = 'home';
+function setTab(name, opts){
+  if(TABS.indexOf(name) < 0) name = 'home';
+  currentTab = name;
+  TABS.forEach(function(t){
+    var tab = $('tab-' + t), panel = $('panel-' + t);
+    var on = (t === name);
+    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    tab.tabIndex = on ? 0 : -1;
+    if(on){ panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
+  });
+  ssSet('highteacher.tab', name);
+  if(name === 'sky'){ requestAnimationFrame(function(){ skyResize(); ringResize(); ringDraw(); skyDirty = true; }); }
+  if(name === 'home'){ heroDirty = true; }
+  if(!opts || !opts.silent){
+    var panel = $('panel-' + name);
+    if(panel && opts && opts.scroll !== false){
+      var top = panel.getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo({top: Math.max(0, top), behavior: reduceMotion() ? 'auto' : 'smooth'});
+    }
+  }
+}
+TABS.forEach(function(t){
+  $('tab-' + t).addEventListener('click', function(){ setTab(t); });
+});
+// 탭 키보드 좌우 이동
+document.querySelector('.tabs').addEventListener('keydown', function(ev){
+  if(ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+  var i = TABS.indexOf(currentTab);
+  var n = ev.key === 'ArrowRight' ? (i + 1) % TABS.length : (i + TABS.length - 1) % TABS.length;
+  setTab(TABS[n]);
+  $('tab-' + TABS[n]).focus();
+});
+document.querySelectorAll('[data-goto]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = b.getAttribute('data-goto');
+    setTab(t, {scroll: true});
+    if(t === 'sky'){
+      // 3층 천문지혜관 카드는 하늘 캔버스로 바로
+      if(b.querySelector('.floor-no').textContent.trim() === '3층'){
+        $('skyCv').scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center'});
+      } else {
+        $('ringCv').scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center'});
+      }
+    }
+  });
+});
+
+/* =====================================================================
+   3. 천구의 무대 (홈 캔버스)
+   ===================================================================== */
+var heroCv = $('heroCv'), hctx = heroCv.getContext('2d');
+var heroW = 720, heroH = 520;
+var heroDirty = true;
+var mood = lsGet(K.mood); if(['dawn','day','night'].indexOf(mood) < 0) mood = 'dawn';
+var windLevel = parseFloat(lsGet(K.wind)); if(isNaN(windLevel)) windLevel = 1.5;
+var twinkle = lsGet(K.twinkle); twinkle = (twinkle === null) ? true : (twinkle === '1');
+var WIND_LABEL = {0:'고요', 0.5:'산들', 1:'약함', 1.5:'보통', 2:'산들바람', 2.5:'센바람', 3:'큰바람'};
+
+var MOODS = {
+  dawn: {
+    name: '🌅 새벽 바람',
+    skyTop: '#0C1846', skyMid: '#2A4C92', skyLow: '#E08A6A', horizon: 'rgba(255,190,150,.55)',
+    starAlpha: 0.55, cloud: 0.38, cloudCol: '255,214,196',
+    windCol: '159,232,224', windAlpha: 0.42,
+    ringCol: '242,209,128', ringCol2: '159,232,224',
+    domeFill: 'rgba(120,190,255,.10)', domeLine: 'rgba(190,230,255,.55)',
+    orb: ['#FFF4E0', '#F6C68A'], orbGlow: 'rgba(255,196,140,.45)', orbTxt: '🌅', groundCol: 'rgba(7,16,38,.55)'
+  },
+  day: {
+    name: '☀️ 맑은 낮',
+    skyTop: '#2C6FC4', skyMid: '#6AA8E8', skyLow: '#BFE2F8', horizon: 'rgba(255,255,255,.55)',
+    starAlpha: 0.0, cloud: 0.85, cloudCol: '255,255,255',
+    windCol: '255,255,255', windAlpha: 0.55,
+    ringCol: '255,236,170', ringCol2: '255,248,220',
+    domeFill: 'rgba(255,255,255,.13)', domeLine: 'rgba(255,255,255,.72)',
+    orb: ['#FFFBE6', '#FFE08A'], orbGlow: 'rgba(255,240,170,.55)', orbTxt: '☀️', groundCol: 'rgba(20,60,110,.28)'
+  },
+  night: {
+    name: '🌌 별밤 관측',
+    skyTop: '#040A22', skyMid: '#0A1A4E', skyLow: '#1C3A84', horizon: 'rgba(90,150,255,.30)',
+    starAlpha: 1.0, cloud: 0.16, cloudCol: '120,160,240',
+    windCol: '159,232,224', windAlpha: 0.34,
+    ringCol: '242,209,128', ringCol2: '159,232,224',
+    domeFill: 'rgba(90,160,255,.10)', domeLine: 'rgba(170,215,255,.55)',
+    orb: ['#F2F8FF', '#BFE6FF'], orbGlow: 'rgba(190,225,255,.42)', orbTxt: '🌌', groundCol: 'rgba(1,4,16,.62)'
+  }
+};
+
+// 별알갱이(결정적 의사난수로 배치 고정)
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var hRand = mulberry32(20270102);
+var hStars = [];
+for(var i = 0; i < 110; i++){
+  hStars.push({ x: hRand(), y: hRand() * 0.86, r: 0.6 + hRand() * 1.7, ph: hRand() * 6.283, sp: 0.6 + hRand() * 1.9, hue: hRand() });
+}
+var hWinds = [];
+for(var j = 0; j < 26; j++){
+  hWinds.push({ x: hRand(), y: 0.08 + hRand() * 0.78, len: 0.06 + hRand() * 0.14, sp: 0.05 + hRand() * 0.09, amp: 6 + hRand() * 16, ph: hRand() * 6.283, w: 1 + hRand() * 1.6 });
+}
+var hMotes = [];
+for(var k = 0; k < 28; k++){
+  hMotes.push({ x: hRand(), y: hRand(), r: 0.8 + hRand() * 1.8, ph: hRand() * 6.283, sp: 0.02 + hRand() * 0.05, lift: 0.01 + hRand() * 0.03 });
+}
+
+// 3D 고리
+function rot3(p, yaw){
+  var cy = Math.cos(yaw), sy = Math.sin(yaw);
+  return { x: p.x * cy + p.z * sy, z: -p.x * sy + p.z * cy, y: p.y };
+}
+var RINGS = [
+  { id: 'horizon', kind: 'ring', r: 1.0, tiltX: 0, yaw: 0, tiltZ: 0, speed: 0, col: 'ringCol2', w: 2.0, depth: 0.06 },
+  { id: 'meridian', kind: 'ring', r: 0.93, tiltX: 0, yaw: Math.PI / 2, tiltZ: 0, speed: 0, col: 'ringCol', w: 2.6, depth: 0.02 },
+  { id: 'equator', kind: 'ring', r: 0.88, tiltX: 0.52, yaw: 0, tiltZ: 0.28, speed: 0.20, col: 'ringCol', w: 3.0, depth: 0.05 },
+  { id: 'ecliptic', kind: 'ring', r: 0.80, tiltX: 0.52, yaw: 0, tiltZ: 0.90, speed: 0.24, col: 'ringCol2', w: 2.2, depth: 0.04, dash: [7, 5] },
+  { id: 'tropicN', kind: 'ring', r: 0.96, tiltX: 0.52, yaw: 0, tiltZ: -0.14, speed: 0.14, col: 'ringCol', w: 1.5, depth: 0.03, alpha: 0.55 },
+  { id: 'tropicS', kind: 'ring', r: 0.76, tiltX: 0.52, yaw: 0, tiltZ: 0.70, speed: 0.14, col: 'ringCol', w: 1.5, depth: 0.03, alpha: 0.55 }
+];
+
+function heroResize(){
+  var box = heroCv.parentElement;
+  var w = Math.max(280, Math.round(box.clientWidth));
+  var h = Math.round(w * 520 / 720);
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  heroW = w; heroH = h;
+  heroCv.width = Math.round(w * dpr); heroCv.height = Math.round(h * dpr);
+  heroCv.style.height = h + 'px';
+  hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  heroDirty = true;
+}
+
+function drawHero(ts){
+  var t = ts * 0.001;
+  var w = heroW, h = heroH;
+  var M = MOODS[mood];
+  var ctx = hctx;
+  ctx.clearRect(0, 0, w, h);
+
+  // 하늘 그라디언트
+  var g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, M.skyTop); g.addColorStop(0.55, M.skyMid); g.addColorStop(1, M.skyLow);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+  // 수평선 노을 띠
+  var hg = ctx.createLinearGradient(0, h * 0.58, 0, h * 0.8);
+  hg.addColorStop(0, 'rgba(0,0,0,0)'); hg.addColorStop(0.7, M.horizon); hg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = hg; ctx.fillRect(0, h * 0.55, w, h * 0.3);
+
+  // 별
+  if(M.starAlpha > 0.01){
+    for(var i = 0; i < hStars.length; i++){
+      var s = hStars[i];
+      var tw = twinkle ? (0.62 + 0.38 * Math.sin(t * s.sp + s.ph)) : 0.9;
+      var a = M.starAlpha * tw * (0.45 + s.hue * 0.55);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = s.hue > 0.75 ? '#FFE9B8' : (s.hue > 0.4 ? '#E8F4FF' : '#9FE8E0');
+      var px = s.x * w, py = s.y * h;
+      ctx.beginPath(); ctx.arc(px, py, s.r, 0, 6.283); ctx.fill();
+      if(s.r > 1.9 && twinkle){
+        ctx.globalAlpha = a * 0.5;
+        ctx.fillRect(px - s.r * 3, py - 0.5, s.r * 6, 1); ctx.fillRect(px - 0.5, py - s.r * 3, 1, s.r * 6);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // 구름 결 (느린 띠)
+  if(M.cloud > 0.01){
+    var cl = M.cloud;
+    for(var c = 0; c < 4; c++){
+      var cxp = ((t * (4 + c * 2) + c * w * 0.33) % (w + 220)) - 110;
+      var cyp = h * (0.22 + c * 0.09);
+      var cg = ctx.createRadialGradient(cxp, cyp, 0, cxp, cyp, 110);
+      cg.addColorStop(0, 'rgba(' + M.cloudCol + ',' + (0.30 * cl) + ')');
+      cg.addColorStop(1, 'rgba(' + M.cloudCol + ',0)');
+      ctx.fillStyle = cg;
+      ctx.beginPath(); ctx.ellipse(cxp, cyp, 130, 26, 0, 0, 6.283); ctx.fill();
+    }
+  }
+
+  // 별의 궤적 아치 (은하수 느낌의 호)
+  ctx.save();
+  ctx.strokeStyle = 'rgba(' + M.ringCol2 + ',' + (mood === 'day' ? 0.20 : 0.18) + ')';
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([2, 7]);
+  ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.56, w * 0.42, h * 0.30, -0.22, Math.PI * 1.04, Math.PI * 1.96); ctx.stroke();
+  ctx.restore();
+
+  // ---- 유리 돔 천문대 ----
+  var cx = w * 0.5, cy = h * 0.60, R = Math.min(w * 0.36, h * 0.40);
+  // 돔 뒤 어둠 베이스
+  var dg = ctx.createRadialGradient(cx, cy - R * 0.2, R * 0.1, cx, cy, R * 1.05);
+  dg.addColorStop(0, M.domeFill); dg.addColorStop(0.72, 'rgba(10,24,56,.10)'); dg.addColorStop(1, 'rgba(7,16,38,.36)');
+  ctx.fillStyle = dg;
+  ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, 0); ctx.closePath(); ctx.fill();
+  // 돔 유리 격자 (경선)
+  ctx.save();
+  ctx.strokeStyle = M.domeLine; ctx.lineWidth = 1; ctx.globalAlpha = 0.42;
+  for(var m = -3; m <= 3; m++){
+    var fx = m / 4;
+    ctx.beginPath(); ctx.ellipse(cx, cy, Math.abs(fx) * R + 0.5, R, 0, Math.PI, 0, fx < 0); ctx.stroke();
+  }
+  for(var lat = 1; lat <= 3; lat++){
+    var ly = cy - R * (lat / 4);
+    var rx = Math.sqrt(Math.max(0, R * R - (cy - ly) * (cy - ly)));
+    ctx.beginPath(); ctx.ellipse(cx, ly, rx, rx * 0.16, 0, Math.PI, 0); ctx.stroke();
+  }
+  // 돔 외곽선
+  ctx.globalAlpha = 1;
+  ctx.lineWidth = 2.4; ctx.strokeStyle = M.domeLine;
+  ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, 0); ctx.stroke();
+  // 유리 하이라이트
+  ctx.globalAlpha = 0.30; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(cx, cy, R - 5, Math.PI * 1.08, Math.PI * 1.36); ctx.stroke();
+  ctx.restore();
+  // 돔 맨 위 금빛 꼭지
+  ctx.fillStyle = 'rgba(' + M.ringCol + ',.95)';
+  ctx.beginPath(); ctx.arc(cx, cy - R, 4, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = 'rgba(' + M.ringCol + ',.8)'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy - R - 16); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy - R - 19, 3, 0, 6.283); ctx.stroke();
+
+  // ---- 천구의 고리들 (3D 회전) ----
+  var tiltCam = 0.30; // 위에서 살짝 내려다보는 각
+  var pts = [];
+  RINGS.forEach(function(rg){
+    var yaw = t * rg.speed * 0.55;
+    var N = 72;
+    var sp = [];
+    for(var n = 0; n <= N; n++){
+      var a = (n / N) * Math.PI * 2;
+      var p0 = { x: Math.cos(a) * rg.r, y: Math.sin(a) * rg.r, z: 0 };
+      // tiltZ (roll)
+      var cz = Math.cos(rg.tiltZ), sz = Math.sin(rg.tiltZ);
+      var x1 = p0.x * cz - p0.y * sz, y1 = p0.x * sz + p0.y * cz, z1 = 0;
+      // tiltX (pitch)
+      var cxx = Math.cos(rg.tiltX), sxx = Math.sin(rg.tiltX);
+      var y2 = y1 * cxx - z1 * sxx, z2 = y1 * sxx + z1 * cxx;
+      // yaw
+      var p1 = rot3({ x: x1, y: y2, z: z2 }, yaw + rg.yaw);
+      // 카메라 내려다보기 (x축 회전)
+      var yc = p1.y * Math.cos(tiltCam) - p1.z * Math.sin(tiltCam);
+      var zc = p1.y * Math.sin(tiltCam) + p1.z * Math.cos(tiltCam);
+      var persp = 1 / (1 - zc * 0.10);
+      sp.push({ x: cx + p1.x * R * 1.22 * persp, y: cy - yc * R * 1.22 * persp, z: zc });
+    }
+    pts.push({ rg: rg, sp: sp });
+  });
+  // 뒤쪽 반 먼저, 앞쪽 반 나중에 (간단히 z 평균 순)
+  pts.sort(function(a, b){ return avgZ(a.sp) - avgZ(b.sp); });
+  function avgZ(sp){ var s = 0; for(var q = 0; q < sp.length - 1; q++) s += sp[q].z; return s / (sp.length - 1); }
+  pts.forEach(function(item){
+    var rg = item.rg, sp = item.sp, col = M[rg.col] || M.ringCol;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    var baseA = rg.alpha === undefined ? 1 : rg.alpha;
+    ctx.strokeStyle = 'rgba(' + col + ',' + baseA + ')';
+    ctx.lineWidth = rg.w;
+    if(rg.dash){ ctx.setLineDash(rg.dash); } else { ctx.setLineDash([]); }
+    ctx.beginPath();
+    for(var q2 = 0; q2 < sp.length; q2++){
+      var pt = sp[q2];
+      if(q2 === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.stroke();
+    // 고리 위 작은 점 (별)
+    if(rg.id === 'equator' || rg.id === 'ecliptic'){
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(' + col + ',.95)';
+      for(var q3 = 0; q3 < sp.length - 1; q3 += 12){
+        var pp = sp[q3];
+        ctx.beginPath(); ctx.arc(pp.x, pp.y, rg.id === 'equator' ? 2.6 : 2.0, 0, 6.283); ctx.fill();
+      }
+    }
+    ctx.restore();
+  });
+
+  // 중심 별/해 — 숨쉬는 빛
+  var pulse = twinkle ? (0.9 + 0.1 * Math.sin(t * 1.6)) : 1;
+  var og = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.34 * pulse);
+  og.addColorStop(0, M.orbGlow); og.addColorStop(0.5, M.orbGlow.replace(/[\d.]+\)$/, '0.18)')); og.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = og; ctx.beginPath(); ctx.arc(cx, cy, R * 0.34 * pulse, 0, 6.283); ctx.fill();
+  var cg2 = ctx.createRadialGradient(cx - R * 0.04, cy - R * 0.05, 1, cx, cy, R * 0.11);
+  cg2.addColorStop(0, M.orb[0]); cg2.addColorStop(1, M.orb[1]);
+  ctx.fillStyle = cg2; ctx.beginPath(); ctx.arc(cx, cy, R * 0.105, 0, 6.283); ctx.fill();
+  // 중심에 작은 손괘 巽 선 3줄
+  ctx.save();
+  ctx.strokeStyle = 'rgba(26,20,6,.78)'; ctx.lineWidth = Math.max(1.4, R * 0.012); ctx.lineCap = 'round';
+  var lw = R * 0.085, gap = R * 0.032, yy = cy - gap;
+  ctx.beginPath(); ctx.moveTo(cx - lw, yy); ctx.lineTo(cx + lw, yy);
+  ctx.moveTo(cx - lw, yy + gap); ctx.lineTo(cx + lw, yy + gap);
+  ctx.moveTo(cx - lw, yy + gap * 2); ctx.lineTo(cx - lw * 0.28, yy + gap * 2);
+  ctx.moveTo(cx + lw * 0.28, yy + gap * 2); ctx.lineTo(cx + lw, yy + gap * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // ---- 지평선 바닥 + 열린 도서관 회랑 아치 ----
+  ctx.fillStyle = M.groundCol;
+  ctx.beginPath();
+  ctx.moveTo(0, h);
+  ctx.lineTo(0, h * 0.74);
+  ctx.quadraticCurveTo(w * 0.5, h * 0.62, w, h * 0.74);
+  ctx.lineTo(w, h);
+  ctx.closePath(); ctx.fill();
+  // 곡선 회랑: 작은 책등 눈금들이 아치를 따라
+  ctx.save();
+  ctx.strokeStyle = 'rgba(' + M.ringCol + ',' + (mood === 'day' ? 0.75 : 0.62) + ')';
+  ctx.lineWidth = 1.4;
+  for(var b = 0; b <= 46; b++){
+    var bt = b / 46;
+    var bx = bt * w;
+    var by = h * 0.74 - Math.sin(bt * Math.PI) * h * 0.092;
+    var bh = 5 + ((b * 7) % 5) * 1.6;
+    var sway = Math.sin(t * 0.6 + b * 0.4) * (windLevel * 0.5);
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + sway, by - bh); ctx.stroke();
+  }
+  ctx.restore();
+
+  // ---- 바람결 (유선) ----
+  var wl = windLevel;
+  if(wl > 0.01){
+    ctx.save();
+    ctx.lineCap = 'round';
+    var list = hWinds;
+    for(var v = 0; v < list.length; v++){
+      var wd = list[v];
+      var speed = wd.sp * (0.45 + wl * 0.55);
+      var u = ((wd.x + t * speed) % 1.25) - 0.12;
+      if(u < -0.1 || u > 1.05) continue;
+      var x0 = u * w;
+      var y0 = wd.y * h + Math.sin(t * 0.7 + wd.ph) * wd.amp * 0.25;
+      var len = wd.len * w * (0.5 + wl * 0.35);
+      var slope = Math.sin(t * 0.5 + wd.ph) * 0.10 + 0.06;
+      var alpha = M.windAlpha * Math.min(1, wl / 1.5 + 0.25) * (0.5 + 0.5 * Math.sin(t * 0.9 + wd.ph));
+      var grad = ctx.createLinearGradient(x0 - len * Math.cos(slope), y0 + len * Math.sin(slope), x0, y0);
+      grad.addColorStop(0, 'rgba(' + M.windCol + ',0)');
+      grad.addColorStop(0.55, 'rgba(' + M.windCol + ',' + (alpha * 0.55) + ')');
+      grad.addColorStop(1, 'rgba(' + M.windCol + ',' + alpha + ')');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = wd.w * (0.7 + wl * 0.25);
+      ctx.beginPath();
+      ctx.moveTo(x0 - len * Math.cos(slope), y0 + len * Math.sin(slope) + Math.sin(t * 1.1 + wd.ph) * 4);
+      ctx.quadraticCurveTo(x0 - len * 0.4 * Math.cos(slope), y0 + len * 0.1 + Math.sin(t * 1.1 + wd.ph + 1.2) * 7, x0, y0);
+      ctx.stroke();
+    }
+    // 바람에 실린 별가루
+    for(var mt = 0; mt < hMotes.length; mt++){
+      var mo = hMotes[mt];
+      var mu = ((mo.x + t * mo.sp * (0.4 + wl * 0.5)) % 1.1) - 0.05;
+      var my = ((mo.y - t * mo.lift * (0.3 + wl * 0.4)) % 1 + 1) % 1;
+      var ma = (0.25 + 0.65 * Math.abs(Math.sin(t * 1.3 + mo.ph))) * Math.min(1, 0.25 + wl * 0.4) * (mood === 'day' ? 0.5 : 1);
+      ctx.fillStyle = 'rgba(' + (mt % 2 ? M.ringCol : M.windCol) + ',' + ma + ')';
+      ctx.beginPath(); ctx.arc(mu * w + Math.sin(t + mo.ph) * 8, my * h * 0.8, mo.r, 0, 6.283); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 모서리 풍향 표시 — 동남쪽에서 부는 바람
+  var dg2 = Math.round((t * (12 + wl * 16)) % 360);
+  $('helixDeg').textContent = '赤道 ' + dg2 + '°';
+  // 무대 좌하단에 작은 '바람은 동남에서' 표기
+  ctx.save();
+  ctx.font = '700 11.5px Pretendard, sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillStyle = 'rgba(242,248,255,.82)';
+  ctx.fillText('🌬️ 巽 · 동남풍', 12, h - 10);
+  ctx.restore();
+}
+
+/* =====================================================================
+   4. 홈 컨트롤 (시간대 · 바람 세기 · 반짝임)
+   ===================================================================== */
+function paintMood(){
+  document.querySelectorAll('.seg [data-mood]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-mood') === mood ? 'true' : 'false');
+  });
+  $('moodBadge').textContent = MOODS[mood].name;
+  heroDirty = true;
+}
+document.querySelectorAll('.seg [data-mood]').forEach(function(b){
+  b.addEventListener('click', function(){
+    mood = b.getAttribute('data-mood');
+    lsSet(K.mood, mood);
+    paintMood();
+    toast(MOODS[mood].name + ' 무대');
+  });
+});
+paintMood();
+
+var windRange = $('windRange'), windOut = $('windOut');
+function paintWind(){
+  windRange.value = String(windLevel);
+  windOut.textContent = WIND_LABEL[windLevel] || ('세기 ' + windLevel);
+  heroDirty = true;
+}
+windRange.addEventListener('input', function(){
+  windLevel = parseFloat(windRange.value);
+  lsSet(K.wind, String(windLevel));
+  paintWind();
+});
+paintWind();
+
+var twinkleBtn = $('twinkleBtn');
+function paintTwinkle(){
+  twinkleBtn.setAttribute('aria-pressed', twinkle ? 'true' : 'false');
+  heroDirty = true;
+}
+twinkleBtn.addEventListener('click', function(){
+  twinkle = !twinkle;
+  lsSet(K.twinkle, twinkle ? '1' : '0');
+  paintTwinkle();
+  toast(twinkle ? '✨ 별자리 반짝임 켬' : '별자리 반짝임 끔');
+});
+paintTwinkle();
+
+/* =====================================================================
+   5. 지혜 서가 — 배움 카드
+   ▼▼▼ 본문 데이터: 하이티처가 직접 써 준 글이 오면 이 배열을 통째로
+        갈아끼우면 됩니다. 형식 → { cat: '갈래', q: '한 줄 제목', body: '본문' }
+        (아래 16장은 자리를 잡아 둔 샘플 카드입니다.)  ▼▼▼
+   ===================================================================== */
+var CARDS = [
+  { cat: '우주', q: '별빛은 옛 편지다.', body: '밤하늘의 별빛은 수백 년, 수천 년 전에 떠난 빛입니다. 우리가 별을 “지금” 본다고 느낄 때, 사실은 오래전 그 별이 건넨 편지를 읽고 있습니다.' },
+  { cat: '우주', q: '하늘은 무엇으로 떠 있는가?', body: '별도 행성도 아무것에 기대지 않고 제 궤도를 돕니다. 붙잡아 주는 것이 ‘무게’라면, 우리를 붙잡아 주는 것은 무엇일까요? 서로를 향한 마음도 하나의 중력입니다.' },
+  { cat: '우주', q: '공간과 시간도 한 몸이다.', body: '공간과 시간은 따로 흐르지 않고 한 몸으로 휘어집니다. 큰 것이 움직이면 그 곁의 시간이 달라집니다 — 그래서 우리가 함께하는 일은 언제나 사방으로 울려 퍼집니다.' },
+  { cat: '과학', q: '바람이 흙과 돛을 빚는다.', body: '바람은 보이지 않지만 흙을 다듬어 언덕을 만들고, 돛을 불어 배를 띄웁니다. 보이지 않는 것이 보이는 세계를 바꿉니다. 좋은 생각과 친절이 그렇습니다.' },
+  { cat: '과학', q: '나누면 왜 늘어나는가?', body: '촛불 하나를 옮겨 붙여도 촛불은 줄지 않고 오히려 둘이 됩니다. 지식도 우정도 사랑도 그렇습니다. 나눔은 잃는 일이 아니라 늘리는 일입니다.' },
+  { cat: '과학', q: '틀린 것이 과학을 자라게 한다.', body: '과학은 한 번도 틀리지 않아서 자란 것이 아니라, 틀린 것을 발견하고 고쳐 내어 자랐습니다. 나의 틀림을 기꺼이 보여 줄 수 있는 용기가 배움의 시작입니다.' },
+  { cat: '지혜', q: '서두르는 바람은 씨앗을 띄우고, 오래 부는 바람은 숲을 만든다.', body: '빠른 것을 자랑하기보다 오래 이어지는 것을 고르세요. 오늘의 작은 습관 하나가 몇 해 뒤 큰 그늘을 만듭니다.' },
+  { cat: '지혜', q: '좋은 질문이 좋은 답보다 오래 남는다.', body: '답은 한 번 쓰이고 잊히지만, 좋은 질문은 평생을 따라다니며 새 답을 불러냅니다. 오늘 나는 어떤 질문을 품고 살아갑니까?' },
+  { cat: '지혜', q: '지혜는 크게 외치는 것이 아니라 조용히 스며드는 것.', body: '손괘의 바람처럼 지혜는 밀어붙이지 않고 틈을 찾아 스며듭니다. 겸손한 말 한마디가 오래 잊히지 않는 법입니다.' },
+  { cat: '지혜', q: '멈춤 없이 앞으로만 가는 것은 없다.', body: '바람도 잠들었을 때 별이 가장 맑게 보입니다. 하루에 한 번 멈추어 숨을 고르고 하늘을 올려다보면, 더 멀리 보게 됩니다.' },
+  { cat: '공존', q: '함께 사는 일은 같은 강을 사이에 두고 집을 짓는 일.', body: '강물은 나누어도 마르지 않습니다. 내 몫을 받으면서도 저쪽이 마르지 않게 돌보는 것 — 그것이 공존이며 오래가는 평화의 시작입니다.' },
+  { cat: '공존', q: '동본 · 홍익 · 공영.', body: '뿌리는 하나(동본), 혜택은 모두에게(홍익), 번영은 함께(공영). 이 세 마디가 우리가 세상을 보는 좌표입니다.' },
+  { cat: '공존', q: '다름은 틀림이 아니다.', body: '여러 쪽의 얼굴이 서로 다르기 때문에 얼굴이 사랑스럽습니다. 내 생각과 다른 말을 들을 때, 고치려 들기 전에 한 번 더 들어 보세요.' },
+  { cat: '논리', q: '논리는 생각의 문법이다.', body: '문장의 문법이 말을 정확하게 하듯, 논리는 생각을 정확하게 합니다. 모든 A는 B이다, 라고 말했으면 A 아닌 것들까지 B로 묶지 않도록 — 말의 한 걸음 한 걸음을 조심합니다.' },
+  { cat: '논리', q: '원인과 결과를 거꾸로 읽지 말자.', body: '상관이 있어 보이는 두 가지가 꼭 서로를 만든 것은 아닙니다. 함께 일어났다는 사실과 한쪽이 다른 쪽을 만든다는 것은 다른 이야기입니다.' },
+  { cat: '논리', q: '모름을 인정하는 것이 앎의 문이다.', body: '“모른다”고 말할 수 있는 사람만이 참으로 배울 수 있습니다. 모름을 감추는 순간 질문도 함께 닫힙니다.' }
+];
+/* ▲▲▲ 본문 데이터 끝 ▲▲▲ */
+var CATS = ['전체', '우주', '과학', '지혜', '공존', '논리'];
+var activeCat = '전체';
+var cardIndex = 0;
+try{ var ci = parseInt(lsGet(K.card), 10); if(!isNaN(ci) && ci >= 0 && ci < CARDS.length) cardIndex = ci; }catch(e){}
+function visibleIndices(){
+  if(activeCat === '전체') return CARDS.map(function(_, i){ return i; });
+  var out = []; CARDS.forEach(function(c, i){ if(c.cat === activeCat) out.push(i); }); return out;
+}
+function paintCatRow(){
+  var row = $('catRow'); row.innerHTML = '';
+  CATS.forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cat-chip'; b.textContent = c;
+    b.setAttribute('aria-pressed', c === activeCat ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      activeCat = c;
+      var idxs = visibleIndices();
+      if(idxs.indexOf(cardIndex) < 0) cardIndex = idxs[0];
+      paintCatRow(); renderCard(true, true);
+    });
+    row.appendChild(b);
+  });
+}
+var wisCard = $('wisCard');
+function flipCard(on){
+  wisCard.classList.toggle('flipped', !!on);
+  wisCard.setAttribute('aria-expanded', on ? 'true' : 'false');
+}
+function renderCard(resetFlip, save){
+  var vis = visibleIndices();
+  var pos = vis.indexOf(cardIndex);
+  if(pos < 0){ cardIndex = vis[0]; pos = 0; }
+  var c = CARDS[cardIndex];
+  $('wisCat').textContent = c.cat; $('wisCat2').textContent = c.cat;
+  $('wisQ').textContent = c.q; $('wisBody').textContent = c.body;
+  $('wisSrc').textContent = c.src || '— 지혜 서가 샘플 카드';
+  $('shelfCount').textContent = (pos + 1) + ' / ' + vis.length;
+  if(save) lsSet(K.card, String(cardIndex));
+  if(resetFlip){ flipCard(false); }
+  $('wisFlipFront').setAttribute('aria-label', '배움 카드 ' + c.q + ' — 누르면 생각이 펼쳐집니다');
+}
+function stepCard(dir){
+  var vis = visibleIndices();
+  var pos = vis.indexOf(cardIndex);
+  pos = (pos + dir + vis.length) % vis.length;
+  cardIndex = vis[pos];
+  renderCard(true, true);
+}
+$('wisFlipFront').addEventListener('click', function(){ flipCard(true); });
+$('flipBack').addEventListener('click', function(){ flipCard(false); });
+$('copyBtn').addEventListener('click', function(){
+  var c = CARDS[cardIndex];
+  copyText('「' + c.q + '」\n' + c.body + '\n— 하이티처의 옥경대 · 지혜 서가', $('wisBody'));
+});
+$('prevCard').addEventListener('click', function(){ stepCard(-1); });
+$('nextCard').addEventListener('click', function(){ stepCard(1); });
+$('drawCard').addEventListener('click', function(){
+  var vis = visibleIndices();
+  if(vis.length < 2){ renderCard(true, true); return; }
+  var pick = cardIndex, guard = 0;
+  while(pick === cardIndex && guard++ < 12){ pick = vis[Math.floor(Math.random() * vis.length)]; }
+  cardIndex = pick; renderCard(true, true);
+  toast('🎲 「' + CARDS[pick].q + '」');
+});
+paintCatRow();
+renderCard(true);
+
+/* =====================================================================
+   6. 천문·바람 — 손으로 돌리는 밤하늘 (북극성 중심)
+   ===================================================================== */
+var skyCv = $('skyCv'), sctx = skyCv.getContext('2d');
+var skyW = 720, skyH = 560, skyDpr = 1;
+var skyDirty = true;
+var showRing = lsGet(K.ring); showRing = (showRing === null) ? true : (showRing === '1');
+var ringBtn = $('ringBtn');
+function paintRingBtn(){ ringBtn.setAttribute('aria-pressed', showRing ? 'true' : 'false'); skyDirty = true; }
+ringBtn.addEventListener('click', function(){
+  showRing = !showRing; lsSet(K.ring, showRing ? '1' : '0'); paintRingBtn();
+  toast(showRing ? '⭕ 혼천의 고리를 켬' : '혼천의 고리를 끔');
+});
+paintRingBtn();
+
+// 별자리 (적경 RA: 시간, 적위 Dec: 도)
+var GROUPS = [
+  { season: 'spring', name: '북두칠성', stars: [[11.062,61.75],[11.031,56.38],[11.897,53.69],[12.257,57.03],[12.900,55.96],[13.399,54.93],[13.792,49.31]], lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]], anchor: 3 },
+  { season: 'spring', name: '북극성', stars: [[2.530,89.264]], lines: [], anchor: 0, special: 'polaris' },
+  { season: 'spring', name: '카시오페이아', stars: [[0.153,59.15],[0.675,56.54],[0.945,60.72],[1.430,60.24],[1.907,63.67]], lines: [[0,1],[1,2],[2,3],[3,4]], anchor: 2 },
+  { season: 'spring', name: '목동자리', stars: [[14.261,19.18],[14.750,27.07],[14.535,30.37],[15.033,40.39]], lines: [[0,1],[1,2],[2,3]], anchor: 0 },
+  { season: 'summer', name: '여름의 대삼각형', stars: [[18.616,38.78],[20.690,45.28],[19.846,8.87]], lines: [[0,1],[1,2],[2,0]], anchor: 0, extra: 'summer-tri' },
+  { season: 'summer', name: '목동자리', stars: [[14.261,19.18],[14.750,27.07],[14.535,30.37],[15.033,40.39]], lines: [[0,1],[1,2],[2,3]], anchor: 3 },
+  { season: 'summer', name: '헤라클레스', stars: [[16.503,21.49],[16.688,31.60],[16.689,38.92],[17.250,24.84],[16.300,46.31]], lines: [[0,1],[1,2],[1,3],[2,4]], anchor: 1 },
+  { season: 'autumn', name: '페가수스의 사각형', stars: [[23.079,15.21],[0.220,29.09],[0.140,15.18],[23.063,28.08]], lines: [[0,1],[1,2],[2,3],[3,0]], anchor: 1 },
+  { season: 'autumn', name: '안드로메다', stars: [[1.162,35.62],[0.140,15.18]], lines: [[0,1]], anchor: 0 },
+  { season: 'autumn', name: '카시오페이아', stars: [[0.153,59.15],[0.675,56.54],[0.945,60.72],[1.430,60.24],[1.907,63.67]], lines: [[0,1],[1,2],[2,3],[3,4]], anchor: 2 },
+  { season: 'autumn', name: '북두칠성', stars: [[11.062,61.75],[11.031,56.38],[11.897,53.69],[12.257,57.03],[12.900,55.96],[13.399,54.93],[13.792,49.31]], lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]], anchor: 3 },
+  { season: 'winter', name: '오리온', stars: [[5.919,7.41],[5.419,-1.20],[5.533,6.35],[5.603,-1.94],[5.679,-1.94],[6.752,-16.72],[5.242,-8.20],[5.795,-9.67]], lines: [[0,2],[2,1],[1,3],[3,4],[4,5],[3,6],[4,7]], anchor: 3 },
+  { season: 'winter', name: '황소자리', stars: [[4.599,16.51],[4.330,15.63],[5.438,28.61]], lines: [[0,1],[0,2]], anchor: 0 },
+  { season: 'winter', name: '큰개자리', stars: [[6.752,-16.72],[7.140,-26.39],[6.378,-17.96]], lines: [[0,1],[0,2]], anchor: 0 },
+  { season: 'winter', name: '북두칠성', stars: [[11.062,61.75],[11.031,56.38],[11.897,53.69],[12.257,57.03],[12.900,55.96],[13.399,54.93],[13.792,49.31]], lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]], anchor: 3 }
+];
+var SEASONS = {
+  spring: { name: '🌸 봄 하늘', baseH: 10.5,  ex: [0.5, 2.0, 4.0, 5.5], bg1: '#081638', bg2: '#14336C', accent: '#9FE8E0' },
+  summer: { name: '🌿 여름 하늘', baseH: 16.5, ex: [0.5, 2.0, 4.0, 5.5], bg1: '#06122C', bg2: '#0F2A5E', accent: '#9FE8E0' },
+  autumn: { name: '🍁 가을 하늘', baseH: 3.0,  ex: [0.5, 2.0, 4.0, 5.5], bg1: '#0B1630', bg2: '#1E3A6E', accent: '#F2D180' },
+  winter: { name: '❄️ 겨울 하늘', baseH: 8.5,  ex: [0.5, 2.0, 4.0, 5.5], bg1: '#050D24', bg2: '#0F2350', accent: '#BFE6FF' }
+};
+var skySeason = lsGet(K.season); if(!SEASONS[skySeason]) skySeason = currentSeasonByMonth();
+function currentSeasonByMonth(){
+  var m = new Date().getMonth() + 1;
+  if(m >= 3 && m <= 5) return 'spring';
+  if(m >= 6 && m <= 8) return 'summer';
+  if(m >= 9 && m <= 11) return 'autumn';
+  return 'winter';
+}
+var skyRot = 0;          // 현재 시간각 (시간 단위)
+var skyTarget = null;    // 부드러운 이동 목표
+var skyVel = 0;          // 관성
+var skyDragging = false;
+var skyLastX = 0, skyLastT = 0;
+var skyHintShown = true;
+
+function skyResetAngle(season, instant){
+  skyTarget = SEASONS[season].baseH;
+  if(instant){ skyRot = skyTarget; skyTarget = null; skyVel = 0; }
+  skyDirty = true;
+}
+function paintSeason(){
+  document.querySelectorAll('.seg [data-season]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-season') === skySeason ? 'true' : 'false');
+  });
+  $('seasonBadge').textContent = SEASONS[skySeason].name;
+}
+document.querySelectorAll('.seg [data-season]').forEach(function(b){
+  b.addEventListener('click', function(){
+    skySeason = b.getAttribute('data-season');
+    lsSet(K.season, skySeason);
+    paintSeason();
+    skyResetAngle(skySeason, false);
+    toast(SEASONS[skySeason].name + '으로 돌렸어요');
+  });
+});
+$('skyReset').addEventListener('click', function(){
+  skyResetAngle(skySeason, false);
+  toast('↺ 북극성 자리로');
+});
+
+function skyResize(){
+  var box = skyCv.parentElement;
+  var w = Math.max(280, Math.round(box.clientWidth));
+  var h = w;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  skyW = w; skyH = h; skyDpr = dpr;
+  skyCv.width = Math.round(w * dpr); skyCv.height = Math.round(h * dpr);
+  skyCv.style.height = h + 'px';
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  skyDirty = true;
+}
+
+// 밤하늘 배경 별 (고정 결정적)
+var skyRand = mulberry32(7701);
+var skyBgStars = [];
+for(var a = 0; a < 90; a++){
+  skyBgStars.push({ ra: skyRand() * 24, dec: (skyRand() * 140 - 55), r: 0.5 + skyRand() * 1.3, ph: skyRand() * 6.283, hue: skyRand() });
+}
+
+function drawSky(ts){
+  var t = ts * 0.001;
+  var w = skyW, h = skyH, ctx = sctx;
+  var S = SEASONS[skySeason];
+  // 밤하늘 판 배경 (페이지 테마와 무관하게 늘 밤하늘)
+  ctx.clearRect(0, 0, w, h);
+  var bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, S.bg1); bg.addColorStop(1, S.bg2);
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+  var px = w * 0.5, py = h * 0.5, RE = Math.min(w, h) * 0.475, Rmax = RE * 0.76;
+  var ha = skyRot;
+  function project(ra, dec){
+    var H = (ha - ra) * 15 * Math.PI / 180;
+    var d = dec * Math.PI / 180;
+    var cd = Math.cos(d);
+    return { x: px - cd * Math.sin(H) * Rmax, y: py - cd * Math.cos(H) * Rmax };
+  }
+
+  // 하늘 돔 판 (원)
+  ctx.save();
+  var dg = ctx.createRadialGradient(px, py, Rmax * 0.05, px, py, Rmax * 1.05);
+  dg.addColorStop(0, 'rgba(62,122,214,.24)'); dg.addColorStop(0.7, 'rgba(16,36,86,.12)'); dg.addColorStop(1, 'rgba(4,10,28,.34)');
+  ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(px, py, RE, 0, 6.283); ctx.fill();
+  ctx.restore();
+
+  // 배경 별 (원 안쪽만)
+  ctx.save();
+  ctx.beginPath(); ctx.arc(px, py, RE, 0, 6.283); ctx.clip();
+  for(var i = 0; i < skyBgStars.length; i++){
+    var bs = skyBgStars[i];
+    var p = project(bs.ra, bs.dec);
+    var tw = twinkle ? (0.55 + 0.45 * Math.sin(t * 1.2 + bs.ph)) : 0.85;
+    ctx.globalAlpha = (0.35 + bs.r * 0.35) * tw;
+    ctx.fillStyle = bs.hue > 0.8 ? '#FFE6A8' : (bs.hue > 0.5 ? '#DCEBFF' : '#9FE8E0');
+    ctx.beginPath(); ctx.arc(p.x, p.y, bs.r, 0, 6.283); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+
+  // 혼천의 고리
+  if(showRing){
+    ctx.save();
+    ctx.strokeStyle = 'rgba(159,232,224,.34)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(px, py, RE, 0, 6.283); ctx.stroke();
+    // 48칸 방위 눈금
+    ctx.strokeStyle = 'rgba(159,232,224,.50)'; ctx.lineWidth = 1.2;
+    for(var dg2 = 0; dg2 < 48; dg2++){
+      var ang = dg2 / 48 * 6.283;
+      var r1 = RE - 1, r2 = RE + (dg2 % 6 === 0 ? 6 : 3);
+      ctx.beginPath(); ctx.moveTo(px + Math.cos(ang) * r1, py + Math.sin(ang) * r1);
+      ctx.lineTo(px + Math.cos(ang) * r2, py + Math.sin(ang) * r2); ctx.stroke();
+    }
+    // 적도 고리
+    ctx.strokeStyle = 'rgba(242,209,128,.72)'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.ellipse(px, py, RE * 0.95, RE * 0.86, 0, 0, 6.283); ctx.stroke();
+    // 황도 (기운 타원)
+    ctx.strokeStyle = 'rgba(242,209,128,.50)'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.ellipse(px, py, RE * 0.90, RE * 0.40, 0.42, 0, 6.283); ctx.stroke();
+    ctx.setLineDash([]);
+    // 자오선
+    ctx.strokeStyle = 'rgba(159,232,224,.42)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(px, py, RE * 0.27, RE * 0.95, 0, 0, 6.283); ctx.stroke();
+    ctx.restore();
+  }
+
+  // 별자리 + 이름표 (겹침 방지)
+  var accent = S.accent;
+  var placed = [];
+  function hits(box){
+    for(var q = 0; q < placed.length; q++){
+      var b = placed[q];
+      if(!(box.x + box.w / 2 < b.x - b.w / 2 || box.x - box.w / 2 > b.x + b.w / 2 || box.y + box.h / 2 < b.y - b.h / 2 || box.y - box.h / 2 > b.y + b.h / 2)) return true;
+    }
+    return false;
+  }
+  var pending = [];
+  GROUPS.forEach(function(gr){
+    if(gr.season !== skySeason && gr.special !== 'polaris') return;
+    var pts = gr.stars.map(function(s){ return project(s[0], s[1]); });
+    ctx.save();
+    ctx.strokeStyle = 'rgba(159,232,224,.62)'; ctx.lineWidth = 1.5;
+    gr.lines.forEach(function(ln){
+      var a = pts[ln[0]], b = pts[ln[1]];
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    });
+    gr.stars.forEach(function(s, si){
+      var p = pts[si];
+      var isSpecial = gr.special === 'polaris';
+      var rad = isSpecial ? 4.8 : (2.4 + (si === gr.anchor ? 1.2 : 0));
+      var tw2 = twinkle ? (0.75 + 0.25 * Math.sin(t * 2.4 + si)) : 1;
+      if(isSpecial){
+        var pg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 20);
+        pg.addColorStop(0, 'rgba(242,209,128,.58)'); pg.addColorStop(1, 'rgba(242,209,128,0)');
+        ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(p.x, p.y, 20, 0, 6.283); ctx.fill();
+        ctx.fillStyle = '#F2D180';
+      } else { ctx.fillStyle = '#F2F8FF'; }
+      ctx.globalAlpha = tw2;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 1;
+      if(rad > 3.3){
+        ctx.strokeStyle = 'rgba(242,209,128,.68)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p.x - rad * 2.2, p.y); ctx.lineTo(p.x + rad * 2.2, p.y);
+        ctx.moveTo(p.x, p.y - rad * 2.2); ctx.lineTo(p.x, p.y + rad * 2.2); ctx.stroke();
+      }
+    });
+    ctx.restore();
+    pending.push({ gr: gr, ap: pts[gr.anchor] });
+  });
+  // 이름표: 북극성에서 바깥쪽으로 밀어 내며, 겹치면 더 멀리 자리 잡음
+  ctx.font = '700 12px Pretendard, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  pending.forEach(function(it){
+    var gr = it.gr, ap = it.ap;
+    var tw = ctx.measureText(gr.name).width + 16;
+    var box = { x: 0, y: 0, w: tw, h: 21 };
+    var dx = ap.x - px, dy = ap.y - py, len = Math.hypot(dx, dy) || 1;
+    dx /= len; dy /= len;
+    if(gr.special === 'polaris'){ dx = 0.9; dy = -0.44; }
+    var cands = [
+      [dx * 26, dy * 26], [dx * 44, dy * 44], [dx * 62, dy * 62], [dx * 80, dy * 80],
+      [dx * 44, dy * 44 - 21], [dx * 44, dy * 44 + 21], [dx * 62, dy * 62 - 21], [dx * 62, dy * 62 + 21],
+      [dx * 26 - dy * 34, dy * 26 + dx * 34], [dx * 26 + dy * 34, dy * 26 - dx * 34]
+    ];
+    var lx = ap.x, ly = ap.y;
+    for(var c2 = 0; c2 < cands.length; c2++){
+      var tx = clamp(ap.x + cands[c2][0], tw / 2 + 6, w - tw / 2 - 6);
+      var ty = clamp(ap.y + cands[c2][1], 16, h - 40);
+      box.x = tx; box.y = ty;
+      lx = tx; ly = ty;
+      if(!hits(box)) break;
+    }
+    placed.push({ x: lx, y: ly, w: tw, h: 21 });
+    ctx.fillStyle = 'rgba(7,16,38,.76)';
+    roundRect(ctx, lx - tw / 2, ly - 10.5, tw, 21, 10.5); ctx.fill();
+    ctx.strokeStyle = gr.special === 'polaris' ? 'rgba(242,209,128,.60)' : 'rgba(159,232,224,.30)';
+    ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = gr.special === 'polaris' ? '#F2D180' : accent;
+    ctx.fillText(gr.name, lx, ly + 0.5);
+  });
+
+  // 북두칠성 국자 입구 → 북극성 길잡이 점선
+  var dip = null;
+  GROUPS.forEach(function(gr){ if(gr.name === '북두칠성' && gr.season === skySeason) dip = gr; });
+  if(dip){
+    var d1 = project(dip.stars[5][0], dip.stars[5][1]);
+    var pol = project(2.530, 89.264);
+    var ddx = pol.x - d1.x, ddy = pol.y - d1.y;
+    if(Math.hypot(ddx, ddy) > 1){
+      ctx.save();
+      ctx.strokeStyle = 'rgba(242,209,128,.55)'; ctx.lineWidth = 1.3; ctx.setLineDash([4, 5]);
+      ctx.beginPath(); ctx.moveTo(d1.x, d1.y); ctx.lineTo(d1.x + ddx * 0.84, d1.y + ddy * 0.84); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // 북극성 중심 십자
+  ctx.save();
+  ctx.strokeStyle = 'rgba(242,209,128,.32)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(px - Rmax * 1.02, py); ctx.lineTo(px + Rmax * 1.02, py);
+  ctx.moveTo(px, py - Rmax * 1.02); ctx.lineTo(px, py + Rmax * 1.02); ctx.stroke();
+  ctx.restore();
+
+  // 관측 시각 (북극성 기준 시간각 → 21:00 시작)
+  var hh = 21 + (skyRot - SEASONS[skySeason].baseH);
+  hh = ((hh % 24) + 24) % 24;
+  var H = Math.floor(hh), Mm = Math.floor((hh - H) * 60);
+  $('skyTime').textContent = (H < 10 ? '0' : '') + H + ':' + (Mm < 10 ? '0' : '') + Mm;
+}
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// 포인터 드래그 — 좌우로 밀면 하늘이 돈다
+skyCv.addEventListener('pointerdown', function(ev){
+  skyDragging = true; skyTarget = null; skyVel = 0;
+  skyLastX = ev.clientX; skyLastT = performance.now();
+  try{ skyCv.setPointerCapture(ev.pointerId); }catch(e){}
+  if(skyHintShown){ skyHintShown = false; $('skyHint').style.opacity = '0'; }
+});
+skyCv.addEventListener('pointermove', function(ev){
+  if(!skyDragging) return;
+  var now = performance.now();
+  var dx = ev.clientX - skyLastX;
+  var dt = Math.max(1, now - skyLastT);
+  // 화면 폭이 720px일 때 360도 = 24시간 → 1시간 = 15도 → 픽셀 감도
+  var degPerPx = 360 / (skyW * 1.35);
+  var deltaH = -(dx * degPerPx) / 15;
+  skyRot += deltaH;
+  skyVel = (dt < 90) ? clamp((deltaH / dt) * 1000, -4, 4) : 0;   // 시간/초 (관성은 잔잔하게)
+  skyLastX = ev.clientX; skyLastT = now;
+  skyDirty = true;
+  ev.preventDefault();
+}, {passive: false});
+function skyEndDrag(ev){
+  if(!skyDragging) return;
+  skyDragging = false;
+  try{ skyCv.releasePointerCapture(ev.pointerId); }catch(e){}
+}
+skyCv.addEventListener('pointerup', skyEndDrag);
+skyCv.addEventListener('pointercancel', skyEndDrag);
+
+/* =====================================================================
+   7. 24절기 바퀴 (캔버스 원형) — 오늘에 가까운 절기 자동 선택
+   ===================================================================== */
+var TERMS = [
+  { ko: '소한', han: '小寒', md: [1, 5],  season: '겨울', why: '한 해에서 가장 추운 시절의 문턱. 얼음이 단단해지고 바람이 또렷해집니다.' },
+  { ko: '대한', han: '大寒', md: [1, 20], season: '겨울', why: '큰 추위. 매서운 북풍 뒤에 봄의 기운이 아주 조금씩 첫 심지를 켭니다.' },
+  { ko: '입춘', han: '立春', md: [2, 4],  season: '봄',   why: '봄이 시작되는 날. 동쪽에서 부는 바람이 얼었던 흙을 처음으로 톡톡 건드립니다.' },
+  { ko: '우수', han: '雨水', md: [2, 19], season: '봄',   why: '눈이 비로 바뀌고 얼음이 풀립니다. 하늘에서 물이 다시 흐르기 시작합니다.' },
+  { ko: '경칩', han: '驚蟄', md: [3, 6],  season: '봄',   why: '겨울잠 자던 벌레가 놀라 깨어납니다. 땅속의 생명이 문을 엽니다.' },
+  { ko: '춘분', han: '春分', md: [3, 21], season: '봄',   why: '낮과 밤의 길이가 같아지는 날. 밤하늘의 별자리가 한 바퀴 돌기 시작합니다.' },
+  { ko: '청명', han: '淸明', md: [4, 5],  season: '봄',   why: '하늘이 맑고 공기가 깨끗해집니다. 꽃과 푸름이 한꺼번에 번집니다.' },
+  { ko: '곡우', han: '穀雨', md: [4, 20], season: '봄',   why: '곡식을 적시는 봄비가 내립니다. 씨앗이 뿌리를 내리기에 알맞은 때입니다.' },
+  { ko: '입하', han: '立夏', md: [5, 6],  season: '여름', why: '여름이 시작됩니다. 남쪽 바람이 따뜻한 기운을 몰고 옵니다.' },
+  { ko: '소만', han: '小滿', md: [5, 21], season: '여름', why: '초록이 가득 차기 시작합니다. 벌판의 생명이 그득해집니다.' },
+  { ko: '망종', han: '芒種', md: [6, 6],  season: '여름', why: '보리 이삭에 까끄라기가 돋는 때. 바쁜 씨 뿌리기와 거두기가 함께 있습니다.' },
+  { ko: '하지', han: '夏至', md: [6, 21], season: '여름', why: '한 해에서 낮이 가장 긴 날. 해가 가장 높이 떠오르는 자리입니다.' },
+  { ko: '소서', han: '小暑', md: [7, 7],  season: '여름', why: '작은 더위가 시작됩니다. 장마비와 따뜻한 남풍이 함께 붑니다.' },
+  { ko: '대서', han: '大暑', md: [7, 23], season: '여름', why: '가장 무더운 때. 뜨거운 공기가 하늘을 데우고 구름이 두터워집니다.' },
+  { ko: '입추', han: '立秋', md: [8, 7],  season: '가을', why: '가을이 시작됩니다. 한낮은 뜨거워도 아침저녁 바람결이 달라집니다.' },
+  { ko: '처서', han: '處暑', md: [8, 23], season: '가을', why: '더위가 물러갑니다. 하늘이 높아지고 갈바람이 서쪽에서 붑니다.' },
+  { ko: '백로', han: '白露', md: [9, 8],  season: '가을', why: '이슬이 하얗게 맺힙니다. 밤 공기가 차가워지며 별이 맑아집니다.' },
+  { ko: '추분', han: '秋分', md: [9, 23], season: '가을', why: '낮과 밤이 다시 같아지는 날. 가을 하늘 한가운데 별들이 깊어집니다.' },
+  { ko: '한로', han: '寒露', md: [10, 8], season: '가을', why: '찬 이슬이 맺힙니다. 서리 소식이 서쪽에서 가만히 다가옵니다.' },
+  { ko: '상강', han: '霜降', md: [10, 23], season: '가을', why: '첫 서리가 내립니다. 낟알이 마지막으로 영글어 갑니다.' },
+  { ko: '입동', han: '立冬', md: [11, 7], season: '겨울', why: '겨울이 시작됩니다. 북쪽에서 내려오는 바람이 문을 두드립니다.' },
+  { ko: '소설', han: '小雪', md: [11, 22], season: '겨울', why: '작은 눈이 내리기 시작합니다. 하늘의 물이 조용히 얼어붙습니다.' },
+  { ko: '대설', han: '大雪', md: [12, 7], season: '겨울', why: '큰 눈이 내리는 때. 세상이 잠시 하얗게 멈추어 별을 더 밝게 드러냅니다.' },
+  { ko: '동지', han: '冬至', md: [12, 21], season: '겨울', why: '한 해에서 밤이 가장 긴 날. 여기서부터 낮이 아주 조금씩 다시 길어집니다.' }
+];
+var SEASON_COL = { '봄': '#9FE8E0', '여름': '#7BD389', '가을': '#F2D180', '겨울': '#BFE6FF' };
+function termIndexToday(){
+  var now = new Date();
+  var md = (now.getMonth() + 1) * 100 + now.getDate();
+  // date closest before today (wrap around year)
+  var best = 0, bestDiff = 1e9;
+  TERMS.forEach(function(tm, i){
+    var tmd = tm.md[0] * 100 + tm.md[1];
+    var diff = md - tmd; if(diff < 0) diff += 1200; // 대략 연중 순환
+    if(diff < bestDiff){ bestDiff = diff; best = i; }
+  });
+  return best;
+}
+var termSel = termIndexToday();
+var ringCv = $('ringCv'), rctx = ringCv.getContext('2d');
+var ringW = 340, ringH = 340, ringDpr = 1;
+var RING_START = -Math.PI / 2 - (23.5 / 24) * Math.PI * 2; // 동지가 맨 위(12시), 봄→여름→가을→겨울 시계방향
+function termAngle(i){ return RING_START + ((i + 0.5) / 24) * Math.PI * 2; }
+function ringResize(){
+  var box = ringCv.parentElement;
+  var w = Math.min(420, Math.max(280, Math.round((box ? box.clientWidth : 340) - 24)));
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  ringW = w; ringH = w; ringDpr = dpr;
+  ringCv.width = Math.round(w * dpr); ringCv.height = Math.round(w * dpr);
+  ringCv.style.width = w + 'px'; ringCv.style.height = w + 'px';
+  rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function ringDraw(){
+  var w = ringW, h = ringH, ctx = rctx;
+  var cx = w / 2, cy = h / 2;
+  var R_OUT = w * 0.492, R = w * 0.452, rIn = w * 0.318, rC = w * 0.272;
+  ctx.clearRect(0, 0, w, h);
+  // 밤하늘 판 (테마와 무관하게 늘 어두운 원판 위에 그림)
+  var disc = ctx.createRadialGradient(cx, cy, 2, cx, cy, R_OUT);
+  disc.addColorStop(0, '#17336E'); disc.addColorStop(0.62, '#0C1E4A'); disc.addColorStop(1, '#081634');
+  ctx.fillStyle = disc; ctx.beginPath(); ctx.arc(cx, cy, R_OUT, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = 'rgba(159,232,224,.42)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(cx, cy, R_OUT, 0, 6.283); ctx.stroke();
+
+  var start = RING_START;
+  for(var i = 0; i < 24; i++){
+    var tm = TERMS[i];
+    var a0 = start + (i / 24) * Math.PI * 2;
+    var a1 = start + ((i + 1) / 24) * Math.PI * 2;
+    var am = (a0 + a1) / 2;
+    var sel = (i === termSel);
+    var col = SEASON_COL[tm.season];
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, a0 + 0.010, a1 - 0.010);
+    ctx.arc(cx, cy, rIn, a1 - 0.010, a0 + 0.010, true);
+    ctx.closePath();
+    ctx.fillStyle = sel ? '#F2D180' : (i % 2 ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,.035)');
+    ctx.fill();
+    ctx.strokeStyle = sel ? '#F2D180' : 'rgba(159,232,224,.25)';
+    ctx.lineWidth = sel ? 1.8 : 1;
+    ctx.stroke();
+    // 이름표
+    var lr = (R + rIn) / 2 + 1;
+    var lx = cx + Math.cos(am) * lr, ly = cy + Math.sin(am) * lr;
+    ctx.save();
+    ctx.translate(lx, ly);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '700 ' + Math.max(10.5, Math.round(w * 0.034)) + 'px Pretendard, sans-serif';
+    ctx.fillStyle = sel ? '#1A1406' : col;
+    ctx.fillText(tm.ko, 0, 0.5);
+    ctx.restore();
+  }
+  // 사계절 띠 (가장 바깥)
+  [['봄', 2], ['여름', 8], ['가을', 14], ['겨울', 20]].forEach(function(it){
+    var s0 = start + (it[1] / 24) * Math.PI * 2;
+    var s1 = start + ((it[1] + 6) / 24) * Math.PI * 2;
+    ctx.strokeStyle = SEASON_COL[it[0]]; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx, cy, R + 4.5, s0 + 0.035, s1 - 0.035); ctx.stroke();
+  });
+  // 오늘 표시 점
+  var todayIdx = termIndexToday();
+  var at = termAngle(todayIdx);
+  ctx.fillStyle = '#F2D180';
+  ctx.beginPath(); ctx.arc(cx + Math.cos(at) * (R + 10.5), cy + Math.sin(at) * (R + 10.5), 3.2, 0, 6.283); ctx.fill();
+  // 안쪽 글자판
+  var cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, rC);
+  cg.addColorStop(0, 'rgba(62,122,214,.34)'); cg.addColorStop(1, 'rgba(10,24,56,.55)');
+  ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, rC, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = 'rgba(242,209,128,.45)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(cx, cy, rC, 0, 6.283); ctx.stroke();
+  var cur = TERMS[termSel];
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#F2D180'; ctx.font = '800 ' + Math.max(22, Math.round(w * 0.088)) + 'px Hahmlet, serif';
+  ctx.fillText(cur.ko, cx, cy - w * 0.040);
+  ctx.fillStyle = '#9FE8E0'; ctx.font = '700 ' + Math.max(11, Math.round(w * 0.040)) + 'px Pretendard, sans-serif';
+  ctx.fillText(cur.han + ' · ' + cur.season, cx, cy + w * 0.028);
+  ctx.fillStyle = '#C3D6F2'; ctx.font = '600 ' + Math.max(10, Math.round(w * 0.032)) + 'px Pretendard, sans-serif';
+  ctx.fillText(cur.md[0] + '월 ' + cur.md[1] + '일경', cx, cy + w * 0.076);
+}
+function paintTerm(){
+  var cur = TERMS[termSel];
+  $('tdName').textContent = cur.ko + ' ' + cur.han;
+  $('tdWhen').textContent = cur.md[0] + '월 ' + cur.md[1] + '일경 · ' + cur.season;
+  $('tdDesc').textContent = cur.why;
+  document.querySelectorAll('#termChips button').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-term') === String(termSel) ? 'true' : 'false');
+  });
+  ringDraw();
+}
+(function buildChips(){
+  var wrap = $('termChips');
+  TERMS.forEach(function(tm, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = tm.ko; b.setAttribute('data-term', String(i));
+    b.setAttribute('aria-pressed', i === termSel ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      termSel = i; paintTerm();
+      toast('🌾 ' + tm.ko + ' ' + tm.han);
+    });
+    wrap.appendChild(b);
+  });
+})();
+ringCv.addEventListener('click', function(ev){
+  var r = ringCv.getBoundingClientRect();
+  var x = (ev.clientX - r.left) - ringW / 2, y = (ev.clientY - r.top) - ringH / 2;
+  var ang = Math.atan2(y, x);
+  var rel = ((ang - RING_START) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+  var idx = Math.floor(rel / (Math.PI * 2) * 24) % 24;
+  termSel = idx; paintTerm();
+});
+paintTerm();
+
+/* =====================================================================
+   8. 약속 실천 체크리스트 (항목별 개별 localStorage 키)
+   ===================================================================== */
+var pledgeBtns = Array.prototype.slice.call(document.querySelectorAll('.pl-item'));
+var totalPledge = pledgeBtns.length;
+function paintPledge(){
+  var done = 0;
+  pledgeBtns.forEach(function(b){
+    if(b.getAttribute('aria-pressed') === 'true') done++;
+  });
+  $('pledgeCount').textContent = done + ' / ' + totalPledge;
+  var pct = Math.round(done / totalPledge * 100);
+  $('pbarFill').style.width = pct + '%';
+  $('pbar').setAttribute('aria-valuenow', String(done));
+  $('pbar').setAttribute('aria-valuemax', String(totalPledge));
+  $('pbarTxt').textContent = done === 0 ? '오늘의 실천 0' : (done === totalPledge ? '오늘의 약속 모두 지켰어요!' : '오늘의 실천 ' + done);
+  $('pbarPct').textContent = pct + '%';
+}
+pledgeBtns.forEach(function(b){
+  var id = b.getAttribute('data-pledge');
+  var key = K.pledge + id;
+  if(lsGet(key) === '1') b.setAttribute('aria-pressed', 'true');
+  b.addEventListener('click', function(){
+    var next = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', next ? 'true' : 'false');
+    if(next) lsSet(key, '1'); else lsDel(key);
+    paintPledge();
+    if(next){
+      var all = pledgeBtns.every(function(x){ return x.getAttribute('aria-pressed') === 'true'; });
+      toast(all ? '🌟 오늘의 아홉 약속을 모두 지켰어요!' : '✓ 약속 하나를 지켰어요');
+    }
+  });
+});
+$('pledgeReset').addEventListener('click', function(){
+  var had = pledgeBtns.some(function(b){ return b.getAttribute('aria-pressed') === 'true'; });
+  if(!had){ toast('오늘 지운 약속이 아직 없어요'); return; }
+  pledgeBtns.forEach(function(b){
+    b.setAttribute('aria-pressed', 'false');
+    lsDel(K.pledge + b.getAttribute('data-pledge'));
+  });
+  paintPledge();
+  toast('🌬️ 오늘의 약속을 새로 시작합니다');
+});
+paintPledge();
+
+/* =====================================================================
+   9. 애니메이션 루프 · 리사이즈 · 시작
+   ===================================================================== */
+var lastTs = 0;
+function frame(ts){
+  var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+  lastTs = ts;
+
+  if(currentTab === 'home'){
+    // 빨리 움직이는 유성/바람이 있어야 하니 매 프레임 그리되, 정지 화면 없음
+    drawHero(ts);
+    heroDirty = false;
+  }
+  if(currentTab === 'sky'){
+    if(arrayIndexOfTab('sky') >= 0){
+      if(skyTarget !== null){
+        var diff = skyTarget - skyRot;
+        if(Math.abs(diff) < 0.01){ skyRot = skyTarget; skyTarget = null; }
+        else { skyRot += diff * Math.min(1, dt * 4.5); }
+        skyDirty = true;
+      } else if(!skyDragging && Math.abs(skyVel) > 0.01){
+        skyRot += skyVel * dt;
+        skyVel *= Math.pow(0.94, dt * 60);
+        skyDirty = true;
+      }
+      if(skyDirty){ drawSky(ts); skyDirty = skyDragging || skyTarget !== null || Math.abs(skyVel) > 0.01 || twinkle || true; }
+      // 항상 그리고 싶지는 않으니: 반짝임이 켜져 있거나 드래그/관성일 때만 매 프레임 갱신
+      if(!(twinkle || skyDragging || skyTarget !== null || Math.abs(skyVel) > 0.01)){
+        skyDirty = false;
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+function arrayIndexOfTab(t){ return TABS.indexOf(t); }
+
+var lastAnn = [];
+function onResize(){
+  heroResize();
+  if(currentTab === 'sky'){ skyResize(); ringResize(); ringDraw(); skyDirty = true; }
+  else { skyResize(); ringResize(); }
+  heroDirty = true;
+}
+window.addEventListener('resize', function(){
+  clearTimeout(window.__hrT);
+  window.__hrT = setTimeout(onResize, 120);
+});
+window.addEventListener('orientationchange', function(){ setTimeout(onResize, 250); });
+
+/* 8괘 방위 그림 (북쪽 위 · 후천 8괘 · 동남쪽 손괘 巽 강조) */
+(function buildLuoshu(){
+  var svg = $('luoshuSvg');
+  if(!svg) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, text){
+    var e = document.createElementNS(NS, name);
+    for(var k in attrs){ if(Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]); }
+    if(text !== undefined) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  }
+  var CX = 160, CY = 160, R_OUT = 148, R_IN = 66;
+  function pt(r, deg){ var rad = deg * Math.PI / 180; return [CX + r * Math.sin(rad), CY - r * Math.cos(rad)]; }
+  var defs = document.createElementNS(NS, 'defs');
+  defs.innerHTML = '<radialGradient id="cg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#3E74C4" stop-opacity=".30"/><stop offset="100%" stop-color="#3E74C4" stop-opacity="0"/></radialGradient>';
+  svg.appendChild(defs);
+  // 밤하늘 나침반 판 (페이지 테마와 무관하게 늘 어두운 판 위에 그림)
+  el('rect', {x:2, y:2, width:316, height:316, rx:24, fill:'#0B1B42'});
+  el('circle', {cx:CX, cy:CY, r:R_OUT, fill:'url(#cg2)', stroke:'rgba(159,232,224,.40)', 'stroke-width':1.5});
+  el('circle', {cx:CX, cy:CY, r:R_IN, fill:'rgba(10,24,56,.55)', stroke:'rgba(242,209,128,.45)', 'stroke-width':1.3});
+  // 동남쪽(손괘) 강조 부채꼴: 북 기준 112.5°~157.5°
+  var p1 = pt(R_IN, 112.5), p2 = pt(R_OUT, 112.5), p3 = pt(R_OUT, 157.5), p4 = pt(R_IN, 157.5);
+  el('path', {d:'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' L' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' A' + R_OUT + ' ' + R_OUT + ' 0 0 1 ' + p3[0].toFixed(1) + ' ' + p3[1].toFixed(1) + ' L' + p4[0].toFixed(1) + ' ' + p4[1].toFixed(1) + ' A' + R_IN + ' ' + R_IN + ' 0 0 0 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' Z', fill:'rgba(242,209,128,.18)', stroke:'rgba(242,209,128,.92)', 'stroke-width':1.6});
+  // 칸 구분선
+  for(var d = 0; d < 8; d++){
+    var qa = 22.5 + d * 45;
+    var q1 = pt(R_IN, qa), q2 = pt(R_OUT, qa);
+    el('line', {x1:q1[0].toFixed(1), y1:q1[1].toFixed(1), x2:q2[0].toFixed(1), y2:q2[1].toFixed(1), stroke:'rgba(159,232,224,.18)', 'stroke-width':1});
+  }
+  // 팔괘 8방위: 북쪽 위, 시계방향. lines: 아래효→위효 (1=양 —, 0=음 --)
+  var BAGUA = [
+    {deg:0,   han:'坎', word:'북 · 물',   lines:[0,1,0]},
+    {deg:45,  han:'艮', word:'북동 · 산', lines:[0,0,1]},
+    {deg:90,  han:'震', word:'동 · 우레', lines:[1,0,0]},
+    {deg:135, han:'巽', word:'동남 · 바람', lines:[0,1,1], hot:true},
+    {deg:180, han:'離', word:'남 · 불',   lines:[1,0,1]},
+    {deg:225, han:'坤', word:'남서 · 땅', lines:[0,0,0]},
+    {deg:270, han:'兌', word:'서 · 못',   lines:[1,1,0]},
+    {deg:315, han:'乾', word:'북서 · 하늘', lines:[1,1,1]}
+  ];
+  var R_T = 107;
+  BAGUA.forEach(function(g){
+    var c = pt(R_T, g.deg), gx = c[0], gy = c[1];
+    var col = g.hot ? '#F2D180' : '#EAF3FF';
+    var lineCol = g.hot ? '#F2D180' : '#9FE8E0';
+    el('text', {x:gx.toFixed(1), y:(gy - 25).toFixed(1), 'text-anchor':'middle', 'font-family':'Hahmlet, serif', 'font-size': g.hot ? 17 : 15, 'font-weight':800, fill:col}, g.han);
+    for(var li = 0; li < 3; li++){
+      var yy = gy + (2 - li) * 6.6 - 1;
+      if(g.lines[li] === 1){
+        el('rect', {x:(gx - 13).toFixed(1), y:(yy - 2).toFixed(1), width:26, height:4, rx:2, fill:lineCol});
+      } else {
+        el('rect', {x:(gx - 13).toFixed(1), y:(yy - 2).toFixed(1), width:10, height:4, rx:2, fill:lineCol});
+        el('rect', {x:(gx + 3).toFixed(1), y:(yy - 2).toFixed(1), width:10, height:4, rx:2, fill:lineCol});
+      }
+    }
+    el('text', {x:gx.toFixed(1), y:(gy + 27).toFixed(1), 'text-anchor':'middle', 'font-family':'Pretendard, sans-serif', 'font-size': g.hot ? 11.6 : 11, 'font-weight': g.hot ? 700 : 600, fill: g.hot ? '#F2D180' : '#C3D6F2'}, g.word);
+  });
+  el('text', {x:CX, y:CY - 10, 'text-anchor':'middle', 'font-family':'Hahmlet, serif', 'font-size':15, 'font-weight':800, fill:'#F2D180'}, '동남');
+  el('text', {x:CX, y:CY + 8, 'text-anchor':'middle', 'font-family':'Pretendard, sans-serif', 'font-size':10.5, fill:'#C3D6F2'}, '바람이 머문 자리');
+  el('text', {x:CX, y:CY + 26, 'text-anchor':'middle', 'font-family':'Pretendard, sans-serif', 'font-size':11, 'font-weight':700, fill:'#9FE8E0'}, '손괘 옥경대');
+  el('path', {d:'M' + CX + ' 2 L' + (CX - 5) + ' 10 L' + (CX + 5) + ' 10 Z', fill:'#9FE8E0'});
+  el('text', {x:CX + 18, y:10, 'text-anchor':'start', 'font-family':'Pretendard, sans-serif', 'font-size':11, 'font-weight':700, fill:'#9FE8E0'}, '북');
+})();
+
+heroResize();
+skyResize();
+ringResize();
+ringDraw();
+paintSeason();
+skyResetAngle(skySeason, true);
+drawSky(0);
+drawHero(0);
+
+// 시작 탭 복원 (세션)
+var startTab = ssGet('highteacher.tab');
+if(startTab && TABS.indexOf(startTab) >= 0 && startTab !== 'home'){
+  setTab(startTab, {silent: true, scroll: false});
+} else {
+  setTab('home', {silent: true, scroll: false});
+}
+
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#07101F">
 <meta name="theme-color" content="#ECF2EF" media="(prefers-color-scheme: light)">
 <title>ESS 포털 · 우주 8괘 디지털 도량</title>
-<meta name="description" content="옥경대 · 감괘 옥경대 · 사팔나비 서접도 위상 Lab · 서접도 마방진 퍼즐 · ESS 공부방 · 야매사주 — 여섯 전각이 한 문으로 열리는 정적 웹 포털">
+<meta name="description" content="옥경대 · 감괘 옥경대 · 하이티처의 옥경대 · 사팔나비 서접도 위상 Lab · 서접도 마방진 퍼즐 · ESS 공부방 · 야매사주 — 일곱 전각이 한 문으로 열리는 정적 웹 포털">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ESS 포털 · 우주 8괘 디지털 도량">
-<meta property="og:description" content="옥경대 · 감괘 옥경대 · 사팔나비 서접도 위상 Lab · 서접도 마방진 퍼즐 · ESS 공부방 · 야매사주 — 여섯 전각이 한 문으로 열리는 정적 웹 포털">
+<meta property="og:description" content="옥경대 · 감괘 옥경대 · 하이티처의 옥경대 · 사팔나비 서접도 위상 Lab · 서접도 마방진 퍼즐 · ESS 공부방 · 야매사주 — 일곱 전각이 한 문으로 열리는 정적 웹 포털">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://ess729.github.io/okgyeongdae/okgyeongdae-jin.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1A33'/%3E%3Crect x='10' y='12' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='35' y='12' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='10' y='26' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='35' y='26' width='19' height='8' rx='2.5' fill='%23F2D180'/%3E%3Crect x='10' y='40' width='44' height='8' rx='2.5' fill='%23F2D180'/%3E%3C/svg%3E">
@@ -44,6 +44,10 @@
   --shadow: 0 16px 40px rgba(0,0,0,.42);
   --seal-bg: rgba(242,209,128,.07);
   --on-gold: #1A1406;
+  --son-teal: #9FE8E0;
+  --son-line: rgba(102,207,210,.36);
+  --son-glow: rgba(102,207,210,.20);
+  --son-deep: rgba(56,116,214,.16);
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
@@ -66,6 +70,10 @@
     --shadow: 0 12px 30px rgba(20,35,56,.10);
     --seal-bg: rgba(255,255,255,.66);
     --on-gold: #FFFFFF;
+    --son-teal: #0E6B73;
+    --son-line: rgba(14,107,115,.34);
+    --son-glow: rgba(64,196,214,.18);
+    --son-deep: rgba(88,170,230,.14);
   }
 }
 html[data-theme="light"]{
@@ -88,6 +96,10 @@ html[data-theme="light"]{
   --shadow: 0 12px 30px rgba(20,35,56,.10);
   --seal-bg: rgba(255,255,255,.66);
   --on-gold: #FFFFFF;
+  --son-teal: #0E6B73;
+  --son-line: rgba(14,107,115,.34);
+  --son-glow: rgba(64,196,214,.18);
+  --son-deep: rgba(88,170,230,.14);
 }
 
 *{box-sizing:border-box}
@@ -188,7 +200,7 @@ button{font-family:inherit}
   .lead{font-size:16px; max-width:32em}
 }
 
-/* ---------- 여섯 전각 ---------- */
+/* ---------- 일곱 전각 ---------- */
 .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin:30px 4px 12px; flex-wrap:wrap}
 .section-head h2{
   margin:0; display:flex; align-items:center; gap:9px; font-family:var(--serif); font-weight:800;
@@ -220,6 +232,17 @@ button{font-family:inherit}
   color:var(--gold); letter-spacing:.02em;
 }
 .hall-go .arr{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1px solid var(--gold-line); font-size:12px; line-height:1}
+
+/* ---------- 하이티처의 옥경대 — 청옥(巽 ☴) 톤 ---------- */
+.hall.son{border-color:var(--son-line)}
+.hall.son::after{
+  background:radial-gradient(300px 170px at 100% 0%, var(--son-glow), transparent 72%),
+             radial-gradient(260px 150px at 0% 100%, var(--son-deep), transparent 75%);
+}
+.hall.son:hover{border-color:var(--son-teal)}
+.hall.son .hall-label,.hall.son .hall-go{color:var(--son-teal)}
+.hall.son .hall-go .arr{border-color:var(--son-line)}
+@media (min-width:700px){ .hall.son{grid-column:1 / -1} }
 
 /* ---------- 꼬리말 ---------- */
 .foot{margin-top:34px; padding:24px 16px 10px; text-align:center; border-top:1px solid var(--line)}
@@ -284,7 +307,7 @@ button{font-family:inherit}
     <div class="hero-copy">
       <p class="eyebrow">ESS · 玉京臺 · 宇宙八卦</p>
       <h1 id="heroTitle" data-ko="우주 8괘 디지털 도량" data-en="Cosmic Eight-Trigram Digital Sanctuary">우주 8괘 디지털 도량</h1>
-      <p class="lead" data-ko="여섯 전각이 한 문으로 열린다 — 피클을 거치지 않고, 누르는 순간 바로 오가는 정적 웹 포털." data-en="Six halls open through one gate — a static web portal that moves the instant you tap, with no app in between.">여섯 전각이 한 문으로 열린다 — 피클을 거치지 않고, 누르는 순간 바로 오가는 정적 웹 포털.</p>
+      <p class="lead" data-ko="일곱 전각이 한 문으로 열린다 — 피클을 거치지 않고, 누르는 순간 바로 오가는 정적 웹 포털." data-en="Seven halls open through one gate — a static web portal that moves the instant you tap, with no app in between.">일곱 전각이 한 문으로 열린다 — 피클을 거치지 않고, 누르는 순간 바로 오가는 정적 웹 포털.</p>
       <ul class="hero-chips" aria-label="특징">
         <li><span aria-hidden="true">⚡</span><span data-ko="0.1초 직통" data-en="Instant load">0.1초 직통</span></li>
         <li><span aria-hidden="true">🔗</span><span data-ko="피클 거치지 않음" data-en="No app hop">피클 거치지 않음</span></li>
@@ -292,15 +315,15 @@ button{font-family:inherit}
       </ul>
       <div class="hero-cta">
         <a class="btn gold" href="/okgyeongdae/"><span aria-hidden="true">🏛️</span><span data-ko="옥경대 들어가기" data-en="Enter Okgyeongdae">옥경대 들어가기</span></a>
-        <a class="btn ghost" href="#halls"><span aria-hidden="true">🏮</span><span data-ko="여섯 전각" data-en="Six Halls">여섯 전각</span></a>
+        <a class="btn ghost" href="#halls"><span aria-hidden="true">🏮</span><span data-ko="일곱 전각" data-en="Seven Halls">일곱 전각</span></a>
       </div>
     </div>
   </section>
 
-  <!-- ================= 여섯 전각 ================= -->
+  <!-- ================= 일곱 전각 ================= -->
   <section id="halls" aria-labelledby="hallsTitle">
     <div class="section-head">
-      <h2 id="hallsTitle"><span class="lant" aria-hidden="true">🏮</span><span data-ko="여섯 전각" data-en="Six Halls">여섯 전각</span></h2>
+      <h2 id="hallsTitle"><span class="lant" aria-hidden="true">🏮</span><span data-ko="일곱 전각" data-en="Seven Halls">일곱 전각</span></h2>
       <p class="section-sub" data-ko="전각을 누르면 같은 창에서 즉시 열립니다." data-en="Tap a hall to open it instantly in the same tab.">전각을 누르면 같은 창에서 즉시 열립니다.</p>
     </div>
 
@@ -322,6 +345,16 @@ button{font-family:inherit}
         </span>
         <span class="hall-name" data-ko="감괘 옥경대 · 디지털 산사" data-en="Gam (坎 ☵) Digital Sanctuary">감괘 옥경대 · 디지털 산사</span>
         <span class="hall-desc" data-ko="감괘(坎 ☵) 바다의 시선으로 올려다본 옥경대 — 밤바다 산문 · 열린 명상 전당 · 향/연등 · 《천보진경》 13장 · 팔성 8인 명상가 화보" data-en="Okgyeongdae seen through the eyes of water (坎 ☵) — moonlit sea gate, open meditation hall, incense and lanterns, Cheonbojingyeong 13 chapters and eight meditator portraits">감괘(坎 ☵) 바다의 시선으로 올려다본 옥경대 — 밤바다 산문 · 열린 명상 전당 · 향/연등 · 《천보진경》 13장 · 팔성 8인 명상가 화보</span>
+        <span class="hall-go"><span data-ko="바로 들어가기" data-en="Enter now">바로 들어가기</span><span class="arr" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="hall son" href="/son/">
+        <span class="hall-top">
+          <span class="hall-ico" aria-hidden="true">🔭</span>
+          <span class="hall-label" data-ko="천문 도서관 · 바람" data-en="Astronomy Library · Wind">천문 도서관 · 바람</span>
+        </span>
+        <span class="hall-name" data-ko="하이티처의 옥경대 · 손괘(巽 ☴)" data-en="High Teacher's Okgyeongdae · Xun (巽 ☴)">하이티처의 옥경대 · 손괘(巽 ☴)</span>
+        <span class="hall-desc" data-ko="바람 부는 천문 도서관 — 푸른 유리 돔 천문대 · 지혜 서가 16장 · 24절기와 8괘 방위 · 하이티처의 9가지 약속" data-en="A wind-swept astronomy library — glass-domed observatory, sixteen shelves of wisdom, 24 solar terms and eight-trigram directions, and High Teacher's nine promises">바람 부는 천문 도서관 — 푸른 유리 돔 천문대 · 지혜 서가 16장 · 24절기와 8괘 방위 · 하이티처의 9가지 약속</span>
         <span class="hall-go"><span data-ko="바로 들어가기" data-en="Enter now">바로 들어가기</span><span class="arr" aria-hidden="true">→</span></span>
       </a>
 
@@ -420,6 +453,7 @@ button{font-family:inherit}
       <ul class="foot-links">
         <li><a href="/okgyeongdae/" data-ko="옥경대" data-en="Okgyeongdae">옥경대</a></li>
         <li><a href="/gam/" data-ko="감괘 옥경대" data-en="Gam Sanctuary">감괘 옥경대</a></li>
+        <li><a href="/son/" data-ko="하이티처의 옥경대" data-en="High Teacher's Okgyeongdae">하이티처의 옥경대</a></li>
         <li><a href="/sapalnabi/" data-ko="사팔나비 Lab" data-en="Sapalnabi Lab">사팔나비 Lab</a></li>
         <li><a href="/puzzle/" data-ko="서접도 퍼즐" data-en="Seojeopdo Puzzle">서접도 퍼즐</a></li>
         <li><a href="/ess/" data-ko="ESS 공부방" data-en="ESS Study">ESS 공부방</a></li>
@@ -445,8 +479,8 @@ button{font-family:inherit}
     en: 'ESS Portal · Cosmic Eight-Trigram Digital Sanctuary'
   };
   var DESCS = {
-    ko: '옥경대 · 감괘 옥경대 · 사팔나비 서접도 위상 Lab · 서접도 마방진 퍼즐 · ESS 공부방 · 야매사주 — 여섯 전각이 한 문으로 열리는 정적 웹 포털',
-    en: 'Okgyeongdae, Gam Sanctuary, Sapalnabi Topology Lab, Seojeopdo Magic Square Puzzle, ESS Study and Yamae Saju — six halls opening through one static web portal'
+    ko: '옥경대 · 감괘 옥경대 · 하이티처의 옥경대 · 사팔나비 서접도 위상 Lab · 서접도 마방진 퍼즐 · ESS 공부방 · 야매사주 — 일곱 전각이 한 문으로 열리는 정적 웹 포털',
+    en: 'Okgyeongdae, Gam Sanctuary, High Teacher\'s Okgyeongdae, Sapalnabi Topology Lab, Seojeopdo Magic Square Puzzle, ESS Study and Yamae Saju — seven halls opening through one static web portal'
   };
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang-btn]'));
 
