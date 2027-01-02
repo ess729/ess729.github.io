@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2F4F7">
+<title>마산 로컬푸드 직통 · 사장님 앱 (시제품)</title>
+<style>
+  :root{
+    --bg:#F2F4F7; --card:#FFFFFF; --ink:#0F1318; --sub:#3F4854; --faint:#5F6875;
+    --line:#CBD2DA; --line-2:#E4E8ED;
+    --brand:#B83A0B; --brand-soft:#FFF1E8;
+    --primary:#14612F; --primary-ink:#FFFFFF; --primary-soft:#E6F4EB;
+    --danger:#A51D1D; --danger-soft:#FDECEC; --danger-line:#E7B4B4;
+    --warn:#7A3E00; --warn-soft:#FFF1D6; --warn-line:#E6C583;
+    --info:#1B43A8; --info-soft:#E9EEFF; --info-line:#B9C7F2;
+    --tab:#E1E6EC; --tab-on:#0F1318; --tab-on-ink:#FFFFFF;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Malgun Gothic Semilight',system-ui,sans-serif;
+    font-size:16px;line-height:1.4;word-break:keep-all;overflow-wrap:break-word;
+    -webkit-text-size-adjust:100%;}
+  button,select{font:inherit;color:inherit;}
+  button{cursor:pointer;border:0;background:none;}
+  [hidden]{display:none !important;}
+  .app{max-width:520px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom));}
+
+  /* ---------- header ---------- */
+  .head{padding:calc(10px + env(safe-area-inset-top)) 2px 10px;}
+  .head-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.02em;}
+  .brand .mark{font-size:20px;line-height:1;}
+  .brand .role{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);
+    border:1px solid #F2C7AE;border-radius:999px;padding:2px 8px;}
+  .btn-mini{min-height:48px;padding:0 14px;border-radius:12px;background:var(--card);
+    border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink);}
+  .btn-mini:active{background:var(--line-2);}
+  .store-select{width:100%;min-height:52px;margin-top:8px;padding:0 40px 0 14px;border-radius:14px;
+    border:2px solid var(--ink);background-color:var(--card);font-size:17px;font-weight:800;
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><path d='M4 7l6 6 6-6' fill='none' stroke='%230F1318' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 12px center;}
+  .store-line{margin:6px 2px 0;font-size:13px;color:var(--sub);line-height:1.35;}
+  .store-line b{color:var(--ink);}
+  .head-controls{display:flex;gap:8px;align-items:stretch;margin-top:10px;}
+  .seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--tab);border-radius:14px;padding:4px;}
+  .seg button{min-height:48px;border-radius:11px;font-size:15px;font-weight:800;color:var(--sub);}
+  .seg button[aria-pressed="true"]{background:var(--tab-on);color:var(--tab-on-ink);}
+  .seg button[aria-pressed="true"][data-status="OPEN"]{background:var(--primary);color:#fff;}
+  .seg button[aria-pressed="true"][data-status="BREAK"]{background:var(--warn);color:#fff;}
+  .seg button[aria-pressed="true"][data-status="CLOSED"]{background:#4B5563;color:#fff;}
+  .sound-btn{width:56px;min-height:56px;border-radius:14px;background:var(--card);border:2px solid var(--line);
+    font-size:22px;display:flex;align-items:center;justify-content:center;}
+  .sound-btn[aria-pressed="true"]{border-color:var(--ink);background:var(--warn-soft);}
+  .banner{margin:8px 0 0;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:700;
+    background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line);}
+
+  /* ---------- view nav / tabs ---------- */
+  .view-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 10px;background:var(--tab);border-radius:14px;padding:4px;}
+  .view-nav button{min-height:48px;border-radius:11px;font-size:16px;font-weight:800;color:var(--sub);}
+  .view-nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12);}
+  .tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+    padding:6px 0 8px;background:var(--bg);}
+  .tabs button{min-height:52px;border-radius:12px;background:var(--tab);font-size:14px;font-weight:800;color:var(--sub);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;padding:2px;}
+  .tabs button .cnt{font-size:16px;font-weight:900;color:var(--ink);}
+  .tabs button.on{background:var(--ink);color:#fff;}
+  .tabs button.on .cnt{color:#fff;}
+  .tabs button.alert{outline:2px solid var(--brand);outline-offset:-2px;}
+
+  /* ---------- order card ---------- */
+  .order-card{background:var(--card);border-radius:var(--radius);border:1px solid var(--line-2);
+    padding:12px 12px 14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,19,23,.06);}
+  .order-card.st-RECEIVED{border-left:6px solid var(--brand);}
+  .order-card.st-ACCEPTED,.order-card.st-COOKING{border-left:6px solid var(--primary);}
+  .order-card.st-READY,.order-card.st-PICKED_UP{border-left:6px solid var(--info);}
+  .order-card.st-REJECTED,.order-card.st-CANCELED{border-left:6px solid var(--danger);opacity:.94;}
+  .oc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  .oc-num{font-size:18px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;}
+  .oc-badges{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
+  .oc-sub .badge{display:inline-block;vertical-align:middle;}
+  .badge{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--line-2);color:var(--ink);white-space:nowrap;}
+  .badge.ch-takeout{background:var(--primary-soft);color:var(--primary);border:1px solid #B7DCC4;}
+  .badge.ch-delivery{background:var(--info-soft);color:var(--info);border:1px solid var(--info-line);}
+  .badge.st{background:var(--line-2);}
+  .badge.st-COMPLETED{background:var(--primary-soft);color:var(--primary);}
+  .badge.st-REJECTED,.badge.st-CANCELED{background:var(--danger-soft);color:var(--danger);}
+  .badge.st-RECEIVED{background:var(--brand-soft);color:var(--brand);}
+  .oc-sub{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--sub);}
+  .oc-items{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line-2);}
+  .oc-items li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-2);font-size:16px;}
+  .oc-items .nm{font-weight:700;}
+  .oc-items .qty{display:inline-block;min-width:28px;font-weight:900;color:var(--brand);}
+  .oc-items .opt{display:block;font-size:13px;color:var(--sub);font-weight:500;margin-top:1px;}
+  .oc-items .lp{font-weight:800;white-space:nowrap;}
+  .oc-items li.is-soldout{background:var(--warn-soft);margin:0 -6px;padding:8px 6px;border-radius:8px;border-bottom-color:var(--warn-line);}
+  .oc-total{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 2px;font-size:17px;}
+  .oc-total b{font-size:20px;font-weight:900;}
+  .oc-memo{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--info-soft);border:1px solid var(--info-line);
+    font-size:14px;font-weight:700;color:var(--info);}
+  .warn-box{margin-top:8px;padding:9px 10px;border-radius:10px;background:var(--warn-soft);border:1px solid var(--warn-line);
+    color:var(--warn);font-size:14px;font-weight:800;}
+  .state-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:800;color:var(--sub);}
+  .state-line .eta{background:var(--primary-soft);color:var(--primary);border:1px solid #B7DCC4;border-radius:999px;padding:2px 9px;font-size:13px;}
+  .state-line .elapsed{font-variant-numeric:tabular-nums;font-weight:900;color:var(--ink);}
+  .eta-row{margin-top:10px;}
+  .eta-row .lbl{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:4px;}
+  .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+  .chips button{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--card);
+    font-size:16px;font-weight:800;color:var(--ink);}
+  .chips button.on{border-color:var(--ink);background:var(--ink);color:#fff;}
+  .oc-actions{display:grid;gap:8px;margin-top:12px;}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;
+    font-size:17px;font-weight:800;padding:0 12px;}
+  .btn.big{min-height:60px;font-size:19px;font-weight:900;}
+  .btn.primary{background:var(--primary);color:var(--primary-ink);}
+  .btn.primary:active{background:#0E4A24;}
+  .btn.brand{background:var(--brand);color:#fff;}
+  .btn.info{background:var(--info);color:#fff;}
+  .btn.danger{background:var(--danger-soft);color:var(--danger);border:2px solid var(--danger-line);}
+  .btn.ghost{background:var(--card);color:var(--sub);border:2px solid var(--line);}
+  .btn:disabled{opacity:.45;}
+  .btn-row{display:grid;grid-template-columns:1fr;gap:8px;}
+  .reason-panel{margin-top:10px;padding:10px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);}
+  .reason-panel .lbl{font-size:13px;font-weight:800;color:var(--sub);margin-bottom:6px;display:block;}
+  .reason-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;}
+  .reason-chips button{min-height:50px;border-radius:12px;border:2px solid var(--danger-line);background:var(--card);
+    font-size:15px;font-weight:800;color:var(--danger);}
+  .reason-chips button.dim{border-color:var(--line);color:var(--sub);}
+  .empty{padding:28px 12px;text-align:center;color:var(--sub);font-size:15px;font-weight:600;}
+  .hist-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;}
+  .hist-summary div{background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:8px 6px;text-align:center;}
+  .hist-summary .k{font-size:12px;color:var(--sub);font-weight:700;}
+  .hist-summary .v{font-size:17px;font-weight:900;}
+
+  /* ---------- demo row (in-flow, never covers order buttons) ---------- */
+  .demo-row{display:grid;grid-template-columns:1fr 110px;gap:6px;margin:0 0 10px;}
+  .demo-row .btn{min-height:52px;border-radius:12px;}
+  #btnMockOrder{font-size:16px;box-shadow:0 2px 6px rgba(184,58,11,.22);}
+  #btnDupOrder{font-size:13px;padding:0 4px;line-height:1.15;background:var(--card);}
+
+  /* ---------- menu view ---------- */
+  .hint{margin:0 0 10px;font-size:13px;color:var(--sub);line-height:1.45;}
+  .menu-card{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line-2);
+    border-radius:14px;padding:10px 12px;margin-bottom:8px;}
+  .menu-card .mi{flex:1;min-width:0;}
+  .menu-card .mname{font-size:16px;font-weight:800;}
+  .menu-card .mprice{font-size:14px;color:var(--sub);font-weight:700;margin-top:1px;}
+  .menu-card .mopt{font-size:12px;color:var(--faint);margin-top:2px;}
+  .menu-card.is-off{background:#FAF5F5;border-color:var(--danger-line);}
+  .menu-card.is-off .mname{text-decoration:line-through;color:var(--danger);}
+  .toggle{min-width:96px;min-height:52px;border-radius:12px;font-size:15px;font-weight:900;border:2px solid var(--primary);
+    background:var(--primary-soft);color:var(--primary);}
+  .toggle.off{border-color:var(--danger);background:var(--danger);color:#fff;}
+  .so-reasons{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;}
+  .so-reasons button{min-height:40px;padding:0 10px;border-radius:999px;border:1.5px solid var(--danger-line);
+    background:var(--card);color:var(--danger);font-size:12px;font-weight:800;}
+  .so-reasons button.on{background:var(--danger);color:#fff;border-color:var(--danger);}
+
+  /* ---------- json modal ---------- */
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(15,19,24,.55);display:flex;align-items:flex-end;justify-content:center;}
+  .modal-sheet{width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;background:var(--bg);
+    border-radius:20px 20px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 8px;}
+  .modal-head b{font-size:16px;}
+  .json-filters{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;}
+  .json-filters button{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:999px;background:var(--tab);
+    font-size:13px;font-weight:800;color:var(--sub);}
+  .json-filters button.on{background:var(--ink);color:#fff;}
+  #jsonPre{flex:1;min-height:240px;margin:0;padding:12px;border-radius:12px;background:#0F1318;color:#E8ECF2;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;line-height:1.5;
+    overflow:auto;white-space:pre;-webkit-overflow-scrolling:touch;word-break:normal;overflow-wrap:normal;}
+
+  /* ---------- toast ---------- */
+  #toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    z-index:60;max-width:92vw;padding:11px 16px;border-radius:12px;background:#0F1318;color:#fff;
+    font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:center;}
+  .foot-note{margin:14px 2px 0;font-size:12px;color:var(--faint);line-height:1.5;}
+  .foot-note b{color:var(--sub);}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="head">
+    <div class="head-top">
+      <div class="brand"><span class="mark" aria-hidden="true">🍜</span>마산 로컬푸드 직통<span class="role">사장님</span></div>
+      <button type="button" class="btn-mini" id="btnJson" aria-label="공통 규격 JSON 보기">JSON</button>
+    </div>
+    <div style="display:flex;margin:0 2px;"><a href="../" aria-label="손님 앱으로 돌아가기" style="display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-size:13px;font-weight:700;color:#3F4854;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">← 손님 앱</a></div>
+    <select id="storeSelect" class="store-select" aria-label="매장 선택"></select>
+    <div class="store-line" id="storeLine"></div>
+    <div class="head-controls">
+      <div class="seg" role="group" aria-label="영업 상태">
+        <button type="button" data-status="OPEN" aria-pressed="true">영업 중</button>
+        <button type="button" data-status="BREAK" aria-pressed="false">브레이크</button>
+        <button type="button" data-status="CLOSED" aria-pressed="false">마감</button>
+      </div>
+      <button type="button" class="sound-btn" id="btnSound" aria-pressed="true" aria-label="새 주문 알림음">🔔</button>
+    </div>
+    <div class="banner" id="statusBanner" hidden></div>
+  </header>
+
+  <nav class="view-nav" aria-label="화면 전환">
+    <button type="button" id="navOrders" data-view="orders" class="on" aria-pressed="true">주문</button>
+    <button type="button" id="navMenu" data-view="menu" aria-pressed="false">메뉴 품절</button>
+  </nav>
+
+  <section id="viewOrders" aria-label="주문 처리">
+    <div id="orderTabs" class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="new">신규<span class="cnt" id="cnt-new">0</span></button>
+      <button type="button" role="tab" data-tab="cooking">조리 중<span class="cnt" id="cnt-cooking">0</span></button>
+      <button type="button" role="tab" data-tab="ready">픽업 대기<span class="cnt" id="cnt-ready">0</span></button>
+      <button type="button" role="tab" data-tab="history">완료/거절<span class="cnt" id="cnt-history">0</span></button>
+    </div>
+    <div class="demo-row">
+      <button type="button" class="btn brand" id="btnMockOrder">＋ 모의 신규 주문 받기</button>
+      <button type="button" class="btn ghost" id="btnDupOrder" disabled aria-label="같은 주문 다시 보내기 (client_order_id 중복 테스트)">중복 재전송</button>
+    </div>
+    <div id="orderList"></div>
+  </section>
+
+  <section id="viewMenu" aria-label="메뉴 품절 관리" hidden>
+    <p class="hint">메뉴를 누르면 <b>판매 중 ↔ 품절</b>이 바로 바뀝니다. 품절 메뉴가 포함된 새 주문은 접수(RECEIVED) 즉시 자동 거절(SOLD_OUT)됩니다. 메뉴와 가격은 시제품용 <b>모의 데이터(샘플)</b>입니다.</p>
+    <div id="menuList"></div>
+  </section>
+
+  <p class="foot-note"><b>시제품 안내</b> · 매장 정보는 마산 맛집 지도 미니앱 원자료(2026-12-27) 그대로, 메뉴·가격·주문·손님 표시는 전부 모의 데이터입니다. 외부 네트워크 요청 0건 · 저장은 이 기기의 localStorage에만.</p>
+</div>
+
+<div class="modal" id="jsonModal" hidden role="dialog" aria-modal="true" aria-label="공통 규격 JSON">
+  <div class="modal-sheet">
+    <div class="modal-head"><b>로컬푸드 공통 스키마 v1.1 · 실시간 JSON</b><button type="button" class="btn-mini" id="btnJsonClose">닫기</button></div>
+    <div class="json-filters" id="jsonFilters">
+      <button type="button" data-jsonfilter="all" class="on">전체</button>
+      <button type="button" data-jsonfilter="store">Store</button>
+      <button type="button" data-jsonfilter="menus">MenuItem</button>
+      <button type="button" data-jsonfilter="orders">Order</button>
+      <button type="button" data-jsonfilter="events">이벤트 로그</button>
+    </div>
+    <p class="hint" style="margin:2px 2px 8px">v1.1 order 스키마에는 version·expected_status가 없어, 두 값과 전이 이벤트 로그는 스키마 밖 <b>_meta</b>에 기록합니다.</p>
+    <pre id="jsonPre" tabindex="0"></pre>
+  </div>
+</div>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   마산 로컬푸드 직통 · 사장님(가게) 앱 시제품
+   - 로컬푸드 공통 스키마 v1.1 (2027-01-02 확정) 정합
+   - 외부 요청 없음(폰트·이미지·스크립트 전부 내장)
+   - 주문·메뉴·손님 표시는 전부 모의 데이터
+   ============================================================ */
+'use strict';
+
+var DATA = {"schema_version":"1.1","generated_at":"2027-01-02T11:05:49+09:00","default_store":"ms-008","stores":[{"id":"ms-001","name":"마산어시장 남도횟집","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 어시장8길 68","phone":"055-241-7991","hours":"월-금 18:00-20:30 / 토-일 06:00-22:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-002","name":"삼대초밥","region":"마산","district":"창동/오동동","category":"일식","address":"경남 창원시 마산합포구 합포로 11","phone":"055-246-0568","hours":"매일 11:30-22:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-003","name":"다도장어","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 수산2길 121","phone":"055-242-1144","hours":"월-토 11:30-05:00(다음 날) / 일 11:30-03:00(다음 날)","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-004","name":"해동식육식당","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 합포동4길 21","phone":"055-244-6922","hours":"월-토 11:30-21:40","closed_days":"일요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음 · 영업시간 출처 네이버 기준"},{"id":"ms-005","name":"광포복집","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 오동동10길 8","phone":"055-242-3308","hours":"매일 06:00-21:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-006","name":"24시남양돼지국밥","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산회원구 합포로 286","phone":"055-297-0103","hours":"24시간 영업","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-007","name":"창동복희집","region":"마산","district":"창동/오동동","category":"분식","address":"경남 창원시 마산합포구 동서북14길 21-1","phone":"055-244-1157","hours":"화-일 11:30-20:00","closed_days":"월요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-008","name":"오동동원조 진짜초가집","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 오동남3길 8-2","phone":"055-246-0427","hours":"매일 10:00-21:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-009","name":"하동원조돼지국밥","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 산호남로 15-1","phone":"055-244-6625","hours":"매일 09:00-21:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-010","name":"동경복집","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 복요리로 8-2","phone":"055-223-3277","hours":"화-일 06:30-14:30, 17:00-20:00","closed_days":"월요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-011","name":"전복국수","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 자산남로 26","phone":"055-245-3090","hours":"월-금 11:00-14:30, 17:00-20:00 / 토 11:00-17:00","closed_days":"일요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-012","name":"창동초가집","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 불종거리로 16","phone":"055-247-0011","hours":"월·화·목-일 11:00-21:50","closed_days":"수요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음 · 전화 끝자리 라운드 수 → 발신 확인 권장"},{"id":"ms-013","name":"고려당 본점","region":"마산","district":"창동/오동동","category":"카페/디저트","address":"경남 창원시 마산합포구 동서북10길 68","phone":"055-243-0011","hours":"매일 09:00-24:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음 · 전화 끝자리 라운드 수 → 발신 확인 권장"},{"id":"ms-014","name":"신포장어","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 수산2길 113","phone":"055-244-0007","hours":"매일 11:00-24:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음 · 전화 끝자리 라운드 수 → 발신 확인 권장"},{"id":"ms-015","name":"무학산산수정","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 완월동 118-1","phone":"055-224-5292","hours":"매일 11:00-21:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음 · 주소에 도로명 없음"},{"id":"ms-016","name":"영남냉면밀면전문","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 중앙동로 10","phone":"055-224-5101","hours":"매일 11:00-19:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-017","name":"몬스터로스터스","region":"마산","district":"월영동/댓거리","category":"카페/디저트","address":"경남 창원시 마산합포구 월영동9길 14","phone":"070-8790-8980","hours":"월-금 07:30-21:00 / 토-일 12:00-20:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-018","name":"평화식당","region":"마산","district":"월영동/댓거리","category":"한식","address":"경남 창원시 마산합포구 월영북로 17","phone":"055-247-5312","hours":"월-수 10:00-21:00 / 금-일 10:00-21:00","closed_days":"목요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-019","name":"금향","region":"마산","district":"월영동/댓거리","category":"중식","address":"경남 창원시 마산합포구 월영동북로 12","phone":"055-221-5929","hours":"월 11:00-20:20 / 수-일 11:00-20:20","closed_days":"화요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-020","name":"합성돼지국밥","region":"마산","district":"합성동","category":"한식","address":"경남 창원시 마산회원구 합성서1길 77","phone":"055-256-5142","hours":"월-토 11:00-21:00","closed_days":"일요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-021","name":"개성순대","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 가포로 686","phone":"055-222-7887","hours":"월-화 10:00-21:10 / 목-일 10:00-21:10","closed_days":"수요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-022","name":"구복제비","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 구산면 해양관광로 1661","phone":"055-222-7893","hours":"매일 10:00-21:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-023","name":"마당국수","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 진동면 진동시장길 58","phone":"055-272-0055","hours":"매일 11:00-21:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음 · 전화 끝자리 라운드 수 → 발신 확인 권장"},{"id":"ms-024","name":"메르칼므 (Mer Calme)","region":"마산","district":"기타","category":"카페/디저트","address":"경남 창원시 마산합포구 가포로 485-40","phone":null,"hours":"매일 10:30-22:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음 · 원자료 드라이브·명소 분류에서 음식·카페로 재분류"},{"id":"ms-025","name":"미더덕모꼬지맛집","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 진동면 미더덕로 343","phone":"055-272-0044","hours":"매일 11:00-20:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음 · 전화 끝자리 라운드 수 → 발신 확인 권장"},{"id":"ms-026","name":"시티베이","region":"마산","district":"기타","category":"카페/디저트","address":"경상남도 창원시 마산회원구 봉암동 660-10","phone":null,"hours":"매일 10:00-22:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음 · 주소에 도로명 없음 · 원자료 드라이브·명소 분류에서 음식·카페로 재분류"},{"id":"ms-027","name":"옛날영도집","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 가포해안길 37","phone":"055-246-9294","hours":"화-일 11:30-20:50","closed_days":"월요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-028","name":"우동한그릇","region":"마산","district":"기타","category":"일식","address":"경남 창원시 마산합포구 가포로 706","phone":"055-221-7227","hours":"월-금 11:00-14:50, 16:40-20:30 / 토-일 11:00-20:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-029","name":"우정한우촌","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 진전면 의산삼일로 13","phone":"055-271-1512","hours":"매일 08:00-18:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"},{"id":"ms-030","name":"원조반동굴구이","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 구산면 해양관광로 1512","phone":"055-222-2378","hours":null,"closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음 · 영업시간 미표기"},{"id":"ms-031","name":"이층횟집","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 진동면 미더덕로 345-1","phone":"055-271-3456","hours":"매일 11:00-19:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27","source_note":"출처: 마산 맛집·드라이브 지도 미니앱 원자료(2026-12-27 수집, 구글/네이버 기준) · 2027-01-02 감사 — 외부 지도 재조회 없음"}],"meta":{"ms-001":{"neighborhood":"남성동","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"hoetjip","pilot_rank":1,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.37km) / 전화 055-241-7991 / 영업시간 확인(휴무 표기 없음→미확인) / 구글 4.1(리뷰 4,192) / 분류 한식","google_rating":4.1,"google_review_count":4192},"ms-002":{"neighborhood":"신포동","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"sushi","pilot_rank":2,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.41km) / 전화 055-246-0568 / 영업시간 확인(휴무 표기 없음→미확인) / 구글 4.1(리뷰 630) / 분류 일식","google_rating":4.1,"google_review_count":630},"ms-003":{"neighborhood":"신포동","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"eel","pilot_rank":3,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.65km) / 전화 055-242-1144 / 영업시간 확인(휴무 표기 없음→미확인) / 구글 4.1(리뷰 214) / 심야 영업 / 분류 한식","google_rating":4.1,"google_review_count":214},"ms-004":{"neighborhood":"산호동","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"grill","pilot_rank":4,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.73km) / 전화 055-244-6922 / 영업시간 확인(휴무 일 휴무) / 구글 4.5(리뷰 103) / 분류 한식","google_rating":4.5,"google_review_count":103},"ms-005":{"neighborhood":"오동동","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"bok","pilot_rank":5,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.24km) / 전화 055-242-3308 / 영업시간 확인(휴무 표기 없음→미확인) / 구글 3.9(리뷰 727) / 분류 한식","google_rating":3.9,"google_review_count":727},"ms-006":{"neighborhood":"양덕동","zone":"Z3 합성동·양덕·봉암","mock_key":"gukbap","pilot_rank":6,"pilot_reason":"합성동·양덕·봉암 권역(2.14km) / 전화 055-297-0103 / 영업시간 확인(휴무 표기 없음→미확인) / 구글 4.3(리뷰 478) / 24시간 / 분류 한식","google_rating":4.3,"google_review_count":478},"ms-007":{"neighborhood":"창동","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"bunsik","pilot_rank":7,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.14km) / 전화 055-244-1157 / 영업시간 확인(휴무 월 휴무) / 구글 4.0(리뷰 185) / 분류 분식","google_rating":4.0,"google_review_count":185},"ms-008":{"neighborhood":"오동동","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"jjim","pilot_rank":8,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.18km) / 전화 055-246-0427 / 영업시간 확인(휴무 표기 없음→미확인) / 원자료 평점 없음 / 분류 한식","google_rating":null,"google_review_count":null},"ms-009":{"neighborhood":"산호동","zone":"Z2 산호동·자산동·중앙동·완월동","mock_key":"gukbap","pilot_rank":9,"pilot_reason":"산호동·자산동·중앙동·완월동(1.38km) / 전화 055-244-6625 / 영업시간 확인(휴무 표기 없음→미확인) / 구글 4.3(리뷰 376) / 분류 한식","google_rating":4.3,"google_review_count":376},"ms-010":{"neighborhood":"어시장(복요리거리)","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"bok","pilot_rank":10,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.27km) / 전화 055-223-3277 / 영업시간 확인(휴무 월 휴무) / 원자료 평점 없음 / 분류 한식","google_rating":null,"google_review_count":null},"ms-011":{"neighborhood":"자산동","zone":"Z2 산호동·자산동·중앙동·완월동","mock_key":"guksu","pilot_rank":11,"pilot_reason":"산호동·자산동·중앙동·완월동(1.14km) / 전화 055-245-3090 / 영업시간 확인(휴무 일 휴무) / 구글 4.4(리뷰 293) / 분류 한식","google_rating":4.4,"google_review_count":293},"ms-012":{"neighborhood":"동성동","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"jjim","pilot_rank":12,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.05km) / 전화 055-247-0011 / 영업시간 확인(휴무 수 휴무) / 원자료 평점 없음 / 분류 한식","google_rating":null,"google_review_count":null},"ms-013":{"neighborhood":"창동","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"bakery","pilot_rank":13,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.16km) / 전화 055-243-0011 / 영업시간 확인(휴무 표기 없음→미확인) / 원자료 평점 없음 / 분류 카페/디저트 / 유형 bakery","google_rating":null,"google_review_count":null},"ms-014":{"neighborhood":"어시장(수산거리)","zone":"Z1 창동·오동동·어시장 (구도심)","mock_key":"eel","pilot_rank":14,"pilot_reason":"창동·오동동·어시장 도보권(중심 0.68km) / 전화 055-244-0007 / 영업시간 확인(휴무 표기 없음→미확인) / 원자료 평점 없음 / 분류 한식","google_rating":null,"google_review_count":null},"ms-015":{"neighborhood":"완월동","zone":"Z2 산호동·자산동·중앙동·완월동","mock_key":"grill","pilot_rank":15,"pilot_reason":"산호동·자산동·중앙동·완월동(1.91km) / 전화 055-224-5292 / 영업시간 확인(휴무 표기 없음→미확인) / 구글 4.1(리뷰 184) / 분류 한식","google_rating":4.1,"google_review_count":184},"ms-016":{"neighborhood":"중앙동","zone":"Z2 산호동·자산동·중앙동·완월동","mock_key":"naengmyeon","pilot_rank":16,"pilot_reason":"산호동·자산동·중앙동·완월동(1.29km) / 전화 055-224-5101 / 영업시간 확인(휴무 표기 없음→미확인) / 구글 4.0(리뷰 315) / 분류 한식","google_rating":4.0,"google_review_count":315},"ms-017":{"neighborhood":"월영동","zone":"Z4 월영동·해운동·대내동 (서부)","mock_key":"cafe","pilot_rank":17,"pilot_reason":"월영동·해운동·대내동 (서부)(3.05km) / 전화 070-8790-8980 / 영업시간 확인(휴무 표기 없음→미확인) / 구글 4.5(리뷰 244) / 분류 카페/디저트 / 유형 cafe","google_rating":4.5,"google_review_count":244},"ms-018":{"neighborhood":"대내동","zone":"Z4 월영동·해운동·대내동 (서부)","mock_key":"jjim","pilot_rank":18,"pilot_reason":"월영동·해운동·대내동 (서부)(3.22km) / 전화 055-247-5312 / 영업시간 확인(휴무 목 휴무) / 구글 4.4(리뷰 200) / 분류 한식","google_rating":4.4,"google_review_count":200},"ms-019":{"neighborhood":"해운동","zone":"Z4 월영동·해운동·대내동 (서부)","mock_key":"chinese","pilot_rank":19,"pilot_reason":"월영동·해운동·대내동 (서부)(2.90km) / 전화 055-221-5929 / 영업시간 확인(휴무 화 휴무) / 구글 4.3(리뷰 439) / 분류 중식","google_rating":4.3,"google_review_count":439},"ms-020":{"neighborhood":"합성동","zone":"Z3 합성동·양덕·봉암","mock_key":"gukbap","pilot_rank":20,"pilot_reason":"합성동·양덕·봉암 권역(3.90km) / 전화 055-256-5142 / 영업시간 확인(휴무 일 휴무) / 원자료 평점 없음 / 분류 한식 / 합성동 원자료 유일 매장 → 대표 후보로 필수 포함","google_rating":null,"google_review_count":null},"ms-021":{"neighborhood":"덕동동","zone":"Z5 가포·덕동 (남부 해안)","mock_key":"sundae","pilot_rank":null,"pilot_reason":null,"google_rating":4.1,"google_review_count":1027},"ms-022":{"neighborhood":"구산면","zone":"Z6 구산면","mock_key":"sujebi","pilot_rank":null,"pilot_reason":null,"google_rating":4.2,"google_review_count":324},"ms-023":{"neighborhood":"진동면","zone":"Z7 진동·진전","mock_key":"guksu","pilot_rank":null,"pilot_reason":null,"google_rating":4.4,"google_review_count":198},"ms-024":{"neighborhood":"가포동","zone":"Z5 가포·덕동 (남부 해안)","mock_key":"cafe","pilot_rank":null,"pilot_reason":null,"google_rating":null,"google_review_count":null},"ms-025":{"neighborhood":"진동면","zone":"Z7 진동·진전","mock_key":"seafood","pilot_rank":null,"pilot_reason":null,"google_rating":null,"google_review_count":null},"ms-026":{"neighborhood":"봉암동","zone":"Z3 합성동·양덕·봉암","mock_key":"bakerycafe","pilot_rank":null,"pilot_reason":null,"google_rating":4.2,"google_review_count":253},"ms-027":{"neighborhood":"가포동","zone":"Z5 가포·덕동 (남부 해안)","mock_key":"eel","pilot_rank":null,"pilot_reason":null,"google_rating":4.2,"google_review_count":1250},"ms-028":{"neighborhood":"덕동동","zone":"Z5 가포·덕동 (남부 해안)","mock_key":"udon","pilot_rank":null,"pilot_reason":null,"google_rating":4.3,"google_review_count":982},"ms-029":{"neighborhood":"진전면","zone":"Z7 진동·진전","mock_key":"grill","pilot_rank":null,"pilot_reason":null,"google_rating":4.1,"google_review_count":472},"ms-030":{"neighborhood":"구산면","zone":"Z6 구산면","mock_key":"gul","pilot_rank":null,"pilot_reason":null,"google_rating":4.1,"google_review_count":631},"ms-031":{"neighborhood":"진동면","zone":"Z7 진동·진전","mock_key":"hoetjip","pilot_rank":null,"pilot_reason":null,"google_rating":4.2,"google_review_count":359}},"menu_templates":{"hoetjip":[["모둠회 (샘플)",35000,[["중",0],["대",15000]]],["회덮밥 (샘플)",12000,[["덜 맵게",0]]],["매운탕 (샘플)",15000,[]]],"sushi":[["초밥 10P (샘플)",15000,[]],["활어초밥 (샘플)",18000,[]],["미소국 (샘플)",2000,[]]],"eel":[["장어구이 1인 (샘플)",22000,[["곱빼기",6000]]],["장어덮밥 (샘플)",13000,[]],["공기밥 (샘플)",1000,[]]],"grill":[["숯불구이 1인 (샘플)",15000,[["곱빼기",5000]]],["수육 (샘플)",18000,[]],["된장찌개 (샘플)",3000,[]]],"bok":[["복국 (샘플)",16000,[["특(곱배기)",5000]]],["복요리 코스 (샘플)",45000,[]],["공기밥 (샘플)",1000,[]]],"gukbap":[["돼지국밥 (샘플)",10000,[["특(고기 추가)",3000]]],["수육 (샘플)",18000,[["소(1인)",0],["대(2인)",12000]]],["사이다 (샘플)",2000,[]]],"bunsik":[["떡볶이 (샘플)",5000,[["치즈 추가",2000]]],["김밥 (샘플)",4000,[]],["라면 (샘플)",5000,[]]],"jjim":[["아귀찜 1인 (샘플)",15000,[["곱빼기",3000],["덜 맵게",0]]],["아귀찜 2인 (샘플)",38000,[["덜 맵게",0]]],["볶음밥 (샘플)",3000,[]]],"guksu":[["국수 (샘플)",8000,[["곱빼기",1000]]],["비빔국수 (샘플)",9000,[]],["만두 (샘플)",6000,[]]],"bakery":[["밀크쉐이크 (샘플)",5500,[["바닐라",0],["딸기",500]]],["단팥빵 (샘플)",2500,[]],["소보로 (샘플)",2800,[]]],"naengmyeon":[["냉면 (샘플)",9000,[["곱빼기",1000]]],["밀면 (샘플)",9000,[]],["만두 (샘플)",6000,[]]],"cafe":[["아메리카노 (샘플)",4500,[["ICE",0],["HOT",0],["샷 추가",500]]],["카페라떼 (샘플)",5000,[["ICE",0],["HOT",0]]],["크루아상 (샘플)",4000,[]]],"chinese":[["짜장면 (샘플)",7000,[["곱빼기",1000]]],["짬뽕 (샘플)",9000,[["곱빼기",1000],["덜 맵게",0]]],["탕수육 (샘플)",18000,[["소",0],["중",8000]]]],"sundae":[["순대국 (샘플)",10000,[["특",3000]]],["토종순대 (샘플)",12000,[]],["공기밥 (샘플)",1000,[]]],"sujebi":[["수제비 (샘플)",9000,[["곱빼기",1000]]],["감자전 (샘플)",12000,[]],["막걸리 (샘플)",4000,[]]],"seafood":[["미더덕찜 (샘플)",25000,[]],["해물 한상 (샘플)",30000,[["2인",30000]]],["공기밥 (샘플)",1000,[]]],"bakerycafe":[["아메리카노 (샘플)",5000,[["ICE",0],["HOT",0]]],["크루아상 (샘플)",4500,[]],["케이크 (샘플)",7000,[["조각",0]]]],"udon":[["우동 (샘플)",8000,[["곱빼기",1000]]],["돈까스 (샘플)",11000,[["치즈",2000]]],["공기밥 (샘플)",1000,[]]],"gul":[["굴구이 (샘플)",20000,[]],["장어구이 (샘플)",22000,[]],["공기밥 (샘플)",1000,[]]],"generic":[["대표 메뉴 (샘플)",10000,[]],["음료 (샘플)",2000,[]]]}};
+
+var SCHEMA_VERSION = '1.1';
+var STORAGE_KEY = 'masan-food-store:v1.1';
+var ETA_CHOICES = [10, 15, 20, 30];
+var DEFAULT_ETA = 15;
+
+var STATE_MACHINE = {
+  states: ['RECEIVED', 'ACCEPTED', 'REJECTED', 'COOKING', 'READY', 'PICKED_UP', 'COMPLETED', 'CANCELED'],
+  allowed_transitions: {
+    RECEIVED: ['ACCEPTED', 'REJECTED', 'CANCELED'],
+    ACCEPTED: ['COOKING', 'CANCELED'],
+    COOKING: ['READY', 'CANCELED'],
+    READY: ['PICKED_UP', 'COMPLETED', 'CANCELED'],
+    PICKED_UP: ['COMPLETED'],
+    REJECTED: [], COMPLETED: [], CANCELED: []
+  },
+  rules: [
+    '종료 상태(REJECTED, COMPLETED, CANCELED)에서는 재전이 불가',
+    'client_order_id 중복 시 새 주문 생성 대신 기존 주문 반환(중복 클릭 방지)',
+    '품절(available=false) 메뉴가 포함된 주문은 RECEIVED 진입 시 즉시 REJECTED(사유: SOLD_OUT)',
+    'takeout 주문은 READY -> COMPLETED 직행 허용, delivery 주문은 READY -> PICKED_UP -> COMPLETED 필수',
+    '모든 상태 전이는 updated_at 및 이전/다음 상태를 이벤트 로그에 기록'
+  ]
+};
+var TERMINAL = ['REJECTED', 'COMPLETED', 'CANCELED'];
+var STATUS_KO = {
+  RECEIVED: '신규 접수', ACCEPTED: '수락됨', REJECTED: '거절됨', COOKING: '조리 중',
+  READY: '픽업 대기', PICKED_UP: '배달 중', COMPLETED: '완료', CANCELED: '취소됨'
+};
+var CHANNEL_KO = { takeout: '포장', delivery: '배달' };
+var PAY_KO = { ON_SITE: '현장결제', BANK_TRANSFER: '계좌이체', NUBIJEON: '누비전', PG_LATER: '후불결제' };
+var PAY_METHODS = ['ON_SITE', 'BANK_TRANSFER', 'NUBIJEON', 'PG_LATER'];
+var REASON_KO = {
+  SOLD_OUT: '품절', OUT_OF_INGREDIENT: '재료 소진', TOO_BUSY: '주문 폭주',
+  CLOSING_SOON: '마감 임박', CUSTOMER_REQUEST: '고객 요청 취소'
+};
+var REJECT_REASONS = ['OUT_OF_INGREDIENT', 'TOO_BUSY', 'CLOSING_SOON', 'SOLD_OUT'];
+var CANCEL_REASONS = ['CUSTOMER_REQUEST', 'OUT_OF_INGREDIENT', 'TOO_BUSY', 'CLOSING_SOON', 'SOLD_OUT'];
+var BIZ_KO = { OPEN: '영업 중', BREAK: '브레이크', CLOSED: '마감' };
+var DEMO_MEMOS = ['덜 맵게 해주세요', '수저·젓가락 챙겨주세요', '양념 따로 주세요', ''];
+
+/* ---------- small utils ---------- */
+function pad(n, w){ n = String(n); while (n.length < w) n = '0' + n; return n; }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function won(n){ return Number(n).toLocaleString('ko-KR') + '원'; }
+function nowKST(){ return new Date(Date.now() + 9 * 3600 * 1000); }
+function nowIsoKST(){ return nowKST().toISOString().slice(0, 19) + '+09:00'; }
+function todayKST(){ return nowKST().toISOString().slice(0, 10).replace(/-/g, ''); }
+function hhmm(iso){ return iso && iso.length >= 16 ? iso.slice(11, 16) : ''; }
+
+/* ---------- store / menu lookup ---------- */
+var STORE_BY_ID = {};
+DATA.stores.forEach(function(s){ STORE_BY_ID[s.id] = s; });
+var PILOT_IDS = DATA.stores.filter(function(s){ return s.pilot_candidate; }).map(function(s){ return s.id; });
+
+function buildMenus(storeId){
+  var meta = DATA.meta[storeId] || {};
+  var tpl = DATA.menu_templates[meta.mock_key] || DATA.menu_templates.generic;
+  return tpl.map(function(row, i){
+    return {
+      id: storeId + '-m' + pad(i + 1, 2),
+      store_id: storeId,
+      name: row[0],
+      price_krw: row[1],
+      available: true,
+      sold_out_reason: null,
+      options: (row[2] || []).map(function(o){ return { name: o[0], delta_krw: o[1] }; })
+    };
+  });
+}
+
+/* ---------- state (localStorage) ---------- */
+var DB = null;
+var UI = { view: 'orders', orderTab: 'new', etaSel: {}, panel: null, jsonOpen: false, jsonFilter: 'all' };
+
+function freshDB(){
+  return {
+    v: 1, storeId: DATA.default_store, businessStatus: 'OPEN', soundOn: true,
+    customerSeq: 101, orderSeq: 1, eventSeq: 0, lastClientOrderId: null,
+    stores: {}
+  };
+}
+function loadDB(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var d = JSON.parse(raw);
+      if (d && d.v === 1 && d.stores && STORE_BY_ID[d.storeId]) return d;
+    }
+  } catch (e) {}
+  return null;
+}
+function saveDB(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); } catch (e) {}
+}
+function ensureStore(storeId){
+  if (!DB.stores[storeId]) DB.stores[storeId] = { menus: buildMenus(storeId), orders: [], meta: {} };
+  if (!DB.stores[storeId].meta) DB.stores[storeId].meta = {};
+  return DB.stores[storeId];
+}
+function curStore(){ return ensureStore(DB.storeId); }
+
+/* ---------- state machine ---------- */
+function allowedNext(order){
+  var base = STATE_MACHINE.allowed_transitions[order.status] || [];
+  if (order.status === 'READY') {
+    return order.channel === 'delivery' ? ['PICKED_UP', 'CANCELED'] : ['COMPLETED', 'CANCELED'];
+  }
+  return base.slice();
+}
+
+function createOrder(input, opts){
+  opts = opts || {};
+  var storeId = input.store_id;
+  var st = ensureStore(storeId);
+  var dup = null;
+  st.orders.forEach(function(o){ if (o.client_order_id === input.client_order_id) dup = o; });
+  if (dup) return { ok: true, duplicate: true, order: dup, events: [] };
+
+  var items = [];
+  for (var i = 0; i < input.items.length; i++) {
+    var it = input.items[i];
+    var menu = null;
+    st.menus.forEach(function(m){ if (m.id === it.menu_id) menu = m; });
+    if (!menu) return { ok: false, error: 'MENU_NOT_FOUND', menu_id: it.menu_id };
+    var sel = (it.selected_options || []).map(function(o){
+      var mo = null;
+      (menu.options || []).forEach(function(x){ if (x.name === o.name) mo = x; });
+      return { name: o.name, delta_krw: mo ? mo.delta_krw : 0 };
+    });
+    items.push({ menu_id: menu.id, name: menu.name, qty: it.qty, unit_price_krw: menu.price_krw, selected_options: sel });
+  }
+  var total = 0;
+  items.forEach(function(it){
+    var d = 0; it.selected_options.forEach(function(o){ d += o.delta_krw; });
+    total += (it.unit_price_krw + d) * it.qty;
+  });
+  var at = nowIsoKST();
+  var seq = DB.orderSeq++;
+  var order = {
+    order_id: 'ord-' + todayKST() + '-' + pad(seq, 4),
+    client_order_id: input.client_order_id,
+    store_id: storeId,
+    channel: input.channel === 'delivery' ? 'delivery' : 'takeout',
+    status: 'RECEIVED',
+    items: items,
+    total_krw: total,
+    payment_method: PAY_METHODS.indexOf(input.payment_method) >= 0 ? input.payment_method : 'ON_SITE',
+    pickup_eta_min: null,
+    customer_memo: input.customer_memo || '',
+    created_at: at,
+    updated_at: at,
+    cancel_reason: null
+  };
+  st.orders.push(order);
+  var meta = { version: 1, customer_label: opts.customerLabel || ('손님 #' + (DB.customerSeq++)), log: [] };
+  st.meta[order.order_id] = meta;
+  var ev = {
+    seq: ++DB.eventSeq, store_id: storeId, order_id: order.order_id, client_order_id: order.client_order_id,
+    from: null, to: 'RECEIVED', at: at, expected_status: null, version: 1, actor: opts.actor || 'customer',
+    cancel_reason: null, pickup_eta_min: null
+  };
+  meta.log.push(ev);
+  DB.lastClientOrderId = order.client_order_id;
+
+  /* 품절 메뉴가 포함됐으면 RECEIVED 진입 즉시 REJECTED(SOLD_OUT) */
+  var soldOutNames = [];
+  items.forEach(function(it){
+    var m = null; st.menus.forEach(function(x){ if (x.id === it.menu_id) m = x; });
+    if (m && m.available === false) soldOutNames.push(it.name);
+  });
+  var result = { ok: true, duplicate: false, order: order, events: [ev], autoRejected: false, soldOutNames: soldOutNames };
+  if (soldOutNames.length) {
+    var rej = transitionOrder(storeId, order.order_id, 'REJECTED', {
+      expectedStatus: 'RECEIVED', cancelReason: 'SOLD_OUT', actor: 'system', note: '품절 메뉴 포함 자동 거절'
+    });
+    result.events.push(rej.event);
+    result.autoRejected = !!rej.ok;
+    result.order = rej.order || order;
+  }
+  saveDB();
+  return result;
+}
+
+function transitionOrder(storeId, orderId, to, opts){
+  opts = opts || {};
+  var st = DB.stores[storeId];
+  if (!st) return { ok: false, error: 'STORE_NOT_FOUND' };
+  var order = null;
+  st.orders.forEach(function(o){ if (o.order_id === orderId) order = o; });
+  if (!order) return { ok: false, error: 'ORDER_NOT_FOUND' };
+  var meta = st.meta[orderId] || (st.meta[orderId] = { version: 0, log: [] });
+  if (typeof meta.version !== 'number') meta.version = 0;
+
+  if (opts.expectedStatus !== undefined && opts.expectedStatus !== null && order.status !== opts.expectedStatus) {
+    return { ok: false, error: 'STATE_CONFLICT', current: order.status,
+      message: '이미 상태가 바뀌었어요 (현재 ' + order.status + ')' };
+  }
+  if (TERMINAL.indexOf(order.status) >= 0) {
+    return { ok: false, error: 'TERMINAL_STATE', current: order.status, message: '종료된 주문은 변경할 수 없어요' };
+  }
+  var allowed = allowedNext(order);
+  if (allowed.indexOf(to) < 0) {
+    return { ok: false, error: 'INVALID_TRANSITION', allowed: allowed, current: order.status,
+      message: order.status + ' → ' + to + ' 전이는 허용되지 않아요' };
+  }
+  if ((to === 'REJECTED' || to === 'CANCELED') && !opts.cancelReason) {
+    return { ok: false, error: 'CANCEL_REASON_REQUIRED', message: '거절·취소 사유가 필요해요' };
+  }
+  if (to === 'ACCEPTED' && !(Number(opts.pickupEtaMin) > 0)) {
+    return { ok: false, error: 'ETA_REQUIRED', message: '조리 예상 시간(분)이 필요해요' };
+  }
+  var from = order.status;
+  var at = nowIsoKST();
+  order.status = to;
+  order.updated_at = at;
+  if (to === 'ACCEPTED') order.pickup_eta_min = Number(opts.pickupEtaMin);
+  if (to === 'REJECTED' || to === 'CANCELED') order.cancel_reason = opts.cancelReason;
+  meta.version += 1;
+  var ev = {
+    seq: ++DB.eventSeq, store_id: storeId, order_id: orderId, client_order_id: order.client_order_id,
+    from: from, to: to, at: at,
+    expected_status: opts.expectedStatus === undefined ? null : opts.expectedStatus,
+    version: meta.version, actor: opts.actor || 'owner',
+    cancel_reason: order.cancel_reason || null, pickup_eta_min: order.pickup_eta_min || null
+  };
+  meta.log.push(ev);
+  saveDB();
+  return { ok: true, order: order, event: ev, version: meta.version };
+}
+
+function setAvailable(storeId, menuId, available, reason){
+  var st = ensureStore(storeId);
+  var m = null;
+  st.menus.forEach(function(x){ if (x.id === menuId) m = x; });
+  if (!m) return { ok: false, error: 'MENU_NOT_FOUND' };
+  m.available = !!available;
+  m.sold_out_reason = m.available ? null : (reason || '재료 소진');
+  saveDB();
+  return { ok: true, menu: m };
+}
+
+/* ---------- mock order ---------- */
+function createMockOrder(opts){
+  opts = opts || {};
+  var storeId = opts.store_id || DB.storeId;
+  var st = ensureStore(storeId);
+  if (DB.businessStatus !== 'OPEN' && !opts.force) return { ok: false, error: 'STORE_NOT_OPEN', message: BIZ_KO[DB.businessStatus] + ' 중에는 새 주문을 받지 않아요' };
+
+  var menus = st.menus;
+  if (!menus.length) return { ok: false, error: 'NO_MENU' };
+  var channel = opts.channel || (Math.random() < 0.35 ? 'delivery' : 'takeout');
+  var chosen = [];
+  if (opts.withSoldOut) {
+    menus.forEach(function(m){ if (!m.available && chosen.length === 0) chosen.push({ menu: m, qty: 1 }); });
+  }
+  var target = opts.withSoldOut ? Math.min(menus.length, 2) : (1 + Math.floor(Math.random() * 2));
+  var guard = 0;
+  while (chosen.length < target && guard++ < 40) {
+    var m = menus[Math.floor(Math.random() * menus.length)];
+    if (!opts.withSoldOut && !m.available) continue;
+    var already = false; chosen.forEach(function(c){ if (c.menu.id === m.id) already = true; });
+    if (already) continue;
+    chosen.push({ menu: m, qty: (Math.random() < 0.25 ? 2 : 1) });
+  }
+  var input = {
+    client_order_id: opts.clientOrderId || ('cli-' + storeId + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8)),
+    store_id: storeId, channel: channel,
+    payment_method: opts.paymentMethod || PAY_METHODS[Math.floor(Math.random() * PAY_METHODS.length)],
+    customer_memo: opts.customerMemo !== undefined ? opts.customerMemo : DEMO_MEMOS[Math.floor(Math.random() * DEMO_MEMOS.length)],
+    items: chosen.map(function(c){
+      var optsSel = [];
+      if ((c.menu.options || []).length && Math.random() < 0.45) optsSel.push({ name: c.menu.options[0].name });
+      return { menu_id: c.menu.id, qty: c.qty, selected_options: optsSel };
+    })
+  };
+  var res = createOrder(input, { customerLabel: opts.customerLabel });
+  if (res.ok && !res.duplicate) maybeDing(res.autoRejected ? 'warn' : 'ding');
+  renderAll();
+  return res;
+}
+
+/* ---------- sound (Web Audio, no assets) ---------- */
+var audioCtx = null;
+function beep(freq, start, dur, vol){
+  try {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+    var t0 = audioCtx.currentTime + start;
+    var osc = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.02);
+  } catch (e) {}
+}
+function maybeDing(kind){
+  if (!DB.soundOn) return;
+  if (kind === 'warn') { beep(392, 0, 0.16, 0.1); beep(294, 0.14, 0.22, 0.08); }
+  else { beep(880, 0, 0.14, 0.1); beep(1318.5, 0.11, 0.2, 0.08); }
+}
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.hidden = false;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.hidden = true; }, 2800);
+}
+
+/* ---------- rendering ---------- */
+function orderMeta(st, oid){ return st.meta[oid] || { version: 0, customer_label: '', log: [] }; }
+
+function hasSoldOutItem(st, order){
+  var names = [];
+  order.items.forEach(function(it){
+    var m = null; st.menus.forEach(function(x){ if (x.id === it.menu_id) m = x; });
+    if (m && m.available === false) names.push(it.name + (m.sold_out_reason ? '(' + m.sold_out_reason + ')' : ''));
+  });
+  return names;
+}
+
+function renderHeader(){
+  var s = STORE_BY_ID[DB.storeId];
+  var sel = document.getElementById('storeSelect');
+  if (!sel.options.length) {
+    var groups = [['창동/오동동', []], ['기타', []], ['합성동', []]];
+    PILOT_IDS.forEach(function(id){
+      var st = STORE_BY_ID[id];
+      var g = groups.filter(function(x){ return x[0] === st.district; })[0] || groups[1];
+      g[1].push(id);
+    });
+    groups.forEach(function(g){
+      if (!g[1].length) return;
+      var og = document.createElement('optgroup');
+      og.label = g[0] + ' (' + g[1].length + ')';
+      g[1].forEach(function(id){
+        var o = document.createElement('option');
+        o.value = id;
+        o.textContent = STORE_BY_ID[id].name + ' · ' + STORE_BY_ID[id].category;
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+  }
+  sel.value = DB.storeId;
+  var m = DATA.meta[DB.storeId] || {};
+  document.getElementById('storeLine').innerHTML =
+    '<b>' + esc(s.district) + '</b> · ' + esc(s.category) + ' · ☎ ' + esc(s.phone || '전화 미확인') +
+    ' · ' + esc(s.hours || '영업시간 미확인') + ' · 휴무 ' + esc(s.closed_days);
+
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-status') === DB.businessStatus ? 'true' : 'false');
+  });
+  var sb = document.getElementById('btnSound');
+  sb.setAttribute('aria-pressed', DB.soundOn ? 'true' : 'false');
+  sb.textContent = DB.soundOn ? '🔔' : '🔕';
+  sb.setAttribute('aria-label', DB.soundOn ? '새 주문 알림음 켜짐' : '새 주문 알림음 꺼짐');
+
+  var banner = document.getElementById('statusBanner');
+  if (DB.businessStatus === 'OPEN') { banner.hidden = true; banner.textContent = ''; }
+  else {
+    banner.hidden = false;
+    banner.textContent = DB.businessStatus === 'BREAK'
+      ? '브레이크 중 — 지금은 새 주문을 받지 않아요. (영업 중으로 바꾸면 다시 받습니다)'
+      : '마감했어요 — 새 주문을 받지 않아요. 기존 주문은 그대로 처리할 수 있어요.';
+  }
+  document.getElementById('btnDupOrder').disabled = !DB.lastClientOrderId;
+  document.getElementById('btnMockOrder').textContent = DB.businessStatus === 'OPEN'
+    ? '＋ 모의 신규 주문 받기' : '＋ 모의 주문 (영업 중일 때만)';
+}
+
+function tabOf(status){
+  if (status === 'RECEIVED') return 'new';
+  if (status === 'ACCEPTED' || status === 'COOKING') return 'cooking';
+  if (status === 'READY' || status === 'PICKED_UP') return 'ready';
+  return 'history';
+}
+
+function itemLine(it){
+  var d = 0; it.selected_options.forEach(function(o){ d += o.delta_krw; });
+  var opt = it.selected_options.map(function(o){ return o.name + (o.delta_krw ? ' +' + won(o.delta_krw) : ''); }).join(', ');
+  return '<li data-item-menu="' + esc(it.menu_id) + '">' +
+    '<span><span class="qty">×' + it.qty + '</span><span class="nm">' + esc(it.name) + '</span>' +
+    (opt ? '<span class="opt">옵션: ' + esc(opt) + '</span>' : '') + '</span>' +
+    '<span class="lp">' + won((it.unit_price_krw + d) * it.qty) + '</span></li>';
+}
+
+function cardHtml(st, order){
+  var meta = orderMeta(st, order.order_id);
+  var label = meta.customer_label || '';
+  var soldOut = hasSoldOutItem(st, order);
+  var soldOutNote = soldOut.length ? '<div class="warn-box">⚠ 품절된 메뉴가 포함돼 있어요: ' + esc(soldOut.join(', ')) + (order.status === 'RECEIVED' ? ' — 거절 사유 <b>품절(SOLD_OUT)</b>을 권장합니다.' : ' — 취소 검토가 필요해요.') + '</div>' : '';
+  var html = '<article class="order-card st-' + order.status + '" data-order-id="' + esc(order.order_id) + '" data-status="' + order.status + '" data-channel="' + order.channel + '">';
+  html += '<div class="oc-top"><div class="oc-num">주문 #' + esc(order.order_id) + '</div>' +
+    '<span class="badge st st-' + order.status + '">' + esc(STATUS_KO[order.status]) + '</span></div>';
+  html += '<div class="oc-sub">' +
+    '<span class="badge ch-' + order.channel + '">' + CHANNEL_KO[order.channel] + '</span>' +
+    '<span class="badge">' + esc(PAY_KO[order.payment_method] || order.payment_method) + '</span>' +
+    '<span>' + esc(label) + ' · ' + hhmm(order.created_at) + ' 접수' +
+    (order.status === 'COMPLETED' ? ' · ' + hhmm(order.updated_at) + ' 완료' : '') + '</span></div>';
+  html += '<ul class="oc-items">';
+  order.items.forEach(function(it){
+    var m = null; st.menus.forEach(function(x){ if (x.id === it.menu_id) m = x; });
+    var line = itemLine(it);
+    if (m && m.available === false) line = line.replace('<li ', '<li class="is-soldout" ');
+    html += line;
+  });
+  html += '</ul>';
+  html += '<div class="oc-total"><span>합계</span><b>' + won(order.total_krw) + '</b></div>';
+  if (order.customer_memo) html += '<div class="oc-memo">손님 요청: ' + esc(order.customer_memo) + '</div>';
+  html += soldOutNote;
+
+  if (order.status === 'RECEIVED') {
+    var eta = UI.etaSel[order.order_id] || DEFAULT_ETA;
+    html += '<div class="eta-row"><span class="lbl">조리 예상 시간</span><div class="chips" data-eta-group="' + esc(order.order_id) + '">';
+    ETA_CHOICES.forEach(function(c){
+      html += '<button type="button" data-action="eta" data-order-id="' + esc(order.order_id) + '" data-eta="' + c + '" class="' + (c === eta ? 'on' : '') + '" aria-pressed="' + (c === eta) + '">' + c + '분</button>';
+    });
+    html += '</div></div>';
+    html += '<div class="oc-actions"><div class="btn-row">' +
+      '<button type="button" class="btn primary big" data-action="accept" data-order-id="' + esc(order.order_id) + '" data-expected="RECEIVED">수락 · 예상 ' + eta + '분</button>' +
+      '<button type="button" class="btn danger" data-action="rejectOpen" data-order-id="' + esc(order.order_id) + '">거절</button>' +
+      '</div></div>';
+    if (UI.panel === 'reject:' + order.order_id) {
+      var reasons = soldOut.length ? ['SOLD_OUT'].concat(REJECT_REASONS.filter(function(r){ return r !== 'SOLD_OUT'; })) : REJECT_REASONS;
+      html += '<div class="reason-panel"><span class="lbl">거절 사유를 골라 주세요 (cancel_reason 기록)</span><div class="reason-chips">';
+      reasons.forEach(function(r){
+        html += '<button type="button" data-action="reject" data-order-id="' + esc(order.order_id) + '" data-reason="' + r + '" data-expected="RECEIVED">' + REASON_KO[r] + '</button>';
+      });
+      html += '</div></div>';
+    }
+  } else if (order.status === 'ACCEPTED') {
+    html += '<div class="state-line"><span class="eta">예상 ' + order.pickup_eta_min + '분</span><span>수락됨 · 조리 시작을 눌러 주세요</span></div>';
+    html += '<div class="oc-actions"><button type="button" class="btn primary big" data-action="startCooking" data-order-id="' + esc(order.order_id) + '" data-expected="ACCEPTED">조리 시작</button>';
+    html += cancelHtml(order, 'ACCEPTED');
+    html += '</div>';
+  } else if (order.status === 'COOKING') {
+    var sinceId = lastTransitionAt(meta, 'COOKING');
+    html += '<div class="state-line"><span>조리 중 · 경과</span><span class="elapsed" data-elapsed-since="' + esc(sinceId) + '">00:00</span><span class="eta">예상 ' + order.pickup_eta_min + '분</span></div>';
+    html += '<div class="oc-actions"><button type="button" class="btn primary big" data-action="ready" data-order-id="' + esc(order.order_id) + '" data-expected="COOKING">픽업 준비 완료</button>';
+    html += cancelHtml(order, 'COOKING');
+    html += '</div>';
+  } else if (order.status === 'READY') {
+    if (order.channel === 'delivery') {
+      html += '<div class="state-line"><span>픽업 대기 (배달) · 다음: 기사 픽업 → 배달 완료</span></div>';
+      html += '<div class="oc-actions"><button type="button" class="btn info big" data-action="pickedUp" data-order-id="' + esc(order.order_id) + '" data-expected="READY">기사 픽업 완료</button>';
+    } else {
+      html += '<div class="state-line"><span>픽업 대기 (포장) · 손님에게 전달하면 완료</span></div>';
+      html += '<div class="oc-actions"><button type="button" class="btn info big" data-action="complete" data-order-id="' + esc(order.order_id) + '" data-expected="READY">전달 완료</button>';
+    }
+    html += cancelHtml(order, 'READY');
+    html += '</div>';
+  } else if (order.status === 'PICKED_UP') {
+    var sinceP = lastTransitionAt(meta, 'PICKED_UP');
+    html += '<div class="state-line"><span>배달 중 · 경과</span><span class="elapsed" data-elapsed-since="' + esc(sinceP) + '">00:00</span></div>';
+    html += '<div class="oc-actions"><button type="button" class="btn info big" data-action="complete" data-order-id="' + esc(order.order_id) + '" data-expected="PICKED_UP">배달 완료</button></div>';
+  } else {
+    html += '<div class="state-line"><span>' + esc(STATUS_KO[order.status]) + ' · ' + hhmm(order.updated_at) + '</span>' +
+      (order.cancel_reason ? '<span class="eta" style="background:var(--danger-soft);color:var(--danger);border-color:var(--danger-line)">사유: ' + esc(REASON_KO[order.cancel_reason] || order.cancel_reason) + ' (' + esc(order.cancel_reason) + ')</span>' : '') + '</div>';
+  }
+  html += '</article>';
+  return html;
+}
+
+function lastTransitionAt(meta, toStatus){
+  var at = null;
+  (meta.log || []).forEach(function(ev){ if (ev.to === toStatus) at = ev.at; });
+  return at || nowIsoKST();
+}
+
+function cancelHtml(order, expected){
+  if (UI.panel === 'cancel:' + order.order_id) {
+    var html = '<div class="reason-panel"><span class="lbl">취소 사유를 골라 주세요 (cancel_reason 기록 · CANCELED)</span><div class="reason-chips">';
+    CANCEL_REASONS.forEach(function(r){
+      html += '<button type="button" data-action="cancel" data-order-id="' + esc(order.order_id) + '" data-reason="' + r + '" data-expected="' + expected + '">' + REASON_KO[r] + '</button>';
+    });
+    html += '</div></div>';
+    return html;
+  }
+  return '<button type="button" class="btn ghost" data-action="cancelOpen" data-order-id="' + esc(order.order_id) + '">취소 처리</button>';
+}
+
+function renderOrders(){
+  var st = curStore();
+  var counts = { new: 0, cooking: 0, ready: 0, history: 0 };
+  st.orders.forEach(function(o){ counts[tabOf(o.status)]++; });
+  ['new', 'cooking', 'ready', 'history'].forEach(function(t){
+    document.getElementById('cnt-' + t).textContent = counts[t];
+    var btn = document.querySelector('#orderTabs [data-tab="' + t + '"]');
+    btn.classList.toggle('on', UI.orderTab === t);
+    btn.setAttribute('aria-selected', UI.orderTab === t ? 'true' : 'false');
+    btn.classList.toggle('alert', t === 'new' && counts.new > 0 && UI.orderTab !== 'new');
+  });
+
+  var list = document.getElementById('orderList');
+  var visible = st.orders.filter(function(o){ return tabOf(o.status) === UI.orderTab; });
+  visible.sort(function(a, b){
+    if (a.status === b.status) return a.created_at < b.created_at ? 1 : -1;
+    return 0;
+  });
+  if (UI.orderTab === 'history') visible.sort(function(a, b){ return a.updated_at < b.updated_at ? 1 : -1; });
+  if (!visible.length) {
+    var msg = { new: '새 주문이 없어요. 위 “모의 신규 주문 받기”로 주문을 넣어 보세요.',
+      cooking: '조리 중인 주문이 없어요.', ready: '픽업 대기 중인 주문이 없어요.', history: '완료·거절된 주문이 아직 없어요.' }[UI.orderTab];
+    list.innerHTML = '<div class="empty">' + msg + '</div>';
+    return;
+  }
+  var html = '';
+  if (UI.orderTab === 'history') {
+    var done = visible.filter(function(o){ return o.status === 'COMPLETED'; });
+    var bad = visible.filter(function(o){ return o.status === 'REJECTED' || o.status === 'CANCELED'; });
+    var sum = 0; done.forEach(function(o){ sum += o.total_krw; });
+    html += '<div class="hist-summary"><div><div class="k">완료</div><div class="v">' + done.length + '건</div></div>' +
+      '<div><div class="k">거절·취소</div><div class="v">' + bad.length + '건</div></div>' +
+      '<div><div class="k">완료 합계</div><div class="v">' + won(sum) + '</div></div></div>';
+  }
+  visible.forEach(function(o){ html += cardHtml(st, o); });
+  list.innerHTML = html;
+}
+
+function renderMenus(){
+  var st = curStore();
+  var list = document.getElementById('menuList');
+  var html = '';
+  st.menus.forEach(function(m){
+    var optTxt = (m.options || []).map(function(o){ return o.name + (o.delta_krw ? ' +' + won(o.delta_krw) : ' ±0'); }).join(' / ');
+    html += '<div class="menu-card' + (m.available ? '' : ' is-off') + '" data-menu-card="' + esc(m.id) + '">' +
+      '<div class="mi"><div class="mname">' + esc(m.name) + '</div>' +
+      '<div class="mprice">' + won(m.price_krw) + ' · <span>' + (m.available ? '판매 중' : '품절') + '</span></div>' +
+      (optTxt ? '<div class="mopt">옵션: ' + esc(optTxt) + '</div>' : '') +
+      (m.available ? '' : '<div class="so-reasons">' + ['재료 소진', '준비 중', '오늘 마감'].map(function(r){
+        return '<button type="button" data-action="soReason" data-menu-id="' + esc(m.id) + '" data-reason="' + esc(r) + '" class="' + (m.sold_out_reason === r ? 'on' : '') + '">' + esc(r) + '</button>';
+      }).join('') + '</div>') +
+      '</div>' +
+      '<button type="button" class="toggle' + (m.available ? '' : ' off') + '" data-action="toggleMenu" data-menu-id="' + esc(m.id) + '" aria-pressed="' + (!m.available) + '">' + (m.available ? '판매 중' : '품절') + '</button>' +
+      '</div>';
+  });
+  list.innerHTML = html;
+}
+
+function renderView(){
+  document.getElementById('viewOrders').hidden = UI.view !== 'orders';
+  document.getElementById('viewMenu').hidden = UI.view !== 'menu';
+  document.getElementById('navOrders').classList.toggle('on', UI.view === 'orders');
+  document.getElementById('navMenu').classList.toggle('on', UI.view === 'menu');
+  document.getElementById('navOrders').setAttribute('aria-pressed', UI.view === 'orders' ? 'true' : 'false');
+  document.getElementById('navMenu').setAttribute('aria-pressed', UI.view === 'menu' ? 'true' : 'false');
+}
+
+function renderJson(){
+  if (!UI.jsonOpen) return;
+  document.getElementById('jsonPre').textContent = JSON.stringify(buildJsonExport(UI.jsonFilter), null, 2);
+}
+
+function renderAll(){
+  renderHeader();
+  renderView();
+  renderOrders();
+  renderMenus();
+  renderJson();
+}
+
+/* ---------- JSON export (v1.1 strict) ---------- */
+function buildJsonExport(filter){
+  var st = curStore();
+  var store = STORE_BY_ID[DB.storeId];
+  var events = [];
+  st.orders.forEach(function(o){ orderMeta(st, o.order_id).log.forEach(function(ev){ events.push(ev); }); });
+  events.sort(function(a, b){ return a.seq - b.seq; });
+  var versions = {}, labels = {};
+  st.orders.forEach(function(o){ var m = orderMeta(st, o.order_id); versions[o.order_id] = m.version; labels[o.order_id] = m.customer_label; });
+  var full = {
+    schema_version: SCHEMA_VERSION,
+    exported_at: nowIsoKST(),
+    store: store,
+    menu_items: st.menus,
+    orders: st.orders,
+    order_state_machine: STATE_MACHINE,
+    _meta: {
+      note: 'v1.1 order 스키마에는 version·expected_status가 없어 전이 이벤트 로그와 함께 여기 기록합니다.',
+      business_status: DB.businessStatus,
+      event_log: events,
+      order_versions: versions,
+      customer_labels: labels
+    }
+  };
+  filter = filter || 'all';
+  if (filter === 'all') return full;
+  if (filter === 'store') return { schema_version: SCHEMA_VERSION, exported_at: full.exported_at, store: full.store };
+  if (filter === 'menus') return { schema_version: SCHEMA_VERSION, exported_at: full.exported_at, store_id: DB.storeId, menu_items: full.menu_items };
+  if (filter === 'orders') return { schema_version: SCHEMA_VERSION, exported_at: full.exported_at, store_id: DB.storeId, orders: full.orders };
+  if (filter === 'events') return { schema_version: SCHEMA_VERSION, exported_at: full.exported_at, order_state_machine: full.order_state_machine, _meta: full._meta };
+  return full;
+}
+
+/* ---------- actions ---------- */
+function findOrder(orderId){
+  var st = curStore(); var found = null;
+  st.orders.forEach(function(o){ if (o.order_id === orderId) found = o; });
+  return found;
+}
+
+function doTransition(orderId, to, extra){
+  var order = findOrder(orderId);
+  if (!order) { toast('주문을 찾을 수 없어요'); return; }
+  var opts = Object.assign({ expectedStatus: order.status, actor: 'owner' }, extra || {});
+  var res = transitionOrder(DB.storeId, orderId, to, opts);
+  if (!res.ok) {
+    toast(res.message || ('처리 실패: ' + res.error));
+    renderAll();
+    return;
+  }
+  UI.panel = null;
+  if (to === 'ACCEPTED') UI.orderTab = 'cooking';
+  if (to === 'COOKING' || to === 'READY') UI.orderTab = 'cooking';
+  if (to === 'READY') UI.orderTab = 'ready';
+  if (to === 'PICKED_UP' || to === 'COMPLETED') UI.orderTab = UI.orderTab;
+  renderAll();
+  var w = { ACCEPTED: '수락했어요 · 예상 ' + order.pickup_eta_min + '분', COOKING: '조리 시작!', READY: order.channel === 'delivery' ? '픽업 준비 완료 · 기사 픽업을 기다려요' : '픽업 준비 완료 · 손님에게 전달해 주세요', PICKED_UP: '기사가 픽업했어요', COMPLETED: '완료 처리했어요', REJECTED: '거절 처리했어요', CANCELED: '취소 처리했어요' }[to];
+  toast(w || STATUS_KO[to]);
+}
+
+function handleAction(e){
+  var el = e.target.closest ? e.target.closest('[data-action]') : null;
+  if (!el) return;
+  var act = el.getAttribute('data-action');
+  var oid = el.getAttribute('data-order-id');
+  if (act === 'eta') {
+    UI.etaSel[oid] = Number(el.getAttribute('data-eta'));
+    renderOrders();
+  } else if (act === 'accept') {
+    var eta = UI.etaSel[oid] || DEFAULT_ETA;
+    doTransition(oid, 'ACCEPTED', { pickupEtaMin: eta, expectedStatus: el.getAttribute('data-expected') });
+  } else if (act === 'rejectOpen' || act === 'cancelOpen') {
+    var key = (act === 'rejectOpen' ? 'reject:' : 'cancel:') + oid;
+    UI.panel = UI.panel === key ? null : key;
+    renderOrders();
+  } else if (act === 'reject') {
+    doTransition(oid, 'REJECTED', { cancelReason: el.getAttribute('data-reason'), expectedStatus: el.getAttribute('data-expected') });
+  } else if (act === 'cancel') {
+    doTransition(oid, 'CANCELED', { cancelReason: el.getAttribute('data-reason'), expectedStatus: el.getAttribute('data-expected') });
+  } else if (act === 'startCooking') {
+    doTransition(oid, 'COOKING', { expectedStatus: el.getAttribute('data-expected') });
+  } else if (act === 'ready') {
+    doTransition(oid, 'READY', { expectedStatus: el.getAttribute('data-expected') });
+  } else if (act === 'pickedUp') {
+    doTransition(oid, 'PICKED_UP', { expectedStatus: el.getAttribute('data-expected') });
+  } else if (act === 'complete') {
+    doTransition(oid, 'COMPLETED', { expectedStatus: el.getAttribute('data-expected') });
+  } else if (act === 'toggleMenu') {
+    var mid = el.getAttribute('data-menu-id');
+    var st = curStore(); var m = null; st.menus.forEach(function(x){ if (x.id === mid) m = x; });
+    if (!m) return;
+    var res = setAvailable(DB.storeId, mid, !m.available, '재료 소진');
+    if (res.ok) {
+      toast(res.menu.available ? '판매 중으로 되돌렸어요' : '품절 처리했어요 · 이 메뉴가 포함된 새 주문은 자동 거절됩니다');
+      renderAll();
+    }
+  } else if (act === 'soReason') {
+    setAvailable(DB.storeId, el.getAttribute('data-menu-id'), false, el.getAttribute('data-reason'));
+    renderAll();
+  }
+}
+
+/* ---------- events ---------- */
+document.getElementById('orderList').addEventListener('click', handleAction);
+document.getElementById('menuList').addEventListener('click', handleAction);
+
+document.querySelector('.seg').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-status]');
+  if (!b) return;
+  var s = b.getAttribute('data-status');
+  if (DB.businessStatus === s) return;
+  DB.businessStatus = s; saveDB();
+  toast(s === 'OPEN' ? '영업 중으로 바꿨어요' : (s === 'BREAK' ? '브레이크 — 새 주문을 잠시 멈춰요' : '마감했어요'));
+  renderAll();
+});
+document.getElementById('btnSound').addEventListener('click', function(){
+  DB.soundOn = !DB.soundOn; saveDB(); renderHeader();
+  toast(DB.soundOn ? '알림음 켜짐 🔔' : '알림음 꺼짐 🔕');
+  if (DB.soundOn) maybeDing('ding');
+});
+document.getElementById('storeSelect').addEventListener('change', function(e){
+  DB.storeId = e.target.value; saveDB();
+  UI.etaSel = {}; UI.panel = null;
+  ensureStore(DB.storeId);
+  saveDB();
+  renderAll();
+});
+document.getElementById('orderTabs').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-tab]');
+  if (!b) return;
+  UI.orderTab = b.getAttribute('data-tab'); UI.panel = null;
+  renderOrders();
+});
+document.querySelector('.view-nav').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-view]');
+  if (!b) return;
+  UI.view = b.getAttribute('data-view');
+  renderView();
+});
+document.getElementById('btnMockOrder').addEventListener('click', function(){
+  if (DB.businessStatus !== 'OPEN') { toast(BIZ_KO[DB.businessStatus] + ' 중에는 새 주문을 받지 않아요 · 영업 중으로 바꿔 주세요'); return; }
+  var res = createMockOrder({});
+  if (!res.ok) { toast(res.message || '주문을 만들지 못했어요'); return; }
+  UI.orderTab = res.autoRejected ? 'history' : 'new';
+  renderAll();
+  if (res.autoRejected) toast('품절 메뉴 포함 → 접수 즉시 자동 거절 (SOLD_OUT)');
+  else toast('새 주문 도착 · ' + (res.order.channel === 'delivery' ? '배달' : '포장') + ' · ' + won(res.order.total_krw));
+});
+document.getElementById('btnDupOrder').addEventListener('click', function(){
+  if (!DB.lastClientOrderId) return;
+  var before = curStore().orders.length;
+  var res = createMockOrder({ clientOrderId: DB.lastClientOrderId });
+  if (res.duplicate) { toast('같은 client_order_id → 새 주문 없이 기존 주문 반환 (중복 방지)'); }
+  renderAll();
+});
+document.getElementById('btnJson').addEventListener('click', function(){
+  UI.jsonOpen = true;
+  document.getElementById('jsonModal').hidden = false;
+  renderJson();
+});
+document.getElementById('btnJsonClose').addEventListener('click', function(){
+  UI.jsonOpen = false;
+  document.getElementById('jsonModal').hidden = true;
+});
+document.getElementById('jsonFilters').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-jsonfilter]');
+  if (!b) return;
+  UI.jsonFilter = b.getAttribute('data-jsonfilter');
+  Array.prototype.forEach.call(document.querySelectorAll('#jsonFilters button'), function(x){ x.classList.toggle('on', x === b); });
+  renderJson();
+});
+
+/* elapsed timer */
+setInterval(function(){
+  var now = Date.now();
+  Array.prototype.forEach.call(document.querySelectorAll('.elapsed[data-elapsed-since]'), function(el){
+    var t = Date.parse(el.getAttribute('data-elapsed-since'));
+    if (isNaN(t)) return;
+    var s = Math.max(0, Math.floor((now - t) / 1000));
+    el.textContent = pad(Math.floor(s / 60), 2) + ':' + pad(s % 60, 2);
+  });
+}, 500);
+
+/* ---------- boot ---------- */
+function boot(){
+  DB = loadDB() || freshDB();
+  ensureStore(DB.storeId);
+  saveDB();
+  renderAll();
+}
+
+/* debug / test hook (headless smoke test uses this) */
+window.__app = {
+  SCHEMA_VERSION: SCHEMA_VERSION, STATE_MACHINE: STATE_MACHINE,
+  getState: function(){ return DB; },
+  getStore: function(){ return curStore(); },
+  getStoreData: function(id){ return ensureStore(id); },
+  getOrder: findOrder,
+  getMeta: function(oid){ return orderMeta(curStore(), oid); },
+  createOrder: createOrder,
+  createMockOrder: createMockOrder,
+  transitionOrder: transitionOrder,
+  allowedNext: allowedNext,
+  setAvailable: setAvailable,
+  setStore: function(id){ DB.storeId = id; saveDB(); renderAll(); },
+  setBusinessStatus: function(s){ DB.businessStatus = s; saveDB(); renderAll(); },
+  exportJson: buildJsonExport,
+  renderAll: renderAll,
+  resetDemo: function(){ try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} DB = freshDB(); ensureStore(DB.storeId); saveDB(); UI = { view: 'orders', orderTab: 'new', etaSel: {}, panel: null, jsonOpen: false, jsonFilter: 'all' }; renderAll(); }
+};
+
+boot();
+</script>
+</body>
+</html>

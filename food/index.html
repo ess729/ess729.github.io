@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF6EF">
+<title>마산 로컬푸드 직통 · 손님</title>
+<style>
+  :root{
+    --bg:#FAF6EF; --card:#FFFFFF; --ink:#152019; --sub:#46564C; --faint:#6C7B71;
+    --line:#E2D6C6; --line-2:#EFE6D9;
+    --green:#14532D; --green-dark:#0E3F21; --green-soft:#E6F2EA; --green-line:#B7D5C1;
+    --terra:#C2410C; --terra-soft:#FFF0E5; --terra-line:#F2C5A5;
+    --gold:#B7791F; --gold-soft:#FFF6D9; --gold-line:#E8C766;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+    font-size:16px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word;
+    -webkit-text-size-adjust:100%;}
+  button,input{font:inherit;color:inherit;}
+  button{cursor:pointer;border:0;background:none;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,p,dl,dd,dt{margin:0;}
+  [hidden]{display:none !important;}
+  .app{max-width:520px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom));}
+
+  /* ---------- header ---------- */
+  .head{padding:calc(12px + env(safe-area-inset-top)) 2px 4px;}
+  .head-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .brand{display:flex;align-items:center;gap:8px;min-width:0;font-size:17px;font-weight:800;letter-spacing:-.02em;
+    word-break:keep-all;overflow-wrap:break-word;}
+  .brand .mark{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+    border-radius:11px;background:var(--green-soft);border:1px solid var(--green-line);font-size:19px;line-height:1;}
+  .brand .role{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--terra);background:var(--terra-soft);
+    border:1px solid var(--terra-line);border-radius:999px;padding:2px 9px;white-space:nowrap;}
+  .link-store{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;
+    border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:800;
+    color:var(--sub);white-space:nowrap;}
+  .link-store:active{background:var(--line-2);}
+
+  .fee-banner{margin:10px 0 0;padding:12px 14px;border-radius:16px;color:#fff;
+    background:linear-gradient(135deg,#14532D 0%,#1B6B3A 100%);
+    box-shadow:0 2px 6px rgba(20,83,45,.18);}
+  .fee-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .fee-main{font-size:16px;font-weight:900;letter-spacing:-.01em;}
+  .fee-tag{font-size:11px;font-weight:800;color:var(--terra);background:#FFF3E8;border-radius:999px;padding:2px 8px;white-space:nowrap;}
+  .fee-sub{margin-top:3px;font-size:13px;font-weight:600;color:#DDEFE3;line-height:1.4;}
+
+  /* ---------- search & filters ---------- */
+  .controls{margin-top:12px;}
+  .search-wrap{position:relative;display:block;}
+  .search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none;}
+  #searchInput{width:100%;height:52px;padding:0 14px 0 44px;border-radius:15px;border:2px solid var(--line);
+    background:var(--card);font-size:16px;font-weight:700;color:var(--ink);outline:none;appearance:none;-webkit-appearance:none;}
+  #searchInput::placeholder{color:var(--faint);font-weight:600;}
+  #searchInput:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(20,83,45,.12);}
+
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .chip{display:inline-block;min-height:44px;padding:0 12px;border-radius:999px;
+    background:var(--card);border:1.5px solid var(--line);font-size:13.5px;font-weight:800;color:var(--sub);
+    white-space:nowrap;line-height:41px;vertical-align:top;}
+  .chip .n{font-weight:800;color:var(--faint);margin-left:2px;}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;}
+  .chip[aria-pressed="true"] .n{color:#CBE6D5;}
+  .chip[data-zone="pilot"][aria-pressed="true"]{background:var(--terra);border-color:var(--terra);}
+  .chip[data-zone="pilot"][aria-pressed="true"] .n{color:#FFD9C2;}
+
+  .result-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 2px 8px;flex-wrap:wrap;}
+  .count{font-size:14px;font-weight:700;color:var(--sub);}
+  .count b{font-size:17px;font-weight:900;color:var(--green);}
+  .bar-right{display:flex;align-items:center;gap:6px;}
+  .btn-reset{min-height:44px;padding:0 10px;font-size:13px;font-weight:800;color:var(--sub);text-decoration:underline;}
+  #favFilter{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:999px;
+    background:var(--card);border:1.5px solid var(--line);font-size:13.5px;font-weight:800;color:var(--sub);white-space:nowrap;}
+  #favFilter.on{background:var(--gold-soft);border-color:var(--gold-line);color:#7A4E08;}
+
+  /* ---------- store cards ---------- */
+  .list{display:block;}
+  .card{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);padding:13px 13px 13px;
+    margin-bottom:10px;box-shadow:0 1px 2px rgba(60,45,25,.06);}
+  .card.is-pilot{border-left:5px solid var(--green);}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  .name{flex:1;min-width:0;font-size:18px;font-weight:900;letter-spacing:-.02em;line-height:1.3;
+    word-break:keep-all;overflow-wrap:break-word;}
+  .fav{flex:0 0 auto;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);
+    display:inline-flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:#9A8B78;}
+  .fav[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold-line);color:#C98A00;}
+
+  .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;}
+  .badge{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;line-height:1.3;}
+  .badge.zone{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line);}
+  .badge.cat{background:#F2ECE2;color:var(--sub);}
+  .badge.pilot{background:var(--terra-soft);color:var(--terra);border:1px solid var(--terra-line);}
+  .badge.unknown{background:var(--bg);color:var(--faint);border:1px dashed var(--line);}
+  .badge.ok{background:var(--green-soft);color:var(--green);}
+  .badge.no{background:#FDECEC;color:#A51D1D;}
+
+  .addr{display:flex;gap:5px;margin-top:9px;font-size:14px;font-weight:600;color:var(--sub);line-height:1.45;}
+  .addr .pin{flex:0 0 auto;}
+  .meta{margin-top:6px;display:grid;gap:3px;}
+  .meta > div{display:flex;gap:8px;align-items:baseline;}
+  .meta dt{flex:0 0 52px;font-size:12.5px;font-weight:800;color:var(--faint);}
+  .meta dd{flex:1;min-width:0;font-size:14px;font-weight:700;color:var(--ink);line-height:1.45;}
+  .meta dd.unknown{color:var(--faint);font-weight:600;}
+
+  .actions{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:6px;margin-top:11px;}
+  .act{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 6px;border-radius:13px;
+    font-size:14px;font-weight:800;white-space:nowrap;line-height:1.15;text-align:center;}
+  .act.primary{background:var(--green);color:#fff;}
+  .act.primary:active{background:var(--green-dark);}
+  .act.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);}
+  .act.ghost:active{background:var(--line-2);}
+  .act.disabled{background:#F3EFE7;color:var(--faint);border:1.5px dashed var(--line);font-size:12.5px;font-weight:700;
+    white-space:normal;padding:0 4px;}
+
+  .empty{padding:36px 14px;text-align:center;color:var(--sub);font-size:15px;font-weight:700;line-height:1.6;}
+  .empty .btn-empty{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:12px;padding:0 16px;
+    border-radius:12px;background:var(--green);color:#fff;font-size:14px;font-weight:800;}
+
+  .foot{margin:16px 2px 0;font-size:12px;color:var(--faint);line-height:1.55;text-align:center;
+    word-break:keep-all;overflow-wrap:break-word;}
+
+  #toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    z-index:60;max-width:92vw;padding:11px 16px;border-radius:12px;background:#152019;color:#fff;
+    font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:center;
+    word-break:keep-all;overflow-wrap:break-word;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="head">
+    <div class="head-top">
+      <div class="brand"><span class="mark" aria-hidden="true">🍜</span><span>마산 로컬푸드 직통</span><span class="role">손님</span></div>
+      <a class="link-store" href="./store/" aria-label="사장님 앱으로 이동">사장님 앱 →</a>
+    </div>
+    <div class="fee-banner" role="note" aria-label="수수료 0원 직통 안내">
+      <div class="fee-top"><span class="fee-main">수수료 0원 직통</span><span class="fee-tag">1단계</span></div>
+      <div class="fee-sub">전화·포장 직통 큐레이션 · 광고·중개수수료 0원</div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="검색과 필터">
+    <label class="search-wrap" for="searchInput">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" placeholder="가게명·주소·카테고리·권역 검색" autocomplete="off" enterkeyhint="search" aria-label="가게명·주소·카테고리·권역 검색">
+    </label>
+    <div class="chip-row" id="zoneChips" role="group" aria-label="권역 필터"></div>
+    <div class="chip-row" id="catChips" role="group" aria-label="카테고리 필터"></div>
+    <div class="result-bar">
+      <div class="count" aria-live="polite"><b id="resultCount">31</b>곳<span id="resultTotal"> / 전체 31곳</span></div>
+      <div class="bar-right">
+        <button type="button" id="btnReset" class="btn-reset" hidden>필터 초기화</button>
+        <button type="button" id="favFilter" aria-pressed="false">★ 찜한 곳 <span id="favCount">0</span></button>
+      </div>
+    </div>
+  </section>
+
+  <main id="storeList" class="list" aria-label="가게 목록"></main>
+  <div id="empty" class="empty" hidden>
+    <div id="emptyMsg">조건에 맞는 가게가 없어요.</div>
+    <button type="button" class="btn-empty" id="btnEmptyReset">필터 초기화</button>
+  </div>
+
+  <footer class="foot">전화번호·영업시간은 방문 전 확인을 권장합니다 · 데이터 기준일 2027-01-02 (마산 31곳)</footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   🍜 마산 로컬푸드 직통 · 손님(소비자) 앱 — 1단계 시제품
+   - 단일 파일 오프라인 작동: 데이터는 아래 FOOD_DATA 하나에 내장.
+   - 같은 폴더의 stores.json 이 공개용 정본과 동일합니다.
+   - 나중에 온라인에서 읽을 때는 아래 한 줄만 교체하면 됩니다:
+       const FOOD_DATA = await (await fetch('./stores.json')).json();
+   - 외부 요청 0건 · 저장은 이 기기의 localStorage에만(찜 목록).
+   ============================================================ */
+const FOOD_DATA = {"schema_version":"1.1","dataset":"masan-food-v1","app":"마산 로컬푸드 직통 · 손님 (1단계 소비자)","updated_at":"2027-01-02","data_basis_date":"2027-01-02","total":31,"pilot_candidates":20,"pilot_store_ids":["ms-001","ms-002","ms-003","ms-004","ms-005","ms-006","ms-007","ms-008","ms-009","ms-010","ms-011","ms-012","ms-013","ms-014","ms-015","ms-016","ms-017","ms-018","ms-019","ms-020"],"note":"마산 단일 가게 31곳 공개용 정본 — 원자료에 없는 값은 null/[]/\"미확인\" 그대로 두었고 지어내지 않았습니다. 내부 감사 메모는 제외했습니다.","stores":[{"id":"ms-001","name":"마산어시장 남도횟집","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 어시장8길 68","phone":"055-241-7991","hours":"월-금 18:00-20:30 / 토-일 06:00-22:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-002","name":"삼대초밥","region":"마산","district":"창동/오동동","category":"일식","address":"경남 창원시 마산합포구 합포로 11","phone":"055-246-0568","hours":"매일 11:30-22:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-003","name":"다도장어","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 수산2길 121","phone":"055-242-1144","hours":"월-토 11:30-05:00(다음 날) / 일 11:30-03:00(다음 날)","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-004","name":"해동식육식당","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 합포동4길 21","phone":"055-244-6922","hours":"월-토 11:30-21:40","closed_days":"일요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-005","name":"광포복집","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 오동동10길 8","phone":"055-242-3308","hours":"매일 06:00-21:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-006","name":"24시남양돼지국밥","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산회원구 합포로 286","phone":"055-297-0103","hours":"24시간 영업","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-007","name":"창동복희집","region":"마산","district":"창동/오동동","category":"분식","address":"경남 창원시 마산합포구 동서북14길 21-1","phone":"055-244-1157","hours":"화-일 11:30-20:00","closed_days":"월요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-008","name":"오동동원조 진짜초가집","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 오동남3길 8-2","phone":"055-246-0427","hours":"매일 10:00-21:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-009","name":"하동원조돼지국밥","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 산호남로 15-1","phone":"055-244-6625","hours":"매일 09:00-21:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-010","name":"동경복집","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 복요리로 8-2","phone":"055-223-3277","hours":"화-일 06:30-14:30, 17:00-20:00","closed_days":"월요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-011","name":"전복국수","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 자산남로 26","phone":"055-245-3090","hours":"월-금 11:00-14:30, 17:00-20:00 / 토 11:00-17:00","closed_days":"일요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-012","name":"창동초가집","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 불종거리로 16","phone":"055-247-0011","hours":"월·화·목-일 11:00-21:50","closed_days":"수요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-013","name":"고려당 본점","region":"마산","district":"창동/오동동","category":"카페/디저트","address":"경남 창원시 마산합포구 동서북10길 68","phone":"055-243-0011","hours":"매일 09:00-24:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-014","name":"신포장어","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 수산2길 113","phone":"055-244-0007","hours":"매일 11:00-24:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-015","name":"무학산산수정","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 완월동 118-1","phone":"055-224-5292","hours":"매일 11:00-21:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-016","name":"영남냉면밀면전문","region":"마산","district":"창동/오동동","category":"한식","address":"경남 창원시 마산합포구 중앙동로 10","phone":"055-224-5101","hours":"매일 11:00-19:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-017","name":"몬스터로스터스","region":"마산","district":"월영동/댓거리","category":"카페/디저트","address":"경남 창원시 마산합포구 월영동9길 14","phone":"070-8790-8980","hours":"월-금 07:30-21:00 / 토-일 12:00-20:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-018","name":"평화식당","region":"마산","district":"월영동/댓거리","category":"한식","address":"경남 창원시 마산합포구 월영북로 17","phone":"055-247-5312","hours":"월-수 10:00-21:00 / 금-일 10:00-21:00","closed_days":"목요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-019","name":"금향","region":"마산","district":"월영동/댓거리","category":"중식","address":"경남 창원시 마산합포구 월영동북로 12","phone":"055-221-5929","hours":"월 11:00-20:20 / 수-일 11:00-20:20","closed_days":"화요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-020","name":"합성돼지국밥","region":"마산","district":"합성동","category":"한식","address":"경남 창원시 마산회원구 합성서1길 77","phone":"055-256-5142","hours":"월-토 11:00-21:00","closed_days":"일요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":true,"verified_at":"2026-12-27"},{"id":"ms-021","name":"개성순대","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 가포로 686","phone":"055-222-7887","hours":"월-화 10:00-21:10 / 목-일 10:00-21:10","closed_days":"수요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"},{"id":"ms-022","name":"구복제비","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 구산면 해양관광로 1661","phone":"055-222-7893","hours":"매일 10:00-21:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"},{"id":"ms-023","name":"마당국수","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 진동면 진동시장길 58","phone":"055-272-0055","hours":"매일 11:00-21:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"},{"id":"ms-024","name":"메르칼므 (Mer Calme)","region":"마산","district":"기타","category":"카페/디저트","address":"경남 창원시 마산합포구 가포로 485-40","phone":null,"hours":"매일 10:30-22:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"},{"id":"ms-025","name":"미더덕모꼬지맛집","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 진동면 미더덕로 343","phone":"055-272-0044","hours":"매일 11:00-20:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"},{"id":"ms-026","name":"시티베이","region":"마산","district":"기타","category":"카페/디저트","address":"경상남도 창원시 마산회원구 봉암동 660-10","phone":null,"hours":"매일 10:00-22:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"},{"id":"ms-027","name":"옛날영도집","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 가포해안길 37","phone":"055-246-9294","hours":"화-일 11:30-20:50","closed_days":"월요일","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"},{"id":"ms-028","name":"우동한그릇","region":"마산","district":"기타","category":"일식","address":"경남 창원시 마산합포구 가포로 706","phone":"055-221-7227","hours":"월-금 11:00-14:50, 16:40-20:30 / 토-일 11:00-20:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"},{"id":"ms-029","name":"우정한우촌","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 진전면 의산삼일로 13","phone":"055-271-1512","hours":"매일 08:00-18:00","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"},{"id":"ms-030","name":"원조반동굴구이","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 구산면 해양관광로 1512","phone":"055-222-2378","hours":null,"closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"},{"id":"ms-031","name":"이층횟집","region":"마산","district":"기타","category":"한식","address":"경남 창원시 마산합포구 진동면 미더덕로 345-1","phone":"055-271-3456","hours":"매일 11:00-19:30","closed_days":"미확인","takeout":null,"delivery_note":"미확인","signature_menus":[],"pilot_candidate":false,"verified_at":"2026-12-27"}]};
+
+const STORES = Array.isArray(FOOD_DATA.stores) ? FOOD_DATA.stores.slice() : [];
+const FAV_KEY = 'masan-food-consumer-favs-v1';
+const DATA_DATE = FOOD_DATA.updated_at || '2027-01-02';
+const DATA_TOTAL = FOOD_DATA.total != null ? FOOD_DATA.total : STORES.length;
+
+const state = { q: '', zone: 'all', cat: '전체', favOnly: false, favs: loadFavs() };
+
+function loadFavs(){
+  try {
+    const raw = localStorage.getItem(FAV_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr.filter(function(x){ return typeof x === 'string'; }) : []);
+  } catch (e) { return new Set(); }
+}
+function saveFavs(){
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(state.favs))); } catch (e) {}
+}
+
+function esc(v){
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
+}
+function districtLabel(d){
+  if (d === '창동/오동동') return '창동·오동동';
+  if (d === '월영동/댓거리') return '월영동·댓거리';
+  return d || '기타';
+}
+function naverMapUrl(name){
+  return 'https://map.naver.com/p/search/' + encodeURIComponent(name + ' 마산');
+}
+function countBy(fn){ return STORES.filter(fn).length; }
+
+/* ---------- static chip definitions (counts from embedded data) ---------- */
+const ZONE_ITEMS = [
+  { key: 'all', label: '전체', count: STORES.length },
+  { key: 'pilot', label: '⭐ 파일럿 후보', count: countBy(function(s){ return s.pilot_candidate === true; }) }
+].concat(['창동/오동동', '월영동/댓거리', '합성동', '기타'].map(function(d){
+  return { key: d, label: districtLabel(d), count: countBy(function(s){ return s.district === d; }) };
+}));
+const CAT_ITEMS = ['전체'].concat(
+  Array.from(new Set(STORES.map(function(s){ return s.category; }))).sort(function(a, b){
+    if (a === '한식') return -1; if (b === '한식') return 1; return 0;
+  })
+).map(function(c){
+  return { key: c, label: c, count: c === '전체' ? STORES.length : countBy(function(s){ return s.category === c; }) };
+});
+
+/* ---------- filtering ---------- */
+function filteredStores(){
+  const q = state.q.trim().toLowerCase();
+  return STORES.filter(function(s){
+    if (state.zone === 'pilot') { if (!s.pilot_candidate) return false; }
+    else if (state.zone !== 'all') { if (s.district !== state.zone) return false; }
+    if (state.cat !== '전체' && s.category !== state.cat) return false;
+    if (state.favOnly && !state.favs.has(s.id)) return false;
+    if (q) {
+      const hay = [s.name, s.address, s.category, s.district, districtLabel(s.district)]
+        .join(' ').toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+}
+
+/* ---------- card markup ---------- */
+function cardHtml(s){
+  const fav = state.favs.has(s.id);
+  const hours = s.hours
+    ? '<dd>' + esc(s.hours) + '</dd>'
+    : '<dd class="unknown">확인 중</dd>';
+  const closed = (!s.closed_days || s.closed_days === '미확인')
+    ? '<dd class="unknown">확인 중</dd>'
+    : '<dd>' + esc(s.closed_days) + '</dd>';
+
+  const badges = [];
+  badges.push('<span class="badge zone">' + esc(districtLabel(s.district)) + '</span>');
+  badges.push('<span class="badge cat">' + esc(s.category) + '</span>');
+  if (s.pilot_candidate === true) badges.push('<span class="badge pilot">⭐ 파일럿 후보</span>');
+  if (s.takeout === true) badges.push('<span class="badge ok">포장 가능</span>');
+  else if (s.takeout === false) badges.push('<span class="badge no">포장 불가</span>');
+  else badges.push('<span class="badge unknown">포장·배달 확인 중</span>');
+  if (s.delivery_note && s.delivery_note !== '미확인') badges.push('<span class="badge cat">' + esc(s.delivery_note) + '</span>');
+  if (Array.isArray(s.signature_menus) && s.signature_menus.length) badges.push('<span class="badge cat">대표 ' + esc(s.signature_menus[0]) + '</span>');
+
+  const phoneAct = s.phone
+    ? '<a class="act primary" href="tel:' + esc(String(s.phone).replace(/[^0-9+]/g, '')) + '" aria-label="' + esc(s.name) + ' 전화하기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화하기</a>'
+    : '<span class="act disabled" role="note" aria-label="전화번호 확인 중">전화번호 미확인</span>';
+
+  return '<article class="card' + (s.pilot_candidate ? ' is-pilot' : '') + '" data-id="' + esc(s.id) + '" data-pilot="' + (s.pilot_candidate ? 'true' : 'false') + '" data-district="' + esc(s.district) + '" data-category="' + esc(s.category) + '">' +
+    '<div class="card-top">' +
+      '<h2 class="name">' + esc(s.name) + '</h2>' +
+      '<button type="button" class="fav" data-fav="' + esc(s.id) + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + esc(s.name) + ' 찜 ' + (fav ? '해제' : '하기') + '">' + (fav ? '★' : '☆') + '</button>' +
+    '</div>' +
+    '<div class="badges">' + badges.join('') + '</div>' +
+    '<p class="addr"><span class="pin" aria-hidden="true">📍</span><span>' + esc(s.address) + '</span></p>' +
+    '<dl class="meta">' +
+      '<div><dt>영업시간</dt>' + hours + '</div>' +
+      '<div><dt>휴무일</dt>' + closed + '</div>' +
+    '</dl>' +
+    '<div class="actions">' + phoneAct +
+      '<button type="button" class="act ghost" data-copy="' + esc(s.address) + '" aria-label="' + esc(s.name) + ' 주소 복사">주소 복사</button>' +
+      '<a class="act ghost" href="' + esc(naverMapUrl(s.name)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(s.name) + ' 네이버지도에서 보기">지도 보기</a>' +
+    '</div>' +
+  '</article>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  const list = filteredStores();
+  const listEl = document.getElementById('storeList');
+  const emptyEl = document.getElementById('empty');
+
+  listEl.innerHTML = list.map(cardHtml).join('');
+  listEl.hidden = list.length === 0;
+  emptyEl.hidden = list.length !== 0;
+
+  document.getElementById('resultCount').textContent = String(list.length);
+  document.getElementById('resultTotal').textContent = ' / 전체 ' + STORES.length + '곳';
+  document.getElementById('favCount').textContent = String(state.favs.size);
+
+  if (list.length === 0) {
+    document.getElementById('emptyMsg').textContent = (state.favOnly && state.favs.size === 0)
+      ? '아직 찜한 가게가 없어요. 카드의 ☆를 눌러 단골을 저장해 보세요.'
+      : '조건에 맞는 가게가 없어요. 검색어나 필터를 바꿔 보세요.';
+  }
+
+  document.querySelectorAll('#zoneChips [data-zone]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-zone') === state.zone ? 'true' : 'false');
+  });
+  document.querySelectorAll('#catChips [data-cat]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-cat') === state.cat ? 'true' : 'false');
+  });
+  const favBtn = document.getElementById('favFilter');
+  favBtn.setAttribute('aria-pressed', state.favOnly ? 'true' : 'false');
+  favBtn.classList.toggle('on', state.favOnly);
+
+  const dirty = state.q.trim() !== '' || state.zone !== 'all' || state.cat !== '전체' || state.favOnly;
+  document.getElementById('btnReset').hidden = !dirty;
+}
+
+/* ---------- chips ---------- */
+function buildChips(){
+  document.getElementById('zoneChips').innerHTML = ZONE_ITEMS.map(function(it){
+    return '<button type="button" class="chip" data-zone="' + esc(it.key) + '" aria-pressed="false">' +
+      esc(it.label) + '<span class="n">(' + it.count + ')</span></button>';
+  }).join('');
+  document.getElementById('catChips').innerHTML = CAT_ITEMS.map(function(it){
+    return '<button type="button" class="chip" data-cat="' + esc(it.key) + '" aria-pressed="false">' +
+      esc(it.label) + '<span class="n">(' + it.count + ')</span></button>';
+  }).join('');
+}
+
+/* ---------- toast & clipboard ---------- */
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.hidden = true; }, 2300);
+}
+
+function legacyCopy(text){
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+function copyText(text){
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    return navigator.clipboard.writeText(text).then(
+      function(){ return true; },
+      function(){ return legacyCopy(text); }
+    );
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+
+/* ---------- events ---------- */
+function resetFilters(){
+  state.q = ''; state.zone = 'all'; state.cat = '전체'; state.favOnly = false;
+  document.getElementById('searchInput').value = '';
+  render();
+}
+
+function bindEvents(){
+  document.getElementById('searchInput').addEventListener('input', function(e){
+    state.q = e.target.value || '';
+    render();
+  });
+  document.getElementById('zoneChips').addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('[data-zone]') : null;
+    if (!b) return;
+    state.zone = b.getAttribute('data-zone');
+    render();
+  });
+  document.getElementById('catChips').addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('[data-cat]') : null;
+    if (!b) return;
+    state.cat = b.getAttribute('data-cat');
+    render();
+  });
+  document.getElementById('favFilter').addEventListener('click', function(){
+    state.favOnly = !state.favOnly;
+    render();
+  });
+  document.getElementById('btnReset').addEventListener('click', resetFilters);
+  document.getElementById('btnEmptyReset').addEventListener('click', resetFilters);
+
+  document.getElementById('storeList').addEventListener('click', function(e){
+    const favBtn = e.target.closest ? e.target.closest('[data-fav]') : null;
+    if (favBtn) {
+      const id = favBtn.getAttribute('data-fav');
+      if (state.favs.has(id)) { state.favs.delete(id); toast('찜을 해제했어요'); }
+      else { state.favs.add(id); toast('찜한 가게에 담았어요'); }
+      saveFavs();
+      render();
+      return;
+    }
+    const copyBtn = e.target.closest ? e.target.closest('[data-copy]') : null;
+    if (copyBtn) {
+      const text = copyBtn.getAttribute('data-copy');
+      copyText(text).then(function(ok){
+        toast(ok ? '주소를 복사했어요' : '복사가 안 되면 주소를 길게 눌러 선택해 주세요');
+      });
+    }
+  });
+}
+
+/* ---------- init ---------- */
+buildChips();
+bindEvents();
+render();
+</script>
+</body>
+</html>
