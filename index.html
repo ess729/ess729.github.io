@@ -221,6 +221,34 @@ button{font-family:inherit}
   .lead{font-size:16px; max-width:32em}
 }
 
+/* ---------- 대표 프로젝트 (플래그십 배너) ---------- */
+.flag-head{display:flex; align-items:flex-end; justify-content:space-between; gap:6px 10px; margin:22px 4px 10px; flex-wrap:wrap}
+.flag-head h2{margin:0; display:flex; align-items:center; gap:8px; font-family:var(--serif); font-weight:800; font-size:clamp(19px, 5vw, 24px); letter-spacing:.04em}
+.flag-sub{margin:0; font-size:12.5px; color:var(--ink-2); line-height:1.5}
+.flag-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px}
+.flag{
+  position:relative; display:flex; flex-direction:column; gap:5px; min-width:0; padding:13px 13px 12px;
+  border-radius:20px; border:1px solid var(--gold-line); color:var(--ink); text-decoration:none; overflow:hidden; isolation:isolate;
+  background:linear-gradient(152deg, rgba(45,212,191,.16) 0%, rgba(59,130,246,.18) 48%, rgba(245,196,81,.14) 100%), var(--card);
+  box-shadow:0 14px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .12s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.flag::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(220px 130px at 100% 0%, rgba(255,255,255,.13), transparent 70%)}
+.flag:hover{border-color:var(--gold); box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.flag:active{transform:scale(.985)}
+.flag-tag{display:inline-flex; align-items:center; align-self:flex-start; font-size:10.5px; font-weight:800; letter-spacing:.08em; padding:3px 8px; border-radius:999px; background:var(--seal-bg); border:1px solid var(--gold-line); color:var(--gold); white-space:nowrap; line-height:1.4}
+.flag-name{font-family:var(--serif); font-size:clamp(15px, 4.2vw, 21px); font-weight:800; line-height:1.32; letter-spacing:.01em; word-break:keep-all}
+.flag-desc{font-size:11.8px; color:var(--ink-2); line-height:1.55; word-break:keep-all}
+.flag-go{margin-top:auto; padding-top:3px; display:inline-flex; align-items:center; gap:6px; font-size:12.3px; font-weight:800; color:var(--gold); letter-spacing:.02em}
+.flag-go .arr{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; border:1px solid var(--gold-line); font-size:11px; line-height:1}
+.flag.robot{border-color:var(--son-line)}
+.flag.robot .flag-tag{color:var(--son-teal); border-color:var(--son-line)}
+.flag.robot .flag-go{color:var(--son-teal)}
+.flag.robot .flag-go .arr{border-color:var(--son-line)}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]) .flag{background:linear-gradient(152deg, rgba(45,165,155,.2) 0%, rgba(59,130,246,.14) 48%, rgba(224,185,95,.24) 100%), var(--card-2)}
+}
+
 /* ---------- 여덟 전각 ---------- */
 .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin:30px 4px 12px; flex-wrap:wrap}
 .section-head h2{
@@ -351,6 +379,28 @@ button{font-family:inherit}
         <a class="btn gold" href="/okgyeongdae/"><span aria-hidden="true">🏛️</span><span data-ko="옥경대 들어가기" data-en="Enter Okgyeongdae">옥경대 들어가기</span></a>
         <a class="btn ghost" href="#halls"><span aria-hidden="true">🏮</span><span data-ko="여덟 전각" data-en="Eight Halls">여덟 전각</span></a>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= 대표 프로젝트 (플래그십) ================= -->
+  <section id="flagship" aria-labelledby="flagTitle">
+    <div class="flag-head">
+      <h2 id="flagTitle"><span aria-hidden="true">⚡</span><span data-ko="대표 프로젝트" data-en="Flagship Projects">대표 프로젝트</span></h2>
+      <p class="flag-sub" data-ko="여덟 전각 위에 선 두 플래그십 — 누르면 바로 열립니다." data-en="Two flagship projects above the eight halls — tap to open.">여덟 전각 위에 선 두 플래그십 — 누르면 바로 열립니다.</p>
+    </div>
+    <div class="flag-grid">
+      <a class="flag mind" href="/mind/">
+        <span class="flag-tag" data-ko="메인 플래그십" data-en="Main flagship">메인 플래그십</span>
+        <span class="flag-name" data-ko="⚡🌊 유식 9식 · 3트랙 의식 체험관" data-en="⚡🌊 Nine Consciousnesses · 3-Track Hall">⚡🌊 유식 9식 · 3트랙 의식 체험관</span>
+        <span class="flag-desc" data-ko="통찰(감 ☵) · 형(진 ☳) · 합체(감 × 진) — 셋 다 만져 보고 20개 시나리오로 비교" data-en="Tongchal (Gam ☵), Jin (Jin ☳) and the hybrid — touch all three and compare on 20 scenarios">통찰(감 ☵) · 형(진 ☳) · 합체(감 × 진) — 셋 다 만져 보고 20개 시나리오로 비교</span>
+        <span class="flag-go"><span data-ko="체험관 열기" data-en="Open">체험관 열기</span><span class="arr" aria-hidden="true">→</span></span>
+      </a>
+      <a class="flag robot" href="/robot/">
+        <span class="flag-tag" data-ko="티저" data-en="Teaser">티저</span>
+        <span class="flag-name" data-ko="🤖 30cm EQ 미니로봇 · 마인드셀 티저" data-en="🤖 30 cm EQ Mini Robot · MindCell Teaser">🤖 30cm EQ 미니로봇 · 마인드셀 티저</span>
+        <span class="flag-desc" data-ko="선천 1:5에서 후천 3:1로 — 마음을 품은 30cm 미니로봇 개념 티저" data-en="From 1:5 to 3:1 — a concept teaser for a 30 cm robot that holds a heart">선천 1:5에서 후천 3:1로 — 마음을 품은 30cm 미니로봇 개념 티저</span>
+        <span class="flag-go"><span data-ko="티저 보기" data-en="View teaser">티저 보기</span><span class="arr" aria-hidden="true">→</span></span>
+      </a>
     </div>
   </section>
 

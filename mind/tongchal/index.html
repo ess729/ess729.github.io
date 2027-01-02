@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9식 × 마인드셀 · 의식 계층 지도</title>
+<meta name="description" content="유식 9식에서 영감을 얻은 5+1+1+1+1 의식·제어 계층 설계 개념 — 9식 계층 지도, 9노드 신호 흐름도(감각 5 + 의식·말나식·아뢰야식·아마라식, 경험 되먹임 아크), 자극 프리셋 4종과 단계별 재생, 자동 복귀 OFF vs ON 비교, 형제 통합 5대 대조 질문">
+<meta name="theme-color" content="#080b12">
+<meta name="color-scheme" content="dark">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   9식 × 마인드셀 · 의식 계층 지도
+   바탕: 다크 옵시디언(#070a11 · 카드 #111827)
+   색:   앰버골드(#f2c46d) = 9식 아마라식 · 평정 기준 · 공통 합의
+         민트시안(#5fe3d0) = 마음·리듬 축 · 기억 M · 자동 복귀
+         코랄(#fb7f8f)    = 7식 말나식 · 고착 경계 · 실기기 미실시
+         스카이(#9cc5ff)  = 제어·안전 축 · 전오식 센서 · 의식
+   글:   Pretendard(없으면 시스템 한글 산세리프), 숫자 JetBrains Mono
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --bg:#070a11; --card:#111827; --card3:#0d1422;
+  --ink:#f4f6fb; --silver:#d5dcea; --quiet:#a9b5c9; --faint:#93a0b5;
+  --gold:#f2c46d; --gold2:#ffdf9e; --gold-bg:rgba(242,196,109,.10); --gold-line:rgba(242,196,109,.46);
+  --mint:#5fe3d0; --mint2:#9df3e6; --mint-bg:rgba(95,227,208,.10); --mint-line:rgba(95,227,208,.42);
+  --coral:#fb7f8f; --coral2:#ffb1bb; --coral-bg:rgba(251,127,143,.11); --coral-line:rgba(251,127,143,.42);
+  --sky:#9cc5ff; --sky2:#c6ddff; --sky-bg:rgba(156,197,255,.10); --sky-line:rgba(156,197,255,.42);
+  --line-soft:rgba(150,172,210,.13); --line:rgba(150,172,210,.24); --line-strong:rgba(150,172,210,.42);
+  --sans:Pretendard, "Pretendard Variable", system-ui, -apple-system, "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow:0 18px 42px -30px rgba(0,0,0,.95), 0 1px 0 rgba(255,255,255,.03) inset;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(92% 38% at 50% -8%, rgba(62,78,152,.32) 0%, transparent 62%),
+    radial-gradient(58% 24% at 88% 4%, rgba(242,196,109,.08) 0%, transparent 70%),
+    linear-gradient(180deg, #0b101b 0%, #070a11 52%, #06080d 100%);
+  background-attachment:fixed;
+  color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.6;
+  word-break:keep-all; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent;
+  min-height:100vh; min-height:100dvh;
+}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:10px}
+
+#app{max-width:680px; margin:0 auto; padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+
+/* ── 머리 ── */
+.hero{padding:22px 16px 6px; text-align:center}
+.hero h1{margin:0; font-weight:800; letter-spacing:-.03em; line-height:1.15}
+.hero .h1a{display:block; font-size:min(max(24px, 6.4vw), 32px); color:#fff8ea; text-shadow:0 0 28px rgba(242,196,109,.16)}
+.hero .h1b{display:block; margin-top:4px; font-size:min(max(15px, 4.2vw), 19px); font-weight:700; color:var(--gold2); letter-spacing:-.01em}
+.hero .honest{
+  margin:12px auto 0; max-width:600px; padding:9px 12px; border-radius:13px; text-align:left;
+  background:rgba(13,20,34,.8); border:1px solid var(--line-soft);
+  color:var(--quiet); font-size:12px; line-height:1.62;
+}
+.hero .honest b{color:var(--gold2); font-weight:800}
+
+.wrap{padding:6px 14px 0}
+.panel{max-width:600px; margin:0 auto}
+.card{
+  background:linear-gradient(180deg, var(--card) 0%, var(--card3) 100%);
+  border:1px solid var(--line-soft); border-radius:18px; padding:13px;
+  box-shadow:var(--shadow); margin-top:12px;
+}
+.card h3{margin:0; font-weight:800; font-size:16px; line-height:1.35; color:var(--ink); letter-spacing:-.01em}
+.chd{display:flex; align-items:baseline; justify-content:space-between; gap:4px 10px; flex-wrap:wrap}
+.chd-s{font-size:11.3px; font-weight:600; color:var(--quiet); letter-spacing:-.01em}
+.hint{margin:8px 0 0; color:var(--quiet); font-size:12.6px; line-height:1.62}
+.hint b{color:var(--silver)}
+.hint.tiny{font-size:11.2px; color:var(--faint); margin-top:10px; line-height:1.6}
+
+/* ── 칩 · 배지 ── */
+.chip{display:inline-flex; align-items:center; gap:4px; font-size:11.6px; font-weight:800; padding:2px 8px; border-radius:999px; border:1px solid; white-space:nowrap; vertical-align:1px; line-height:1.5}
+.chip-control{color:var(--sky2); background:var(--sky-bg); border-color:var(--sky-line)}
+.chip-mind{color:var(--mint2); background:var(--mint-bg); border-color:var(--mint-line)}
+.chip-common{color:var(--gold2); background:var(--gold-bg); border-color:var(--gold-line)}
+.chip-sensor{color:#cdd8ec; background:rgba(205,216,236,.1); border-color:rgba(205,216,236,.34)}
+.bdg{display:inline-block; font-size:11.2px; font-weight:800; padding:2px 7px; border-radius:7px; border:1px solid; white-space:nowrap; line-height:1.5}
+.bdg-draft{color:var(--gold2); background:var(--gold-bg); border-color:var(--gold-line)}
+.bdg-sim{color:var(--mint2); background:var(--mint-bg); border-color:var(--mint-line)}
+.bdg-hw{color:var(--coral2); background:var(--coral-bg); border-color:var(--coral-line)}
+.bdgs{display:flex; flex-wrap:wrap; gap:5px}
+
+/* ── 탭 1 · 범례 ── */
+.lg-row{display:flex; align-items:flex-start; gap:8px; margin-top:8px; font-size:12.4px; color:var(--silver); line-height:1.55}
+.lg-row .chip{flex:0 0 auto; margin-top:1px}
+.stack-hint{margin:16px 2px 0; font-size:11.6px; color:var(--quiet); line-height:1.55; text-align:center}
+.stack-hint b{color:var(--gold2)}
+
+/* ── 탭 1 · 9식 계층 ── */
+.stack{margin-top:10px}
+.lcard{
+  --acc:var(--sky); --acc-bg:var(--sky-bg); --acc-line:var(--sky-line);
+  position:relative; border-radius:16px; border:1px solid var(--line-soft);
+  background:linear-gradient(180deg, var(--card) 0%, var(--card3) 100%);
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.l9{--acc:var(--gold); --acc-bg:var(--gold-bg); --acc-line:var(--gold-line);
+  border-color:var(--gold-line);
+  box-shadow:0 20px 46px -30px rgba(0,0,0,.95), 0 0 34px -20px rgba(242,196,109,.55);}
+.l8{--acc:var(--mint); --acc-bg:var(--mint-bg); --acc-line:var(--mint-line)}
+.l7{--acc:var(--coral); --acc-bg:var(--coral-bg); --acc-line:var(--coral-line)}
+.l6{--acc:var(--sky); --acc-bg:var(--sky-bg); --acc-line:var(--sky-line)}
+.sgroup{--acc:var(--sky); --acc-bg:var(--sky-bg); --acc-line:var(--sky-line)}
+.conn{width:2px; height:14px; margin-left:33px; border-radius:2px;
+  background:linear-gradient(180deg, rgba(242,196,109,.55) 0%, rgba(150,172,210,.16) 100%);}
+.lhead{display:flex; align-items:center; gap:10px; width:100%; padding:12px; min-height:66px; text-align:left; transition:background .15s}
+.lhead:active{background:rgba(255,255,255,.03)}
+.num{
+  flex:0 0 auto; width:42px; height:42px; border-radius:13px; display:grid; place-items:center;
+  font:800 17px/1 var(--mono); color:var(--acc); background:var(--acc-bg); border:1px solid var(--acc-line);
+}
+.l9 .num{box-shadow:0 0 18px -6px rgba(242,196,109,.55)}
+.lmain{flex:1 1 auto; min-width:0; display:block}
+.ltop{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
+.nm{font-weight:800; font-size:16.5px; letter-spacing:-.015em; color:var(--ink); line-height:1.3}
+.hanja{font-size:12.5px; font-weight:600; color:var(--quiet); letter-spacing:.02em; line-height:1.3}
+.lsub{display:block; margin-top:2px; font-size:12px; color:var(--quiet); line-height:1.45}
+.rchip{flex:0 0 auto; font-size:11px; font-weight:800; padding:3px 7px; border-radius:8px; border:1px solid var(--acc-line); color:var(--acc); background:var(--acc-bg); white-space:nowrap}
+.chev{flex:0 0 auto; width:18px; height:18px; color:var(--faint); transition:transform .2s}
+[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+.det{border-top:1px solid var(--line-soft); padding:12px 13px 13px; background:rgba(6,10,18,.36)}
+.kv{margin:0; display:grid; gap:9px}
+.kv > div{display:grid; grid-template-columns:74px minmax(0,1fr); gap:8px; align-items:start}
+.kv dt{font-size:11.2px; font-weight:700; color:var(--faint); padding-top:2px; letter-spacing:.01em; line-height:1.5}
+.kv dd{margin:0; font-size:13.3px; line-height:1.62; color:var(--silver)}
+.kv dd .chip{margin-right:4px}
+.dnote{margin:10px 0 0; padding:8px 10px; border-radius:10px; background:rgba(242,196,109,.06); border:1px solid rgba(242,196,109,.22); font-size:11.8px; line-height:1.58; color:#ead4a9}
+
+/* 전오식 묶음 */
+.sgroup-head{display:flex; align-items:center; gap:10px; padding:12px 12px 10px}
+.sgroup-head .num{font-size:12.5px; letter-spacing:-.04em}
+.sensor{border-top:1px solid var(--line-soft)}
+.shead{display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; min-height:54px; text-align:left; transition:background .15s}
+.shead:active{background:rgba(255,255,255,.03)}
+.snum{flex:0 0 auto; width:28px; height:28px; border-radius:9px; display:grid; place-items:center; font:800 12.5px/1 var(--mono); color:var(--acc); background:var(--acc-bg); border:1px solid var(--acc-line)}
+.stxt{flex:1 1 auto; min-width:0; display:block}
+.st1{display:flex; align-items:baseline; gap:6px}
+.st1 b{font-size:14.6px; font-weight:800; color:var(--ink); line-height:1.3}
+.st1 i{font-style:normal; font-size:11.8px; color:var(--quiet); font-weight:600; line-height:1.3}
+.st2{display:block; font-size:11.6px; color:var(--quiet); line-height:1.4; margin-top:1px}
+.sensor .det{padding:10px 12px 12px}
+.sensor .chev{width:16px; height:16px}
+
+/* ── 탭 2 · 신호 흐름 ── */
+.presets{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px}
+.preset{display:flex; flex-direction:column; align-items:flex-start; gap:1px; width:100%; min-width:0; min-height:78px; padding:10px 11px; border-radius:14px; border:1px solid var(--line-soft); background:rgba(8,12,21,.6); text-align:left; transition:border-color .15s, background .15s}
+.preset b{font-size:13.8px; font-weight:800; color:var(--ink); line-height:1.35}
+.preset .p-s{font-size:11.2px; color:var(--quiet); line-height:1.45}
+.preset .p-sen{margin-top:3px; font-size:10.7px; font-weight:800; color:var(--sky2); line-height:1.4; letter-spacing:.01em}
+.preset[aria-pressed="true"]{border-color:var(--gold-line); background:rgba(242,196,109,.08)}
+.preset[aria-pressed="true"] b{color:var(--gold2)}
+.preset[aria-pressed="true"] .p-sen{color:var(--gold2)}
+.preset:active{transform:scale(.992)}
+
+.swrow{display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:58px; padding:10px 12px; margin-top:10px; border-radius:14px; border:1px solid var(--line-soft); background:rgba(8,12,21,.6); text-align:left; transition:border-color .15s}
+.swrow[aria-checked="false"]{border-color:var(--coral-line)}
+.sw-t{flex:1 1 auto; min-width:0; display:block}
+.sw-t b{display:block; font-size:13.8px; font-weight:800; color:var(--ink); line-height:1.4}
+.sw-t span{display:block; margin-top:2px; font-size:11.6px; color:var(--quiet); line-height:1.45}
+.switch{flex:0 0 auto; width:52px; height:30px; border-radius:999px; background:rgba(95,227,208,.3); border:1px solid var(--mint-line); position:relative; transition:background .2s, border-color .2s}
+.knob{position:absolute; top:3px; left:25px; width:22px; height:22px; border-radius:50%; background:#eafffb; box-shadow:0 2px 6px rgba(0,0,0,.5); transition:left .2s, background .2s}
+.swrow[aria-checked="false"] .switch{background:rgba(251,127,143,.28); border-color:var(--coral-line)}
+.swrow[aria-checked="false"] .knob{left:3px; background:#ffe9ec}
+
+/* ── 9노드 흐름도 (SVG) ── */
+.dgm{display:block; width:100%; height:auto; margin-top:6px; overflow:visible}
+.dgm text{font-family:var(--sans); -webkit-user-select:none; user-select:none}
+.dgm .nd{cursor:default; outline:none}
+.dgm .nd.lit{cursor:pointer}
+.dgm .nd .hit{fill:transparent}
+.dgm .nd .disc{fill:#0d1524; stroke:rgba(150,172,210,.42); stroke-width:1.6; transition:fill .25s, stroke .25s, stroke-width .2s}
+.dgm .nd .halo{fill:none; stroke:var(--c); stroke-width:1.6; opacity:0; transition:opacity .25s}
+.dgm .nd .dnum{font-family:var(--mono); font-weight:700; font-size:19px; fill:var(--quiet)}
+.dgm .nd .glyph{font-size:19px; font-weight:800; fill:var(--silver)}
+.dgm .nd .nlbl{font-size:12.5px; font-weight:800; fill:var(--silver)}
+.dgm .nd .ncap{font-size:10.5px; font-weight:600; fill:var(--faint)}
+.dgm .n1,.dgm .n2,.dgm .n3,.dgm .n4,.dgm .n5,.dgm .n6{--c:#9cc5ff; --fillc:rgba(156,197,255,.22); --glow:rgba(156,197,255,.75)}
+.dgm .n7{--c:#fb7f8f; --fillc:rgba(251,127,143,.22); --glow:rgba(251,127,143,.75)}
+.dgm .n8{--c:#5fe3d0; --fillc:rgba(95,227,208,.20); --glow:rgba(95,227,208,.7)}
+.dgm .n9{--c:#f2c46d; --fillc:rgba(242,196,109,.22); --glow:rgba(242,196,109,.8)}
+.dgm .n9 .disc{stroke:rgba(242,196,109,.55); stroke-width:1.8}
+.dgm .n9 .dnum{fill:var(--gold2)}
+.dgm .nd.lit .disc{fill:var(--fillc); stroke:var(--c); stroke-width:2.1}
+.dgm .nd.lit .halo{opacity:.34}
+.dgm .nd.lit .dnum,.dgm .nd.lit .glyph{fill:#ffffff}
+.dgm .n9.lit .dnum{fill:var(--gold2)}
+.dgm .nd.lit .nlbl{fill:var(--ink)}
+.dgm .nd.lit .ncap{fill:var(--silver)}
+.dgm .nd.past{opacity:.6}
+.dgm .nd.cur .disc{stroke-width:2.9; filter:drop-shadow(0 0 6px var(--glow))}
+.dgm .nd.cur .halo{opacity:1}
+.dgm .nd.strong .halo{opacity:.8; stroke-dasharray:3 4; animation:halof 1.4s linear infinite}
+.dgm .nd:focus-visible .disc{stroke:var(--gold2); stroke-width:2.8}
+.dgm .sline{fill:none; stroke:rgba(150,172,210,.24); stroke-width:1.6; stroke-linecap:round; transition:stroke .25s}
+.dgm .sline.on{stroke:rgba(156,197,255,.62); stroke-width:2}
+.dgm .sline.on.strong{stroke:rgba(156,197,255,.98); stroke-width:2.4}
+.dgm .sline.cur{stroke:var(--sky2); stroke-width:2.6; stroke-dasharray:5 6; animation:dashflow .7s linear infinite}
+.dgm .lnk-g .lnk{stroke:rgba(150,172,210,.24); stroke-width:2; stroke-linecap:round; transition:stroke .25s}
+.dgm .lnk-g .lnk-ah{fill:rgba(150,172,210,.34); transition:fill .25s}
+.dgm .lnk-g.to7{--lc:#fb7f8f}
+.dgm .lnk-g.to8{--lc:#5fe3d0}
+.dgm .lnk-g.to9{--lc:#f2c46d}
+.dgm .lnk-g.on .lnk{stroke:rgba(156,197,255,.55)}
+.dgm .lnk-g.on .lnk-ah{fill:rgba(156,197,255,.66)}
+.dgm .lnk-g.cur .lnk{stroke:var(--lc); stroke-width:2.6; stroke-dasharray:5 6; animation:dashflow .7s linear infinite}
+.dgm .lnk-g.cur .lnk-ah{fill:var(--lc)}
+.dgm .fb .fbarc{fill:none; stroke:rgba(95,227,208,.42); stroke-width:1.7; stroke-dasharray:2.5 5.5; stroke-linecap:round}
+.dgm .fb .fbah{fill:rgba(95,227,208,.42)}
+.dgm .fb .fbtxt{font-size:11px; font-weight:800; fill:var(--mint2); opacity:.8}
+.dgm .fb .fbsub{font-size:9.6px; font-weight:600; fill:var(--quiet)}
+.dgm .fb.on .fbarc{stroke:var(--mint2); stroke-width:2.4; animation:dashflowfb 1.05s linear infinite}
+.dgm .fb.on .fbah{fill:var(--mint2)}
+.dgm .fb.on .fbtxt{opacity:1}
+.dgm .fb.on .fbsub{fill:var(--mint2)}
+.dgnote{margin:6px 0 0; font-size:11.8px; color:var(--quiet); line-height:1.55; text-align:center}
+.dgnote b{color:var(--mint2); font-weight:800}
+@keyframes dashflow{to{stroke-dashoffset:-22}}
+@keyframes dashflowfb{to{stroke-dashoffset:-24}}
+@keyframes halof{to{stroke-dashoffset:-14}}
+
+/* ── 재생 컨트롤 ── */
+.ctls{display:grid; grid-template-columns:1fr .9fr 1.32fr .9fr; gap:6px; margin-top:11px}
+.ctl{display:flex; align-items:center; justify-content:center; gap:4px; min-height:46px; padding:4px 3px; border-radius:12px; border:1px solid var(--line-soft); background:rgba(8,12,21,.66); color:var(--silver); font-size:12px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; transition:background .15s, border-color .15s, transform .1s}
+.ctl svg{width:15px; height:15px; flex:0 0 auto; display:block}
+.ctl:active{transform:scale(.97)}
+.ctl-main{border-color:var(--mint-line); color:var(--mint2); background:rgba(95,227,208,.09)}
+.ctl-main .ic-pause{display:none}
+.ctl-main.playing{border-color:var(--gold-line); color:var(--gold2); background:rgba(242,196,109,.1)}
+.ctl-main.playing .ic-play{display:none}
+.ctl-main.playing .ic-pause{display:block}
+.ctl[disabled]{opacity:.36; cursor:default}
+.ctl[disabled]:active{transform:none}
+
+/* ── 지금 단계 카드 ── */
+.st-text{margin:9px 0 0; font-size:13.8px; line-height:1.65; color:var(--silver); min-height:68px}
+.st-kgl{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:11.2px; font-weight:800; color:var(--quiet); letter-spacing:.02em}
+.st-kgl::after{content:""; flex:1 1 auto; height:1px; background:var(--line-soft)}
+.bal{margin-top:8px}
+.bal-lab{display:flex; justify-content:space-between; font-size:11.4px; font-weight:700; color:var(--quiet); margin-bottom:5px}
+.bal-lab span:first-child{color:var(--gold2)}
+.bal-lab span:last-child{color:var(--coral2)}
+.bal-track{display:flex; height:14px; border-radius:999px; overflow:hidden; background:rgba(255,255,255,.05); border:1px solid var(--line-soft)}
+.bal-a{display:block; flex:0 0 auto; height:100%; width:75%; background:linear-gradient(90deg, #f2c46d, #5fe3d0); transition:width .45s ease}
+.bal-b{display:block; flex:0 0 auto; height:100%; width:25%; background:linear-gradient(90deg, #fb7f8f, #c95364); transition:width .45s ease}
+.bal-state{margin-top:7px; font-size:12.6px; font-weight:800; color:var(--ink); text-align:center; min-height:20px}
+.mstates{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+.mstate{padding:9px 10px; border-radius:12px; background:rgba(8,12,21,.55); border:1px solid var(--line-soft)}
+.mstate span{display:block; font-size:11px; color:var(--faint); font-weight:700; line-height:1.4}
+.mstate b{display:block; margin-top:2px; font-size:12.8px; font-weight:800; color:var(--silver); line-height:1.4}
+.mstate b.hot{color:var(--coral2)}
+.mstate b.good{color:var(--mint2)}
+
+/* ── OFF vs ON 한눈 비교 벤치마크 ── */
+.bm{margin-top:12px; padding:11px 11px 10px; border-radius:14px; border:1px solid var(--line-soft); background:rgba(8,12,21,.55)}
+.bm-off{border-color:rgba(251,127,143,.32)}
+.bm-on{border-color:rgba(95,227,208,.34)}
+.bm-head{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
+.bm-head b{font-size:14px; font-weight:800}
+.bm-off .bm-head b{color:var(--coral2)}
+.bm-on .bm-head b{color:var(--mint2)}
+.bm-head .bm-sub{font-size:11.4px; font-weight:600; color:var(--quiet)}
+.wave{display:block; width:100%; height:auto; margin-top:5px}
+.wave .wref{stroke:rgba(242,196,109,.42); stroke-width:1; stroke-dasharray:3 4}
+.wave .wbase{stroke:rgba(150,172,210,.22); stroke-width:1}
+.wave .wax{font-family:var(--sans); font-size:8.6px; fill:var(--faint); font-weight:600}
+.wave .wtxt{font-family:var(--sans); font-size:9.6px; font-weight:800}
+.wave .curve{fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; animation:draw 1.5s ease .25s forwards}
+.wave .tick{stroke-width:1.2; stroke-dasharray:2.5 3}
+.bm-off .curve{stroke:var(--coral)}
+.bm-on .curve{stroke:var(--mint)}
+.bm-off .tick{stroke:rgba(251,127,143,.75)}
+.bm-on .tick{stroke:rgba(95,227,208,.8)}
+.bm-off .wtxt{fill:var(--coral2)}
+.bm-on .wtxt{fill:var(--mint2)}
+.bm-cmp{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:5px}
+.bm-cmp li{display:grid; grid-template-columns:78px minmax(0,1fr); gap:8px; align-items:start; font-size:12.1px; line-height:1.52}
+.bm-cmp span{font-size:10.8px; font-weight:800; color:var(--faint); padding-top:1px; line-height:1.6}
+.bm-cmp b{font-weight:700; color:var(--silver)}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ── 탭 3 · 대조 질문 ── */
+.prog{margin-top:10px}
+.prog-row{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.prog-row b{font-size:13px; font-weight:800; color:var(--ink)}
+.prog-track{height:8px; margin-top:6px; border-radius:999px; background:rgba(255,255,255,.06); overflow:hidden}
+.prog-fill{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, #f2c46d, #5fe3d0); transition:width .25s ease}
+.qlist{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:10px}
+.q{border-radius:16px; border:1px solid var(--line-soft); background:linear-gradient(180deg, var(--card) 0%, var(--card3) 100%); padding:8px 12px 8px; box-shadow:var(--shadow); transition:border-color .15s}
+.q.checked{border-color:var(--mint-line)}
+.q-check{display:flex; align-items:center; gap:9px; min-height:44px; cursor:pointer}
+.q-check input{
+  -webkit-appearance:none; appearance:none; flex:0 0 auto; width:24px; height:24px; margin:0;
+  border-radius:8px; border:2px solid var(--line-strong); background:rgba(5,8,15,.6);
+  position:relative; cursor:pointer; transition:background .15s, border-color .15s;
+}
+.q-check input:checked{background:var(--mint); border-color:var(--mint2)}
+.q-check input:checked::after{
+  content:""; position:absolute; left:6px; top:2px; width:6px; height:12px;
+  border:solid #06231f; border-width:0 3px 3px 0; transform:rotate(45deg);
+}
+.q-num{flex:0 0 auto; width:26px; height:26px; border-radius:9px; display:grid; place-items:center; font:800 12.5px/1 var(--mono); color:var(--gold2); background:var(--gold-bg); border:1px solid var(--gold-line)}
+.q-title{flex:1 1 auto; font-size:14.6px; font-weight:800; color:var(--ink); line-height:1.35}
+.q.checked .q-title{color:var(--mint2)}
+.q-desc{margin:0 0 0 31px; font-size:12.4px; color:var(--quiet); line-height:1.6}
+.q textarea{
+  display:block; width:100%; margin-top:9px; min-height:58px; padding:9px 11px; border-radius:11px;
+  border:1px solid var(--line-soft); background:rgba(5,8,15,.72); color:var(--ink);
+  font:inherit; font-size:13.2px; line-height:1.55; resize:vertical;
+}
+.q textarea::placeholder{color:#7d899d}
+.q textarea:focus{outline:none; border-color:var(--gold-line); box-shadow:0 0 0 3px rgba(242,196,109,.12)}
+.q-foot{display:flex; justify-content:flex-end; min-height:17px; margin-top:2px}
+.q-saved{font-size:11px; font-weight:700; color:var(--mint2); opacity:0; transition:opacity .2s}
+.q-saved.show{opacity:1}
+.stlist{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:9px}
+.stlist li{display:flex; align-items:flex-start; gap:8px; font-size:12.4px; color:var(--silver); line-height:1.58}
+.stlist .bdg{flex:0 0 auto; margin-top:1px}
+
+/* ── 푸터 ── */
+.foot{margin:20px 6px 0; text-align:center; font-size:12px; color:var(--quiet); line-height:1.7}
+.foot b{display:block; font-size:13px; font-weight:800; color:var(--gold2); letter-spacing:.1em}
+.foot span{display:block; margin-top:2px; font-size:10.8px; color:var(--faint)}
+
+/* ── 아래 탭 바 (불투명) ── */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  background:#080c14; border-top:1px solid rgba(150,172,210,.18);
+  box-shadow:0 -12px 30px -18px rgba(0,0,0,.9);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar-in{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; max-width:680px; margin:0 auto; padding:6px 8px}
+.tab{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  min-height:52px; padding:4px 2px; border-radius:12px; color:var(--quiet);
+  font-size:11.6px; font-weight:700; letter-spacing:-.01em; line-height:1.25;
+  transition:color .15s, background .15s;
+}
+.tab svg{width:21px; height:21px; display:block}
+.tab[aria-selected="true"]{color:var(--gold2); background:rgba(242,196,109,.1); box-shadow:0 0 0 1px rgba(242,196,109,.32) inset}
+.tab:active{transform:scale(.98)}
+
+@media (min-width:720px){
+  #app{max-width:720px}
+  .panel{max-width:640px}
+  .hero{padding-top:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bal-a, .bal-b, .chev, .prog-fill, .switch, .knob{transition:none}
+  .dgm .sline.cur, .dgm .lnk-g.cur .lnk, .dgm .fb.on .fbarc, .dgm .nd.strong .halo{animation:none}
+  .wave .curve{animation:none; stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <nav aria-label="3트랙 허브" style="padding:12px 16px 0"><a href="../" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid rgba(150,172,210,.34);color:#a9b5c9;text-decoration:none;font:600 12px/1.4 Pretendard,system-ui,sans-serif">← 3트랙 허브</a></nav>
+  <header class="hero">
+    <h1><span class="h1a">9식 × 마인드셀</span><span class="h1b">의식 계층 지도</span></h1>
+    <p class="honest"><b>정직한 안내</b> — 유식 9식에서 영감을 얻은 <b>5+1+1+1+1</b> 의식·제어 계층 설계 개념입니다. 전통 유식학의 정설은 8식(아뢰야식까지)이고, 9식(아마라식·무구식)은 진제 계통과 중국 불교에서 확장된 개념입니다. ‘불교 9식을 과학적으로 구현했다’는 뜻이 아닙니다.</p>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ══════════════ 탭 1 · 9식 계층 지도 ══════════════ -->
+    <section class="panel" id="tab-map" role="tabpanel" aria-labelledby="tb-map">
+
+      <div class="card">
+        <div class="chd"><h3>5 + 1 + 1 + 1 + 1 = 9</h3><span class="chd-s">계층 지도 읽는 법</span></div>
+        <p class="hint">카드를 누르면 <b>한자·뜻 · 로봇 역할 · 마인드셀 대응 · 형제 분담 영역 · 현재 상태 배지</b>가 펼쳐집니다.</p>
+        <p class="hint tiny">지도 전체는 <span class="bdg bdg-draft">[설계 초안]</span> — 6~9식은 모듈의 <span class="bdg bdg-sim">[SW 모의 검증 완료]</span> 범위이고, 1~5식 센서와 실기기는 <span class="bdg bdg-hw">[실기기 미실시]</span>입니다.</p>
+        <div class="lg-row"><span class="chip chip-control">제어·안전 축</span><span>1~5식 센서 · 7식 안전 인터록(비상정지 우선)</span></div>
+        <div class="lg-row"><span class="chip chip-mind">마음·리듬 축</span><span>6식 반응 R · 8식 기억 M · 9식 성찰 F · 7식 균형 복귀</span></div>
+        <div class="lg-row"><span class="chip chip-common">공통 합의</span><span>7식 인터록·복귀는 공동, 9식 최상위 원칙은 양쪽 합의로만 변경</span></div>
+      </div>
+
+      <p class="stack-hint"><b>▲</b> 신호는 아래(전오식)에서 위(아마라식)로 흐릅니다 — <b>신호 흐름</b> 탭에서 따라가 보세요.</p>
+
+      <div class="stack">
+
+        <!-- 제9식 -->
+        <article class="lcard l9">
+          <button class="lhead" type="button" id="h9" aria-expanded="false" aria-controls="d9">
+            <span class="num" aria-hidden="true">9</span>
+            <span class="lmain">
+              <span class="ltop"><span class="nm">아마라식</span><span class="hanja">阿摩羅識</span></span>
+              <span class="lsub">청정 중심 · 성찰 F · 후천 3:1 평정심</span>
+            </span>
+            <span class="rchip">성찰 F</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="det" id="d9" hidden>
+            <dl class="kv">
+              <div><dt>한자와 뜻</dt><dd>아마라식(阿摩羅識) · 무구식(無垢識) — 때 묻지 않은 청정한 중심. 흔들림 없이 돌아갈 기준이 있는 자리.</dd></div>
+              <div><dt>로봇 역할</dt><dd>최상위 평정심 기준과 윤리·안전 원칙(동본·홍익·공영)을 지킨다. 어떤 자극에도 원칙을 바꾸지 않는다.</dd></div>
+              <div><dt>마인드셀</dt><dd><span class="chip chip-mind">성찰 F</span> 후천 3:1 평정심 리듬의 기준점</dd></div>
+              <div><dt>형제 분담</dt><dd><span class="chip chip-common">공통 합의</span> 마음·리듬 축이 성찰을 맡고, 최상위 원칙은 양쪽 합의로만 바꾼다</dd></div>
+              <div><dt>현재 상태</dt><dd><span class="bdgs"><span class="bdg bdg-sim">[SW 모의 검증 완료]</span><span class="bdg bdg-hw">[실기기 미실시]</span></span></dd></div>
+              <div><dt>대조 질문</dt><dd>⑤ 9식 최상위 원칙 변경 불가 규칙</dd></div>
+            </dl>
+            <p class="dnote">알아 두기 — 전통 유식학의 정설은 8식까지이고, 9식(아마라식)은 진제 계통과 중국 불교에서 확장된 개념입니다.</p>
+          </div>
+        </article>
+
+        <div class="conn" aria-hidden="true"></div>
+
+        <!-- 제8식 -->
+        <article class="lcard l8">
+          <button class="lhead" type="button" id="h8" aria-expanded="false" aria-controls="d8">
+            <span class="num" aria-hidden="true">8</span>
+            <span class="lmain">
+              <span class="ltop"><span class="nm">아뢰야식</span><span class="hanja">阿賴耶識</span></span>
+              <span class="lsub">장기 기억 · 기억 M</span>
+            </span>
+            <span class="rchip">기억 M</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="det" id="d8" hidden>
+            <dl class="kv">
+              <div><dt>한자와 뜻</dt><dd>아뢰야식(阿賴耶識) — 저장식(藏識). 경험이 쌓여 성향이 되는 장기 기억의 창고.</dd></div>
+              <div><dt>로봇 역할</dt><dd>경험을 장기 기억에 저장하고, 비슷한 상황이 오면 꺼내 참조한다.</dd></div>
+              <div><dt>마인드셀</dt><dd><span class="chip chip-mind">기억 M</span> 천천히 쌓이고 오래 남는 결</dd></div>
+              <div><dt>형제 분담</dt><dd><span class="chip chip-mind">마음·리듬 축</span> 기억의 보존·삭제 기준은 제어·안전 축과 함께 정한다</dd></div>
+              <div><dt>현재 상태</dt><dd><span class="bdgs"><span class="bdg bdg-sim">[SW 모의 검증 완료]</span><span class="bdg bdg-hw">[실기기 미실시]</span></span></dd></div>
+              <div><dt>대조 질문</dt><dd>④ 8식 장기 기억 보존·삭제 기준</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="conn" aria-hidden="true"></div>
+
+        <!-- 제7식 -->
+        <article class="lcard l7">
+          <button class="lhead" type="button" id="h7" aria-expanded="false" aria-controls="d7">
+            <span class="num" aria-hidden="true">7</span>
+            <span class="lmain">
+              <span class="ltop"><span class="nm">말나식</span><span class="hanja">末那識</span></span>
+              <span class="lsub">자아 · 방어 · 항상성 게이트</span>
+            </span>
+            <span class="rchip">안전·방어</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="det" id="d7" hidden>
+            <dl class="kv">
+              <div><dt>한자와 뜻</dt><dd>말나식(末那識) — ‘나’를 붙잡는 식. 자아를 세우고 나를 경계하며, 과한 반응을 누르는 항상성의 자리.</dd></div>
+              <div><dt>로봇 역할</dt><dd>자기 경계를 유지하고 위협 앞에서 방어 태세를 취한다. 다만 과한 반응이 고착되지 않게 눌러 9식 기준으로 돌려놓는다.</dd></div>
+              <div><dt>마인드셀</dt><dd><span class="chip chip-sensor">항상성 게이트</span> 반응 R과 성찰 F 사이에서 과반응을 누르고 고착을 푸는 접점</dd></div>
+              <div><dt>형제 분담</dt><dd><span class="chip chip-common">공동</span> 제어·안전 축은 안전 인터록·비상정지를, 마음·리듬 축은 과반응 억제·자동 균형 복귀를 맡는다</dd></div>
+              <div><dt>현재 상태</dt><dd><span class="bdgs"><span class="bdg bdg-sim">[SW 모의 검증 완료]</span><span class="bdg bdg-hw">[실기기 미실시]</span></span></dd></div>
+              <div><dt>대조 질문</dt><dd>③ 7식 안전 복귀 우선권</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="conn" aria-hidden="true"></div>
+
+        <!-- 제6식 -->
+        <article class="lcard l6">
+          <button class="lhead" type="button" id="h6" aria-expanded="false" aria-controls="d6">
+            <span class="num" aria-hidden="true">6</span>
+            <span class="lmain">
+              <span class="ltop"><span class="nm">의식</span><span class="hanja">意識</span></span>
+              <span class="lsub">통합 인지 · 반응 R</span>
+            </span>
+            <span class="rchip">반응 R</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="det" id="d6" hidden>
+            <dl class="kv">
+              <div><dt>한자와 뜻</dt><dd>의식(意識) — 여섯 감각을 모아 지금 상황을 읽고 판단하는 통합 인지.</dd></div>
+              <div><dt>로봇 역할</dt><dd>지금 들어온 입력을 하나로 모아 의미를 붙이고 즉각 반응을 결정한다. 짧게 붙들고 있는 단기 작업 기억을 함께 쓴다.</dd></div>
+              <div><dt>마인드셀</dt><dd><span class="chip chip-mind">반응 R</span> 빠르게 반응하는 결 + 단기 작업 기억</dd></div>
+              <div><dt>형제 분담</dt><dd><span class="chip chip-mind">마음·리듬 축</span> 판단·명령의 접점은 제어·안전 축과 나눠 가진다</dd></div>
+              <div><dt>현재 상태</dt><dd><span class="bdgs"><span class="bdg bdg-sim">[SW 모의 검증 완료]</span><span class="bdg bdg-hw">[실기기 미실시]</span></span></dd></div>
+              <div><dt>대조 질문</dt><dd>② 6식 → 7식 승격 조건</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="conn" aria-hidden="true"></div>
+
+        <!-- 제1~5식 전오식 -->
+        <article class="lcard sgroup">
+          <div class="sgroup-head">
+            <span class="num" aria-hidden="true">1–5</span>
+            <span class="lmain">
+              <span class="ltop"><span class="nm">전오식</span><span class="hanja">前五識</span></span>
+              <span class="lsub">다섯 감각의 입력층 · 센서 — 안·이·비·설·신</span>
+            </span>
+          </div>
+
+          <div class="sensor">
+            <button class="shead" type="button" id="h1" aria-expanded="false" aria-controls="d1">
+              <span class="snum" aria-hidden="true">1</span>
+              <span class="stxt"><span class="st1"><b>안식</b><i>眼識</i></span><span class="st2">시각 · 카메라·거리 센서</span></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="det" id="d1" hidden>
+              <dl class="kv">
+                <div><dt>한자와 뜻</dt><dd>안식(眼識) — 눈이 빛을 받아들여 ‘본다’는 앎이 일어나는 자리.</dd></div>
+                <div><dt>로봇 역할</dt><dd>카메라로 앞을 보고, 거리 센서로 가까운 장애물을 읽는다.</dd></div>
+                <div><dt>마인드셀</dt><dd><span class="chip chip-sensor">센서</span> 시각 입력</dd></div>
+                <div><dt>형제 분담</dt><dd><span class="chip chip-control">제어·안전 축</span> 센서 입력</dd></div>
+                <div><dt>현재 상태</dt><dd><span class="bdgs"><span class="bdg bdg-draft">[설계 초안]</span><span class="bdg bdg-hw">[실기기 미실시]</span></span></dd></div>
+                <div><dt>대조 질문</dt><dd>① 1~5식 센서 우선순위</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="sensor">
+            <button class="shead" type="button" id="h2" aria-expanded="false" aria-controls="d2">
+              <span class="snum" aria-hidden="true">2</span>
+              <span class="stxt"><span class="st1"><b>이식</b><i>耳識</i></span><span class="st2">청각 · 마이크·음향 센서</span></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="det" id="d2" hidden>
+              <dl class="kv">
+                <div><dt>한자와 뜻</dt><dd>이식(耳識) — 귀로 소리를 받아들여 ‘듣는다’는 앎이 일어나는 자리.</dd></div>
+                <div><dt>로봇 역할</dt><dd>마이크로 소리와 음성을 듣는다.</dd></div>
+                <div><dt>마인드셀</dt><dd><span class="chip chip-sensor">센서</span> 청각 입력</dd></div>
+                <div><dt>형제 분담</dt><dd><span class="chip chip-control">제어·안전 축</span> 센서 입력</dd></div>
+                <div><dt>현재 상태</dt><dd><span class="bdgs"><span class="bdg bdg-draft">[설계 초안]</span><span class="bdg bdg-hw">[실기기 미실시]</span></span></dd></div>
+                <div><dt>대조 질문</dt><dd>① 1~5식 센서 우선순위</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="sensor">
+            <button class="shead" type="button" id="h3" aria-expanded="false" aria-controls="d3">
+              <span class="snum" aria-hidden="true">3</span>
+              <span class="stxt"><span class="st1"><b>비식</b><i>鼻識</i></span><span class="st2">후각 · 가스·공기질 센서</span></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="det" id="d3" hidden>
+              <dl class="kv">
+                <div><dt>한자와 뜻</dt><dd>비식(鼻識) — 코로 냄새를 맡아 ‘맡는다’는 앎이 일어나는 자리.</dd></div>
+                <div><dt>로봇 역할</dt><dd>가스·공기질 센서로 냄새에 해당하는 위험을 살핀다. 그런 센서가 없는 로봇은 이 통로를 비운다.</dd></div>
+                <div><dt>마인드셀</dt><dd><span class="chip chip-sensor">센서</span> 후각 입력</dd></div>
+                <div><dt>형제 분담</dt><dd><span class="chip chip-control">제어·안전 축</span> 센서 입력</dd></div>
+                <div><dt>현재 상태</dt><dd><span class="bdgs"><span class="bdg bdg-draft">[설계 초안]</span><span class="bdg bdg-hw">[실기기 미실시]</span></span></dd></div>
+                <div><dt>대조 질문</dt><dd>① 1~5식 센서 우선순위</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="sensor">
+            <button class="shead" type="button" id="h4" aria-expanded="false" aria-controls="d4">
+              <span class="snum" aria-hidden="true">4</span>
+              <span class="stxt"><span class="st1"><b>설식</b><i>舌識</i></span><span class="st2">미각 · 대체 화학·내부 상태로 개념 대응</span></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="det" id="d4" hidden>
+              <dl class="kv">
+                <div><dt>한자와 뜻</dt><dd>설식(舌識) — 혀로 맛을 보아 ‘맛을 안다’는 앎이 일어나는 자리.</dd></div>
+                <div><dt>로봇 역할</dt><dd>로봇에는 아직 미각 센서가 없다 — 대신 미각·대체 화학 센서, 또는 전원·배터리 상태 같은 내부 감각을 이 자리에 개념으로 대응한다.</dd></div>
+                <div><dt>마인드셀</dt><dd><span class="chip chip-sensor">센서</span> 미각(개념 대응)</dd></div>
+                <div><dt>형제 분담</dt><dd><span class="chip chip-control">제어·안전 축</span> 센서 입력</dd></div>
+                <div><dt>현재 상태</dt><dd><span class="bdgs"><span class="bdg bdg-draft">[설계 초안]</span><span class="bdg bdg-hw">[실기기 미실시]</span></span></dd></div>
+                <div><dt>대조 질문</dt><dd>① 1~5식 센서 우선순위</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="sensor">
+            <button class="shead" type="button" id="h5" aria-expanded="false" aria-controls="d5">
+              <span class="snum" aria-hidden="true">5</span>
+              <span class="stxt"><span class="st1"><b>신식</b><i>身識</i></span><span class="st2">촉각·온도·자세 · 접촉·온도·균형 센서</span></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="det" id="d5" hidden>
+              <dl class="kv">
+                <div><dt>한자와 뜻</dt><dd>신식(身識) — 몸으로 닿음·온도·무게를 느껴 ‘느낀다’는 앎이 일어나는 자리.</dd></div>
+                <div><dt>로봇 역할</dt><dd>접촉·충격·온도·균형 센서로 몸에 닿는 자극과 몸의 자세를 읽는다.</dd></div>
+                <div><dt>마인드셀</dt><dd><span class="chip chip-sensor">센서</span> 촉각 입력</dd></div>
+                <div><dt>형제 분담</dt><dd><span class="chip chip-control">제어·안전 축</span> 센서 입력</dd></div>
+                <div><dt>현재 상태</dt><dd><span class="bdgs"><span class="bdg bdg-draft">[설계 초안]</span><span class="bdg bdg-hw">[실기기 미실시]</span></span></dd></div>
+                <div><dt>대조 질문</dt><dd>① 1~5식 센서 우선순위</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ══════════════ 탭 2 · 신호 흐름 ══════════════ -->
+    <section class="panel" id="tab-flow" role="tabpanel" aria-labelledby="tb-flow" hidden>
+
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0"><defs>
+        <linearGradient id="gOff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb7f8f" stop-opacity=".30"/><stop offset="1" stop-color="#fb7f8f" stop-opacity="0"/></linearGradient>
+        <linearGradient id="gOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe3d0" stop-opacity=".28"/><stop offset="1" stop-color="#5fe3d0" stop-opacity="0"/></linearGradient>
+      </defs></svg>
+
+      <div class="card">
+        <div class="chd"><h3>자극 프리셋</h3><span class="chd-s" id="runState">대기 중</span></div>
+        <p class="hint">자극을 고르면 <b>들어온 감각 노드 → 제6식 의식 → 제7식 말나식 → 제8식 아뢰야식 → 제9식 아마라식</b> 순서로 빛이 흐릅니다.</p>
+        <div class="presets" role="group" aria-label="자극 프리셋 4종">
+          <button class="preset" type="button" data-scn="calm" aria-pressed="false"><b>평온한 인사</b><span class="p-s">익숙하고 부드러운 자극</span><span class="p-sen">안 · 이 · 신</span></button>
+          <button class="preset" type="button" data-scn="noise" aria-pressed="false"><b>갑작스런 소음</b><span class="p-s">짧고 강한 놀람 자극</span><span class="p-sen">이 · 신 강조</span></button>
+          <button class="preset" type="button" data-scn="stress" aria-pressed="false"><b>연속 스트레스 자극</b><span class="p-s">큰 소리·냄새·진동이 연달아</span><span class="p-sen">이 · 비 · 신</span></button>
+          <button class="preset" type="button" data-scn="complex" aria-pressed="false"><b>복합 일상 자극</b><span class="p-s">다섯 감각 + 따뜻한 기억</span><span class="p-sen">안 · 이 · 비 · 설 · 신</span></button>
+        </div>
+        <button class="swrow" type="button" id="retToggle" role="switch" aria-checked="true">
+          <span class="sw-t"><b>자동 복귀 · 9식 평정 기준으로 되돌림</b><span id="retState">ON — 7식 고착을 풀고 9식 평정으로 되돌립니다</span></span>
+          <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="chd"><h3>9노드 신호 흐름도</h3><span class="chd-s">점등 = 활성 노드 · 노드를 눌러 이동</span></div>
+        <svg class="dgm" id="dgm" viewBox="0 0 336 444" role="group" aria-label="9식 신호 흐름도 — 제1~5식 감각 노드에서 제6식 의식, 제7식 말나식, 제8식 아뢰야식, 제9식 아마라식으로 흐르고, 제8식에서 제6식으로 경험 되먹임 아크가 이어집니다">
+          <!-- 경험 되먹임 아크 (8식 → 6식) -->
+          <g class="fb" id="fbGrp">
+            <path class="fbarc" d="M142,312 C56,312 26,270 26,228 C26,186 56,144 142,144"/>
+            <path class="fbah" d="M142,144 L130,138 L130,150 Z"/>
+            <text class="fbtxt" x="88" y="221" text-anchor="middle">경험 되먹임</text>
+            <text class="fbsub" x="88" y="235" text-anchor="middle">기억 → 해석</text>
+          </g>
+          <!-- 감각 → 6식 -->
+          <g aria-hidden="true">
+            <path class="sline" data-s="1" d="M34,96 C34,114 100,120 156,122"/>
+            <path class="sline" data-s="2" d="M101,96 C101,111 130,118 160,120"/>
+            <path class="sline" data-s="3" d="M168,94 L168,117"/>
+            <path class="sline" data-s="4" d="M235,96 C235,111 206,118 176,120"/>
+            <path class="sline" data-s="5" d="M302,107 C302,118 232,121 180,122"/>
+          </g>
+          <!-- 6 → 7 → 8 → 9 -->
+          <g class="lnk-g to7" data-to="7" aria-hidden="true"><line class="lnk" x1="168" y1="170" x2="168" y2="193"/><path class="lnk-ah" d="M168,202 L162,192 L174,192 Z"/></g>
+          <g class="lnk-g to8" data-to="8" aria-hidden="true"><line class="lnk" x1="168" y1="254" x2="168" y2="277"/><path class="lnk-ah" d="M168,286 L162,276 L174,276 Z"/></g>
+          <g class="lnk-g to9" data-to="9" aria-hidden="true"><line class="lnk" x1="168" y1="338" x2="168" y2="361"/><path class="lnk-ah" d="M168,370 L161,359 L175,359 Z"/></g>
+
+          <!-- 제1식 안식 -->
+          <g class="nd n1" data-node="1" role="button" tabindex="-1" aria-label="제1식 안식 — 시각">
+            <circle class="halo" cx="34" cy="40" r="27"/>
+            <circle class="disc" cx="34" cy="40" r="21"/>
+            <text class="glyph" x="34" y="47" text-anchor="middle">안</text>
+            <text class="nlbl" x="34" y="75" text-anchor="middle">1 안식</text>
+            <text class="ncap" x="34" y="89" text-anchor="middle">시각</text>
+            <circle class="hit" cx="34" cy="40" r="26"/>
+          </g>
+          <!-- 제2식 이식 -->
+          <g class="nd n2" data-node="2" role="button" tabindex="-1" aria-label="제2식 이식 — 청각">
+            <circle class="halo" cx="101" cy="40" r="27"/>
+            <circle class="disc" cx="101" cy="40" r="21"/>
+            <text class="glyph" x="101" y="47" text-anchor="middle">이</text>
+            <text class="nlbl" x="101" y="75" text-anchor="middle">2 이식</text>
+            <text class="ncap" x="101" y="89" text-anchor="middle">청각</text>
+            <circle class="hit" cx="101" cy="40" r="26"/>
+          </g>
+          <!-- 제3식 비식 -->
+          <g class="nd n3" data-node="3" role="button" tabindex="-1" aria-label="제3식 비식 — 후각">
+            <circle class="halo" cx="168" cy="40" r="27"/>
+            <circle class="disc" cx="168" cy="40" r="21"/>
+            <text class="glyph" x="168" y="47" text-anchor="middle">비</text>
+            <text class="nlbl" x="168" y="75" text-anchor="middle">3 비식</text>
+            <text class="ncap" x="168" y="89" text-anchor="middle">후각</text>
+            <circle class="hit" cx="168" cy="40" r="26"/>
+          </g>
+          <!-- 제4식 설식 -->
+          <g class="nd n4" data-node="4" role="button" tabindex="-1" aria-label="제4식 설식 — 미각">
+            <circle class="halo" cx="235" cy="40" r="27"/>
+            <circle class="disc" cx="235" cy="40" r="21"/>
+            <text class="glyph" x="235" y="47" text-anchor="middle">설</text>
+            <text class="nlbl" x="235" y="75" text-anchor="middle">4 설식</text>
+            <text class="ncap" x="235" y="89" text-anchor="middle">미각</text>
+            <circle class="hit" cx="235" cy="40" r="26"/>
+          </g>
+          <!-- 제5식 신식 -->
+          <g class="nd n5" data-node="5" role="button" tabindex="-1" aria-label="제5식 신식 — 촉각, 온도, 자세">
+            <circle class="halo" cx="302" cy="40" r="27"/>
+            <circle class="disc" cx="302" cy="40" r="21"/>
+            <text class="glyph" x="302" y="47" text-anchor="middle">신</text>
+            <text class="nlbl" x="302" y="75" text-anchor="middle">5 신식</text>
+            <text class="ncap" x="302" y="89" text-anchor="middle">촉각·온도</text>
+            <text class="ncap" x="302" y="101" text-anchor="middle">·자세</text>
+            <circle class="hit" cx="302" cy="40" r="26"/>
+          </g>
+
+          <!-- 제6식 의식 -->
+          <g class="nd n6" data-node="6" role="button" tabindex="-1" aria-label="제6식 의식 — 통합 인지, 반응 R">
+            <circle class="halo" cx="168" cy="144" r="32"/>
+            <circle class="disc" cx="168" cy="144" r="26"/>
+            <text class="dnum" x="168" y="151" text-anchor="middle">6</text>
+            <text class="nlbl" x="208" y="140" text-anchor="start">제6식 · 의식</text>
+            <text class="ncap" x="208" y="155" text-anchor="start">통합 인지 · 반응 R</text>
+            <circle class="hit" cx="168" cy="144" r="32"/>
+          </g>
+          <!-- 제7식 말나식 -->
+          <g class="nd n7" data-node="7" role="button" tabindex="-1" aria-label="제7식 말나식 — 자아, 방어, 항상성 게이트">
+            <circle class="halo" cx="168" cy="228" r="32"/>
+            <circle class="disc" cx="168" cy="228" r="26"/>
+            <text class="dnum" x="168" y="235" text-anchor="middle">7</text>
+            <text class="nlbl" x="208" y="224" text-anchor="start">제7식 · 말나식</text>
+            <text class="ncap" x="208" y="239" text-anchor="start">방어 · 항상성 게이트</text>
+            <circle class="hit" cx="168" cy="228" r="32"/>
+          </g>
+          <!-- 제8식 아뢰야식 -->
+          <g class="nd n8" data-node="8" role="button" tabindex="-1" aria-label="제8식 아뢰야식 — 장기 기억, 기억 M">
+            <circle class="halo" cx="168" cy="312" r="32"/>
+            <circle class="disc" cx="168" cy="312" r="26"/>
+            <text class="dnum" x="168" y="319" text-anchor="middle">8</text>
+            <text class="nlbl" x="208" y="308" text-anchor="start">제8식 · 아뢰야식</text>
+            <text class="ncap" x="208" y="323" text-anchor="start">장기 기억 · 기억 M</text>
+            <circle class="hit" cx="168" cy="312" r="32"/>
+          </g>
+          <!-- 제9식 아마라식 -->
+          <g class="nd n9" data-node="9" role="button" tabindex="-1" aria-label="제9식 아마라식 — 평정 기준, 성찰 F">
+            <circle class="halo" cx="168" cy="400" r="37"/>
+            <circle class="disc" cx="168" cy="400" r="30"/>
+            <text class="dnum" x="168" y="408" text-anchor="middle">9</text>
+            <text class="nlbl" x="212" y="396" text-anchor="start">제9식 · 아마라식</text>
+            <text class="ncap" x="212" y="412" text-anchor="start">평정 기준 · 성찰 F</text>
+            <circle class="hit" cx="168" cy="400" r="37"/>
+          </g>
+        </svg>
+        <p class="dgnote">점선 아크 = <b>경험 되먹임</b> — 8식에 쌓인 기억이 6식의 해석으로 다시 스며드는 길입니다.</p>
+        <div class="ctls" role="group" aria-label="재생 컨트롤">
+          <button class="ctl" type="button" id="btnFirst" aria-label="처음으로" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.2v14H5zM19 6 9 12l10 6z" fill="currentColor"/></svg><span>처음으로</span></button>
+          <button class="ctl" type="button" id="btnPrev" aria-label="이전 단계" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 7.5 12 15 18.5z" fill="currentColor"/></svg><span>이전</span></button>
+          <button class="ctl ctl-main" type="button" id="btnPlay" aria-label="자동 재생" disabled><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg><span id="playLbl">자동 재생</span></button>
+          <button class="ctl" type="button" id="btnNext" aria-label="다음 단계" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 16.5 12 9 18.5z" fill="currentColor"/></svg><span>다음</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chd"><h3 id="stTitle">지금 단계</h3><span class="chd-s" id="stTag">대기 중</span></div>
+        <p class="st-text" id="stText" aria-live="polite">자극 프리셋을 누르면 감각 노드에 빛이 들어오고, 제6식 의식 → 제7식 말나식 → 제8식 아뢰야식 → 제9식 아마라식 순서로 이어집니다. 자동 재생을 멈추고 ‘이전’·‘다음’으로 한 단계씩 밟아 보거나, 흐름도의 노드를 직접 눌러 그 단계로 건너뛸 수 있습니다.</p>
+        <div class="st-kgl">균형 영향</div>
+        <div class="bal">
+          <div class="bal-lab"><span>평정 · 9식 기준</span><span>고착 · 7식</span></div>
+          <div class="bal-track" aria-hidden="true"><span class="bal-a" id="balA"></span><span class="bal-b" id="balB"></span></div>
+          <div class="bal-state" id="balState">평소 리듬 (후천 3:1)</div>
+        </div>
+        <div class="mstates">
+          <div class="mstate"><span>7식 고집·고착</span><b id="m7">없음</b></div>
+          <div class="mstate"><span>9식 자동 복귀</span><b id="m9">대기</b></div>
+        </div>
+        <p class="hint tiny">개념 단계 시연입니다 — 실제 수치나 파라미터가 아니라 상대적인 균형 막대만 보여 줍니다. 상태 배지: <span class="bdg bdg-sim">[SW 모의 검증 완료]</span> <span class="bdg bdg-hw">[실기기 미실시]</span></p>
+      </div>
+
+      <div class="card" id="benchCard">
+        <div class="chd"><h3>한눈 비교 — 자동 복귀 OFF vs ON</h3><span class="chd-s">같은 자극 · 개념 시연</span></div>
+        <p class="hint">같은 <b>연속 스트레스 자극</b>에서 <b>자동 복귀 OFF</b>(7식 고집·고착)와 <b>자동 복귀 ON</b>(9식 균형 복귀)의 상대 균형 흐름을 나란히 견줍니다.</p>
+
+        <div class="bm bm-off">
+          <div class="bm-head"><b>자동 복귀 OFF</b><span class="bm-sub">7식 고집·고착이 남는 길</span></div>
+          <svg class="wave" viewBox="0 0 300 86" aria-hidden="true">
+            <line class="wref" x1="2" y1="16" x2="298" y2="16"/>
+            <text class="wax" x="298" y="11" text-anchor="end">평정 기준 (9식)</text>
+            <line class="wbase" x1="2" y1="62" x2="298" y2="62"/>
+            <path class="warea" d="M2,18 C26,18 34,30 46,48 C56,62 74,60 98,57 C132,52 164,56 200,54 C236,52 268,55 298,53 L298,62 L2,62 Z" fill="url(#gOff)"/>
+            <path class="curve" pathLength="1" d="M2,18 C26,18 34,30 46,48 C56,62 74,60 98,57 C132,52 164,56 200,54 C236,52 268,55 298,53"/>
+            <line class="tick" x1="118" y1="26" x2="118" y2="56"/>
+            <text class="wtxt" x="124" y="36">7식 고착 지속</text>
+            <text class="wax" x="2" y="80">자극 시작 →</text>
+            <text class="wax" x="298" y="80" text-anchor="end">시간 →</text>
+          </svg>
+          <ul class="bm-cmp">
+            <li><span>반응 지속</span><b>자극이 지나가도 긴장이 그대로 남습니다</b></li>
+            <li><span>평정 도달</span><b>7식 고착이 굳어 좀처럼 평정으로 돌아오지 못합니다</b></li>
+            <li><span>다음 자극 대응</span><b>고착이 남은 채 출발해 다음 자극에 더 크게 흔들립니다</b></li>
+          </ul>
+        </div>
+
+        <div class="bm bm-on">
+          <div class="bm-head"><b>자동 복귀 ON</b><span class="bm-sub">9식 균형 복귀가 작동하는 길</span></div>
+          <svg class="wave" viewBox="0 0 300 86" aria-hidden="true">
+            <line class="wref" x1="2" y1="16" x2="298" y2="16"/>
+            <text class="wax" x="298" y="11" text-anchor="end">평정 기준 (9식)</text>
+            <line class="wbase" x1="2" y1="62" x2="298" y2="62"/>
+            <path class="warea" d="M2,18 C26,18 34,30 46,48 C56,62 70,60 90,57 C112,54 128,48 148,34 C168,20 188,16 214,16 C242,16 270,17 298,16 L298,62 L2,62 Z" fill="url(#gOn)"/>
+            <path class="curve" pathLength="1" d="M2,18 C26,18 34,30 46,48 C56,62 70,60 90,57 C112,54 128,48 148,34 C168,20 188,16 214,16 C242,16 270,17 298,16"/>
+            <line class="tick" x1="128" y1="24" x2="128" y2="56"/>
+            <text class="wtxt" x="122" y="30" text-anchor="end">9식 복귀</text>
+            <text class="wax" x="2" y="80">자극 시작 →</text>
+            <text class="wax" x="298" y="80" text-anchor="end">시간 →</text>
+          </svg>
+          <ul class="bm-cmp">
+            <li><span>반응 지속</span><b>치솟은 반응이 9식 기준에 닿아 곧 잦아듭니다</b></li>
+            <li><span>평정 도달</span><b>7식 고착이 풀리고 후천 3:1 평정으로 돌아옵니다</b></li>
+            <li><span>다음 자극 대응</span><b>평정에서 다시 출발해 다음 자극에도 차분히 대응합니다</b></li>
+          </ul>
+        </div>
+
+        <p class="hint tiny"><b>개념 시연 · 실측값 아님</b> — 곡선은 상대적인 흐름을 그림으로 나타낸 것이며 측정 수치가 아닙니다.</p>
+      </div>
+    </section>
+
+
+    <!-- ══════════════ 탭 3 · 형제 통합 대조 질문 ══════════════ -->
+    <section class="panel" id="tab-compare" role="tabpanel" aria-labelledby="tb-compare" hidden>
+
+      <div class="card">
+        <div class="chd"><h3>형제 통합 · 5대 대조 질문</h3><span class="chd-s">형님 쪽 정리안과 맞대기</span></div>
+        <p class="hint">형님 쪽 9식 정리안이 도착하면 이 다섯 가지를 나란히 놓고 맞추어 봅니다. 체크와 메모는 이 미니앱의 저장 공간에만 남고 외부로 보내지 않습니다.</p>
+        <div class="prog">
+          <div class="prog-row"><b id="progText">대조 완료 0 / 5</b><span class="chd-s">체크하면 자동 저장</span></div>
+          <div class="prog-track" aria-hidden="true"><span class="prog-fill" id="progFill"></span></div>
+        </div>
+      </div>
+
+      <ol class="qlist">
+        <li class="q" data-q="1">
+          <label class="q-check" for="q1done">
+            <input type="checkbox" id="q1done">
+            <span class="q-num" aria-hidden="true">1</span>
+            <span class="q-title">1~5식 센서 우선순위</span>
+          </label>
+          <p class="q-desc">여러 감각이 동시에 들어올 때 어느 센서를 먼저 붙일 것인가 — 충격·과열·낙하 같은 안전 신호를 1순위로 두고, 각 식의 ‘지금 값인가(신선도)’ 기준은 무엇으로 할 것인가.</p>
+          <textarea id="q1memo" rows="2" maxlength="300" placeholder="형님 쪽 정리안과 맞춘 결정을 메모" aria-label="1번 대조 질문 결정 메모"></textarea>
+          <div class="q-foot"><span class="q-saved" id="q1saved" aria-live="polite"></span></div>
+        </li>
+        <li class="q" data-q="2">
+          <label class="q-check" for="q2done">
+            <input type="checkbox" id="q2done">
+            <span class="q-num" aria-hidden="true">2</span>
+            <span class="q-title">6식 → 7식 승격 조건</span>
+          </label>
+          <p class="q-desc">어떤 조건에서 평소 반응(6식)이 방어·경계 태세(7식)로 올라가는가 — 위험 등급·반응 크기·연속 발생 횟수 중 무엇으로 판단하고, 어느 선에서 멈출 것인가.</p>
+          <textarea id="q2memo" rows="2" maxlength="300" placeholder="형님 쪽 정리안과 맞춘 결정을 메모" aria-label="2번 대조 질문 결정 메모"></textarea>
+          <div class="q-foot"><span class="q-saved" id="q2saved" aria-live="polite"></span></div>
+        </li>
+        <li class="q" data-q="3">
+          <label class="q-check" for="q3done">
+            <input type="checkbox" id="q3done">
+            <span class="q-num" aria-hidden="true">3</span>
+            <span class="q-title">7식 안전 복귀 우선권</span>
+          </label>
+          <p class="q-desc">자동 균형 복귀와 하드웨어 비상정지가 겹칠 때 무엇이 먼저인가 — 우리 초안은 ‘비상정지 &gt; 자동 복귀’이다. 복귀의 최종 우선권은 어느 축에 둘 것인가.</p>
+          <textarea id="q3memo" rows="2" maxlength="300" placeholder="형님 쪽 정리안과 맞춘 결정을 메모" aria-label="3번 대조 질문 결정 메모"></textarea>
+          <div class="q-foot"><span class="q-saved" id="q3saved" aria-live="polite"></span></div>
+        </li>
+        <li class="q" data-q="4">
+          <label class="q-check" for="q4done">
+            <input type="checkbox" id="q4done">
+            <span class="q-num" aria-hidden="true">4</span>
+            <span class="q-title">8식 장기 기억 보존·삭제 기준</span>
+          </label>
+          <p class="q-desc">무엇을 얼마나 오래 남기고, 삭제는 누가(사용자·관리자·자동 만료) 정하는가 — 장기 기억의 보존 기간, 삭제 조건, 지워 달라는 요청을 어떻게 반영할 것인가.</p>
+          <textarea id="q4memo" rows="2" maxlength="300" placeholder="형님 쪽 정리안과 맞춘 결정을 메모" aria-label="4번 대조 질문 결정 메모"></textarea>
+          <div class="q-foot"><span class="q-saved" id="q4saved" aria-live="polite"></span></div>
+        </li>
+        <li class="q" data-q="5">
+          <label class="q-check" for="q5done">
+            <input type="checkbox" id="q5done">
+            <span class="q-num" aria-hidden="true">5</span>
+            <span class="q-title">9식 최상위 원칙 변경 불가 규칙</span>
+          </label>
+          <p class="q-desc">최상위 원칙(동본·홍익·공영)을 누가 승인해야 바뀌며, 바뀌지 않는다는 것을 무엇으로 증명(서명·버전 기록 등)할 것인가 — 양쪽 합의 없이는 변경 불가로 할 것인가.</p>
+          <textarea id="q5memo" rows="2" maxlength="300" placeholder="형님 쪽 정리안과 맞춘 결정을 메모" aria-label="5번 대조 질문 결정 메모"></textarea>
+          <div class="q-foot"><span class="q-saved" id="q5saved" aria-live="polite"></span></div>
+        </li>
+      </ol>
+
+      <div class="card">
+        <h3>상태 배지 읽는 법</h3>
+        <ul class="stlist">
+          <li><span class="bdg bdg-draft">[설계 초안]</span><span>개념과 역할 배치를 정리한 단계 — 아직 검증 전입니다.</span></li>
+          <li><span class="bdg bdg-sim">[SW 모의 검증 완료]</span><span>소프트웨어 시뮬레이션으로 동작을 확인한 범위입니다.</span></li>
+          <li><span class="bdg bdg-hw">[실기기 미실시]</span><span>실제 로봇 하드웨어에서는 아직 확인하지 않았습니다.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <b>동본 · 홍익 · 공영</b>
+      <span>9식 × 마인드셀 · 의식 계층 지도 · 설계 초안 v1.1</span>
+    </footer>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="화면 전환">
+    <div class="tabbar-in">
+      <button class="tab" type="button" id="tb-map" role="tab" data-tab="map" aria-selected="true" aria-controls="tab-map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+        <span>9식 지도</span>
+      </button>
+      <button class="tab" type="button" id="tb-flow" role="tab" data-tab="flow" aria-selected="false" aria-controls="tab-flow" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><path d="M6.6 17.4 10.4 13.6M13.6 10.4l3.8-3.8"/></svg>
+        <span>신호 흐름</span>
+      </button>
+      <button class="tab" type="button" id="tb-compare" role="tab" data-tab="compare" aria-selected="false" aria-controls="tab-compare" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5"/><path d="m3 12 1.5 1.5L7 11"/><path d="m3 18 1.5 1.5L7 17"/></svg>
+        <span>대조 질문</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ── 탭 전환 (활성 탭만 sessionStorage 에 기억) ── */
+  var tabBtns = $$('.tab');
+  var panels = { map: $('#tab-map'), flow: $('#tab-flow'), compare: $('#tab-compare') };
+  var curTab = 'map';
+
+  function applyTab(id, focus, persist){
+    if (!panels[id]) id = 'map';
+    curTab = id;
+    tabBtns.forEach(function(b){
+      var on = b.getAttribute('data-tab') === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== id); });
+    if (persist){ try { sessionStorage.setItem('nine.tab', id); } catch(e){} }
+    window.scrollTo(0, 0);
+  }
+
+  tabBtns.forEach(function(b, i){
+    b.addEventListener('click', function(){ applyTab(b.getAttribute('data-tab'), false, true); });
+    b.addEventListener('keydown', function(ev){
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      ev.preventDefault();
+      var ni = (i + (ev.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length;
+      applyTab(tabBtns[ni].getAttribute('data-tab'), true, true);
+    });
+  });
+
+  /* ── 탭 1 · 9식 카드 펼치기 ── */
+  $$('.lhead, .shead').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var det = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!det) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      det.hidden = open;
+    });
+  });
+
+  /* ── 탭 2 · 9노드 신호 흐름 시뮬레이터 ── */
+  var NODE_NAME = {
+    1: '제1식 · 안식 (眼識)',
+    2: '제2식 · 이식 (耳識)',
+    3: '제3식 · 비식 (鼻識)',
+    4: '제4식 · 설식 (舌識)',
+    5: '제5식 · 신식 (身識)',
+    6: '제6식 · 의식 (意識)',
+    7: '제7식 · 말나식 (末那識)',
+    8: '제8식 · 아뢰야식 (阿賴耶識)',
+    9: '제9식 · 아마라식 (阿摩羅識)'
+  };
+
+  var SCEN = {
+    calm: {
+      label: '평온한 인사', sensors: [1, 2, 5], strong: [], feedback: false,
+      steps: [
+        { n: 1, text: '낯익은 얼굴이 부드럽게 눈에 들어옵니다 — 시선이 마주칩니다.', bal: [74, 26], state: '평소 리듬 — 부드러운 시선', m7: '없음', m9: '대기' },
+        { n: 2, text: '다정한 목소리가 귀에 닿습니다 — “안녕” 하고 인사합니다.', bal: [76, 24], state: '평온한 자극', m7: '없음', m9: '대기' },
+        { n: 5, text: '따뜻한 손이 가볍게 맞잡힙니다 — 어깨의 힘이 풀립니다.', bal: [78, 22], state: '긴장 낮음', m7: '없음', m9: '대기' },
+        { n: 6, text: '‘평온한 인사’로 인지합니다 — 위협이 없는 반가운 접촉입니다.', bal: [78, 22], state: '평온한 인지', m7: '없음', m9: '대기' },
+        { n: 7, text: '방어할 것이 없습니다 — 자아의 긴장이 낮게 머뭅니다.', bal: [79, 21], state: '긴장 낮음', m7: '없음', m9: '대기' },
+        { n: 8, text: '비슷한 인사의 기억을 꺼내 옵니다 — 편안했던 경험을 참조합니다.', bal: [80, 20], state: '편안한 기억 참조', m7: '없음', m9: '대기' },
+        { n: 9, text: '평정이 그대로 유지됩니다 — 후천 3:1의 따뜻한 리듬이 이어집니다.', bal: [80, 20], state: '평정 유지', m7: '없음', m9: '불필요' }
+      ]
+    },
+    noise: {
+      label: '갑작스런 소음', sensors: [2, 5], strong: [2, 5], feedback: false,
+      steps: [
+        { n: 2, text: '귀에 갑작스러운 큰 소리가 꽂힙니다 — 몸이 먼저 멈칫합니다.', bal: [64, 36], state: '놀람 — 균형이 흔들림', m7: '없음', m9: '대기' },
+        { n: 5, text: '몸이 순간 움찔하며 자세가 굳습니다 — 놀람이 몸으로 번집니다.', bal: [56, 44], state: '놀람 반응', m7: '순간 경계', m9: '대기' },
+        { n: 6, text: '‘갑작스런 소음’으로 인지합니다 — 놀람과 주목이 함께 올라옵니다.', bal: [52, 48], state: '놀람·주목 반응', m7: '순간 경계', m9: '대기' },
+        { n: 7, text: '순간 경계 태세에 듭니다 — 이 반응이 과한지 지금 판단하는 자리입니다.', bal: [44, 56], state: '경계 상승', m7: '순간 경계', m9: '대기' },
+        { n: 8, text: '비슷한 소음의 과거 기억을 참조합니다 — 정말 위험했던 일인지 확인합니다.', bal: [50, 50], state: '기억 참조', m7: '순간 경계', m9: '대기' },
+        {
+          n: 9,
+          on: { text: '9식의 평정 기준이 반응을 되돌립니다 — 잠깐 놀랐지만 곧 균형을 찾습니다.', bal: [68, 32], state: '기준으로 되돌리는 중', m7: '순간 경계', m9: '가동' },
+          off: { text: '자동 복귀가 없습니다 — 경계의 긴장이 남은 채로 이어집니다.', bal: [56, 44], state: '경계 잔류', m7: '약한 긴장', m9: '없음 (OFF)' }
+        }
+      ],
+      followOn: { text: '균형 회복 — 후천 3:1 평정으로 돌아왔습니다.', bal: [80, 20], state: '균형 회복', m7: '없음', m9: '가동 완료' }
+    },
+    stress: {
+      label: '연속 스트레스 자극', sensors: [2, 3, 5], strong: [2, 5], feedback: false,
+      steps: [
+        { n: 2, text: '경고음 같은 큰 소리가 잇달아 울립니다 — 귀가 계속 긴장합니다.', bal: [58, 42], state: '자극이 연달아 들어옴', m7: '없음', m9: '대기' },
+        { n: 3, text: '매캐한 냄새가 코를 찌릅니다 — 위험 신호가 한 겹 더해집니다.', bal: [50, 50], state: '위험 신호 누적', m7: '없음', m9: '대기' },
+        { n: 5, text: '몸에 진동과 흔들림이 전해집니다 — 자세가 흔들립니다.', bal: [42, 58], state: '스트레스 누적', m7: '경계 상승', m9: '대기' },
+        { n: 6, text: '스트레스가 쌓이는 상황으로 인지합니다 — 반응이 빠르게 커집니다.', bal: [32, 68], state: '스트레스 누적', m7: '경계 상승', m9: '대기' },
+        { n: 7, text: '과한 반응이 일어나 7식이 방어 태세에 굽습니다 — 고착이 시작됩니다.', bal: [20, 80], state: '고착 위험', m7: '고착 발생', m9: '대기' },
+        { n: 8, text: '이전 스트레스의 기억이 되살아나 고착을 더 단단하게 누릅니다.', bal: [15, 85], state: '고착 강화', m7: '고착 강화', m9: '대기' },
+        {
+          n: 9,
+          on: { text: '자동 복귀가 가동됩니다 — 7식의 고착을 풀고 9식 평정 기준으로 돌립니다.', bal: [46, 54], state: '복귀 시작', m7: '고착 풀리는 중', m9: '가동' },
+          off: { text: '자동 복귀가 없습니다 — 7식의 고착이 그대로 이어집니다.', bal: [12, 88], state: '고착 지속', m7: '고착 지속', m9: '없음 (OFF)' }
+        }
+      ],
+      followOn: { text: '균형 회복 — 후천 3:1 평정으로 돌아왔습니다. 7식의 고착이 풀렸습니다.', bal: [78, 22], state: '균형 회복 (후천 3:1)', m7: '없음', m9: '가동 완료' }
+    },
+    complex: {
+      label: '복합 일상 자극', sensors: [1, 2, 3, 4, 5], strong: [], feedback: true,
+      steps: [
+        { n: 1, text: '아침 햇살 아래 가족의 얼굴이 눈에 들어옵니다 — 반가운 시선이 마주칩니다.', bal: [74, 26], state: '부드러운 시선', m7: '없음', m9: '대기' },
+        { n: 2, text: '“좋은 아침” 하는 목소리가 방 안에 울립니다.', bal: [76, 24], state: '다정한 목소리', m7: '없음', m9: '대기' },
+        { n: 3, text: '따뜻하게 우려진 차의 향이 코끝을 스칩니다.', bal: [77, 23], state: '따뜻한 향', m7: '없음', m9: '대기' },
+        { n: 4, text: '한 모금에 은은한 단맛이 입안에 퍼집니다.', bal: [78, 22], state: '은은한 단맛', m7: '없음', m9: '대기' },
+        { n: 5, text: '머그컵의 온기가 손바닥에 닿습니다 — 어깨의 힘이 풀립니다.', bal: [79, 21], state: '손바닥의 온기', m7: '없음', m9: '대기' },
+        { n: 6, text: '다섯 감각이 하나로 모여 ‘편안한 아침’이라는 한 장면으로 읽힙니다.', bal: [80, 20], state: '‘편안한 아침’으로 인지', m7: '없음', m9: '대기' },
+        { n: 7, text: '방어할 것이 없습니다 — 자아의 긴장이 낮게 머뭅니다.', bal: [81, 19], state: '긴장 낮음', m7: '없음', m9: '대기' },
+        { n: 8, text: '‘따뜻했던 아침’의 기억을 꺼냅니다 — 지금 느낌을 그 기억에 견줍니다.', bal: [81, 19], state: '따뜻한 기억 참조', m7: '없음', m9: '대기' },
+        { n: 9, text: '기억이 해석에 스며들어 한층 따뜻한 반응이 됩니다 — 그래도 9식 평정 기준이 흔들림 없이 받쳐 줍니다.', bal: [80, 20], state: '기억이 보탠 따뜻한 평정', m7: '없음', m9: '기준 유지' }
+      ]
+    }
+  };
+
+  var STEP = 900;
+  var state = { scn: null, auto: true, steps: [], idx: 0, playing: false, timers: [], seq: 0 };
+
+  var dgm = $('#dgm');
+  var ndEls = $$('.nd', dgm);
+  var slineEls = $$('.sline', dgm);
+  var lnkEls = $$('.lnk-g', dgm);
+  var fbGrp = $('#fbGrp');
+  var elStTag = $('#stTag'), elStTitle = $('#stTitle'), elStText = $('#stText');
+  var elBalA = $('#balA'), elBalB = $('#balB'), elBalState = $('#balState');
+  var elM7 = $('#m7'), elM9 = $('#m9'), elRun = $('#runState');
+  var elPlay = $('#btnPlay'), elPlayLbl = $('#playLbl');
+  var elPrev = $('#btnPrev'), elNext = $('#btnNext'), elFirst = $('#btnFirst');
+  var INTRO_TEXT = elStText.textContent;
+
+  function buildSteps(sc, auto){
+    var out = [];
+    sc.steps.forEach(function(s){
+      var d = (s.on || s.off) ? (auto ? s.on : s.off) : s;
+      out.push({ n: s.n, text: d.text, bal: d.bal, state: d.state, m7: d.m7, m9: d.m9 });
+    });
+    if (auto && sc.followOn){
+      var f = sc.followOn;
+      out.push({ n: 9, text: f.text, bal: f.bal, state: f.state, m7: f.m7, m9: f.m9, result: true });
+    }
+    return out;
+  }
+
+  function tone7(v){
+    if (v.indexOf('고착') === 0) return (v.indexOf('풀') >= 0) ? 'good' : 'hot';
+    if (v === '없음') return 'good';
+    return '';
+  }
+  function tone9(v){
+    if (v.indexOf('가동') === 0 || v.indexOf('유지') >= 0) return 'good';
+    if (v.indexOf('없음') === 0) return 'hot';
+    return '';
+  }
+
+  function clearTimers(){
+    state.timers.forEach(clearTimeout);
+    state.timers = [];
+    state.seq++;
+  }
+
+  function paint(){
+    var sc = state.scn ? SCEN[state.scn] : null;
+    var st = (sc && state.steps.length) ? state.steps[state.idx] : null;
+    var curN = st ? st.n : 0;
+    var visited = {};
+    if (sc) state.steps.slice(0, state.idx + 1).forEach(function(s){ visited[s.n] = true; });
+    var atEnd = !!(sc && state.idx >= state.steps.length - 1);
+
+    ndEls.forEach(function(g){
+      var id = +g.getAttribute('data-node');
+      var isS = id <= 5;
+      var lit = !!sc && (isS ? sc.sensors.indexOf(id) >= 0 : !!visited[id]);
+      var strong = !!(lit && isS && sc.strong && sc.strong.indexOf(id) >= 0);
+      g.classList.toggle('lit', lit);
+      g.classList.toggle('strong', strong);
+      g.classList.toggle('cur', curN === id);
+      g.classList.toggle('past', lit && curN !== id && !isS);
+      g.setAttribute('tabindex', lit ? '0' : '-1');
+      if (curN === id) g.setAttribute('aria-current', 'step'); else g.removeAttribute('aria-current');
+    });
+
+    slineEls.forEach(function(p){
+      var id = +p.getAttribute('data-s');
+      var on = !!sc && sc.sensors.indexOf(id) >= 0;
+      p.classList.toggle('on', on);
+      p.classList.toggle('strong', !!(on && sc.strong && sc.strong.indexOf(id) >= 0));
+      p.classList.toggle('cur', on && (curN === id || curN === 6));
+    });
+
+    lnkEls.forEach(function(g){
+      var to = +g.getAttribute('data-to');
+      var cur = curN === to;
+      g.classList.toggle('cur', cur);
+      g.classList.toggle('on', !!visited[to] && !cur);
+    });
+
+    var fbOn = !!(sc && st && (st.n === 8 || (st.n === 9 && sc.feedback)));
+    fbGrp.classList.toggle('on', fbOn);
+
+    if (!st){
+      elStTitle.textContent = '지금 단계';
+      elStTag.textContent = '대기 중';
+      elStText.textContent = INTRO_TEXT;
+      elBalA.style.width = '75%'; elBalB.style.width = '25%';
+      elBalState.textContent = '평소 리듬 (후천 3:1)';
+      elM7.textContent = '없음'; elM7.className = 'good';
+      elM9.textContent = '대기'; elM9.className = '';
+    } else {
+      elStTitle.textContent = NODE_NAME[st.n];
+      elStTag.textContent = (state.idx + 1) + ' / ' + state.steps.length + ' 단계' + (st.result ? ' · 복귀 완료' : '');
+      elStText.textContent = st.text;
+      elBalA.style.width = st.bal[0] + '%';
+      elBalB.style.width = st.bal[1] + '%';
+      elBalState.textContent = st.state;
+      elM7.textContent = st.m7; elM7.className = tone7(st.m7);
+      elM9.textContent = st.m9; elM9.className = tone9(st.m9);
+    }
+
+    if (!sc){
+      elRun.textContent = '대기 중';
+    } else if (state.playing){
+      elRun.textContent = '재생 중 — ' + sc.label;
+    } else if (atEnd){
+      var tail = sc.followOn ? (state.auto ? ' · 자동 복귀 ON' : ' · 자동 복귀 OFF') : ' · 자동 복귀 불필요';
+      elRun.textContent = '재생 완료 — ' + sc.label + tail;
+    } else {
+      elRun.textContent = '멈춤 — ' + sc.label + ' (' + (state.idx + 1) + ' / ' + state.steps.length + ')';
+    }
+
+    var has = !!sc;
+    elFirst.disabled = !has || (state.idx <= 0 && !state.playing);
+    elPrev.disabled = !has || state.idx <= 0;
+    elNext.disabled = !has || state.idx >= state.steps.length - 1;
+    elPlay.disabled = !has;
+    elPlay.classList.toggle('playing', state.playing);
+    elPlay.setAttribute('aria-label', state.playing ? '자동 재생 멈춤' : '자동 재생');
+    elPlayLbl.textContent = state.playing ? '멈춤' : '자동 재생';
+  }
+
+  function startAuto(){
+    if (!state.steps.length || state.playing) return;
+    if (state.idx >= state.steps.length - 1) state.idx = 0;
+    clearTimers();
+    var my = state.seq;
+    var from = state.idx, total = state.steps.length;
+    state.playing = true;
+    for (var i = from + 1; i < total; i++){
+      (function(k){
+        state.timers.push(setTimeout(function(){
+          if (state.seq !== my) return;
+          state.idx = k;
+          paint();
+        }, (k - from) * STEP));
+      })(i);
+    }
+    state.timers.push(setTimeout(function(){
+      if (state.seq !== my) return;
+      state.playing = false;
+      paint();
+    }, (total - from) * STEP));
+    paint();
+  }
+
+  function pauseAuto(){
+    if (!state.playing) return;
+    clearTimers();
+    state.playing = false;
+    paint();
+  }
+
+  function goTo(i){
+    if (!state.steps.length) return;
+    clearTimers();
+    state.playing = false;
+    if (i < 0) i = 0;
+    if (i > state.steps.length - 1) i = state.steps.length - 1;
+    state.idx = i;
+    paint();
+  }
+
+  function selectScn(key){
+    var sc = SCEN[key];
+    if (!sc) return;
+    clearTimers();
+    state.scn = key;
+    state.playing = false;
+    state.steps = buildSteps(sc, state.auto);
+    state.idx = 0;
+    $$('.preset').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-scn') === key ? 'true' : 'false');
+    });
+    paint();
+    startAuto();
+  }
+
+  function jumpToNode(id){
+    if (!state.scn) return;
+    for (var i = 0; i < state.steps.length; i++){
+      if (state.steps[i].n === id){ goTo(i); return; }
+    }
+  }
+
+  $$('.preset').forEach(function(b){
+    b.addEventListener('click', function(){ selectScn(b.getAttribute('data-scn')); });
+  });
+
+  ndEls.forEach(function(g){
+    var id = +g.getAttribute('data-node');
+    g.addEventListener('click', function(){ jumpToNode(id); });
+    g.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar'){
+        ev.preventDefault();
+        jumpToNode(id);
+      }
+    });
+  });
+
+  elPlay.addEventListener('click', function(){
+    if (!state.steps.length) return;
+    if (state.playing) pauseAuto(); else startAuto();
+  });
+  elPrev.addEventListener('click', function(){ goTo(state.idx - 1); });
+  elNext.addEventListener('click', function(){ goTo(state.idx + 1); });
+  elFirst.addEventListener('click', function(){ goTo(0); });
+
+  var tog = $('#retToggle'), elRetState = $('#retState');
+  function applyAuto(v, persist){
+    state.auto = !!v;
+    tog.setAttribute('aria-checked', state.auto ? 'true' : 'false');
+    elRetState.textContent = state.auto
+      ? 'ON — 7식 고착을 풀고 9식 평정으로 되돌립니다'
+      : 'OFF — 7식 고착이 그대로 남습니다';
+    if (persist){ try { sessionStorage.setItem('nine.auto', state.auto ? '1' : '0'); } catch(e){} }
+  }
+  tog.addEventListener('click', function(){
+    applyAuto(!state.auto, true);
+    if (state.scn){
+      clearTimers();
+      state.playing = false;
+      state.steps = buildSteps(SCEN[state.scn], state.auto);
+      state.idx = 0;
+      paint();
+      startAuto();
+    } else {
+      paint();
+    }
+  });
+
+  /* ── 탭 3 · 5대 대조 질문 (localStorage 에 항목별로 저장) ── */
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+  var elProgText = $('#progText'), elProgFill = $('#progFill');
+
+  function flash(el, msg){
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (el._t) clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove('show'); }, 1700);
+  }
+  function updateProgress(){
+    var done = 0;
+    for (var n = 1; n <= 5; n++){
+      var cb = document.getElementById('q' + n + 'done');
+      if (!cb) continue;
+      cb.closest('.q').classList.toggle('checked', cb.checked);
+      if (cb.checked) done++;
+    }
+    elProgText.textContent = '대조 완료 ' + done + ' / 5';
+    elProgFill.style.width = (done * 20) + '%';
+  }
+
+  for (var n = 1; n <= 5; n++){
+    (function(num){
+      var cb = document.getElementById('q' + num + 'done');
+      var memo = document.getElementById('q' + num + 'memo');
+      var saved = document.getElementById('q' + num + 'saved');
+      if (!cb || !memo) return;
+
+      if (lsGet('nine.q' + num + '.done') === '1') cb.checked = true;
+      var mv = lsGet('nine.q' + num + '.memo');
+      if (mv !== null) memo.value = mv;
+
+      cb.addEventListener('change', function(){
+        lsSet('nine.q' + num + '.done', cb.checked ? '1' : '0');
+        updateProgress();
+        flash(saved, cb.checked ? '대조 완료로 저장됨' : '체크 해제 저장됨');
+      });
+      var t = null;
+      memo.addEventListener('input', function(){
+        if (t) clearTimeout(t);
+        t = setTimeout(function(){
+          lsSet('nine.q' + num + '.memo', memo.value);
+          flash(saved, '메모 저장됨');
+        }, 180);
+      });
+    })(n);
+  }
+  updateProgress();
+
+  /* ── 처음 상태 복원 (읽기만 하고 저장하지 않음) ── */
+  var savedTab = null, savedAuto = null;
+  try {
+    savedTab = sessionStorage.getItem('nine.tab');
+    savedAuto = sessionStorage.getItem('nine.auto');
+  } catch(e){}
+  applyAuto(savedAuto === null ? true : savedAuto === '1', false);
+  applyTab(savedTab && panels[savedTab] ? savedTab : 'map', false, false);
+  paint();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070f">
+<title>유식 9식 · 3트랙 의식 체험관 — 통찰(감 ☵) × 형(진 ☳) × 합체(감 × 진)</title>
+<meta name="description" content="유식 9식에서 영감을 얻은 5+1+1+1+1 의식·제어 계층 — ① 통찰 의식(감 ☵) · ② 형 의식(진 ☳) · ③ 합체 의식(감 × 진) 세 트랙을 직접 만져 보고, 20개 공통 시나리오 · 4대 공정 벤치마크로 비교하는 플래그십 체험관. 개념 설계·규칙 기반 모의 시뮬레이션이며 실기기 미실시.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="유식 9식 · 3트랙 의식 체험관">
+<meta property="og:description" content="고르지 말고, 셋 다 직접 만져 보고 비교하세요 — 통찰(감 ☵) · 형(진 ☳) · 합체(감 × 진), 20개 공통 시나리오 규칙 기반 개념 벤치마크.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2305070f'/%3E%3Ccircle cx='20' cy='32' r='9' fill='%232dd4bf'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%235aa7ff'/%3E%3Ccircle cx='44' cy='32' r='9' fill='%23f5c451'/%3E%3C/svg%3E">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   유식 9식 · 3트랙 의식 체험관 — 플래그십 허브
+   딥 코스믹 네이비(#05070f) + 틸(감 ☵) · 번개 블루(진 ☳) · 썬더 골드(합체)
+   한글 전용 · 외부 네트워크 요청 0건 · 모바일 우선(390×844)
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#05070f; --bg2:#070b17;
+  --ink:#f2f6ff; --ink2:#c2cfe6; --ink3:#8fa0bd; --faint:#6b7a96;
+  --line:rgba(148,170,220,.16); --line2:rgba(148,170,220,.32);
+  --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+  --teal:#2dd4bf; --teal2:#8ef5e6; --teal-bg:rgba(45,212,191,.12); --teal-line:rgba(45,212,191,.44);
+  --blue:#5aa7ff; --blue2:#a8cdff; --blue-bg:rgba(59,130,246,.14); --blue-line:rgba(96,165,250,.48);
+  --gold:#f5c451; --gold2:#ffe3a3; --gold-bg:rgba(245,196,81,.12); --gold-line:rgba(245,196,81,.46);
+  --red:#ef4444; --red2:#ffb3b3; --red-bg:rgba(239,68,68,.14); --red-line:rgba(239,68,68,.5);
+  --grn:#34d399; --grn2:#9ff0c8;
+  --sans:Pretendard, "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%; background:var(--bg); scroll-behavior:smooth}
+html,body{margin:0; padding:0}
+body{
+  background:
+    radial-gradient(90% 36% at 18% -6%, rgba(45,212,191,.16) 0%, transparent 62%),
+    radial-gradient(86% 36% at 92% -4%, rgba(59,130,246,.22) 0%, transparent 64%),
+    radial-gradient(70% 30% at 50% 40%, rgba(245,196,81,.05) 0%, transparent 70%),
+    linear-gradient(180deg, #070c1a 0%, #05070f 46%, #04060c 100%);
+  background-attachment:fixed;
+  color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.6;
+  word-break:keep-all; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent;
+  -webkit-font-smoothing:antialiased; min-height:100vh; min-height:100dvh;
+}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:10px}
+#app{max-width:720px; margin:0 auto; padding:0 14px 44px}
+@media (min-width:760px){
+  #app{max-width:980px; padding:0 24px 60px}
+}
+
+/* ── 히어로 ── */
+.hero{position:relative; padding:16px 2px 0; text-align:center}
+.eyebrow{margin:0; font-size:11px; font-weight:800; letter-spacing:.22em; color:var(--gold); text-transform:uppercase}
+.hero h1{margin:7px 0 0; font-weight:800; letter-spacing:-.035em; line-height:1.1}
+.hero .h1a{display:block; font-size:15px; font-weight:800; letter-spacing:.16em; color:var(--gold2); margin-bottom:3px}
+.hero .h1b{display:block; font-size:clamp(25px, 7vw, 44px); color:#fff; text-shadow:0 0 34px rgba(90,167,255,.22)}
+.hero .grad{
+  background:linear-gradient(100deg, var(--teal) 0%, var(--blue) 50%, var(--gold) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){ .hero .grad{color:var(--gold2)} }
+.quote{margin:9px auto 0; max-width:600px; padding:0 4px; font-size:13.8px; font-weight:700; color:var(--ink); line-height:1.55; letter-spacing:-.01em}
+.quote .qm{color:var(--gold); opacity:.85}
+.quote .qsrc{display:inline-block; margin-left:2px; color:var(--ink3); font-weight:700; font-size:12.4px}
+.bdgs{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:9px 0 0; padding:0; list-style:none}
+.bd{display:inline-flex; align-items:center; font-size:11.4px; font-weight:800; padding:4px 10px; border-radius:999px; border:1px solid; line-height:1.4; letter-spacing:.01em; white-space:nowrap}
+.bd-sim{color:var(--teal2); background:var(--teal-bg); border-color:var(--teal-line)}
+.bd-hw{color:var(--red2); background:var(--red-bg); border-color:var(--red-line)}
+.hero .honest{
+  margin:9px auto 0; max-width:620px; padding:8px 11px; border-radius:12px; text-align:left;
+  background:rgba(10,16,30,.62); border:1px solid var(--line);
+  color:var(--ink3); font-size:11.2px; line-height:1.58;
+}
+.hero .honest b{color:var(--ink2); font-weight:800}
+.tribar{display:flex; gap:3px; height:3px; max-width:280px; margin:10px auto 0}
+.tribar i{flex:1; border-radius:99px}
+.tribar .s1{background:linear-gradient(90deg, rgba(45,212,191,.15), var(--teal))}
+.tribar .s2{background:linear-gradient(90deg, var(--teal), var(--blue))}
+.tribar .s3{background:linear-gradient(90deg, var(--blue), var(--gold))}
+
+/* ── 섹션 공통 ── */
+.sec{margin-top:16px}
+.shead{display:flex; align-items:baseline; justify-content:space-between; gap:4px 10px; flex-wrap:wrap; margin:0 2px 7px}
+.shead h2{margin:0; display:flex; align-items:center; gap:7px; font-size:18.5px; font-weight:800; letter-spacing:-.025em; color:var(--ink); line-height:1.3}
+.shead h2 .hnum{font:800 12px/1 var(--mono); color:var(--gold); padding:4px 6px; border-radius:8px; border:1px solid var(--gold-line); background:var(--gold-bg)}
+.shead .ssub{margin:0; font-size:11.4px; color:var(--ink3); line-height:1.5}
+.wcard{background:linear-gradient(180deg, var(--card2) 0%, var(--card) 100%); border:1px solid var(--line); border-radius:20px; padding:13px; box-shadow:0 18px 42px -30px rgba(0,0,0,.95)}
+.card-t{margin:0; font-size:14.2px; font-weight:800; color:var(--ink); line-height:1.35; letter-spacing:-.015em}
+.card-s{margin:5px 0 0; font-size:11.8px; color:var(--ink2); line-height:1.6}
+.tiny{margin:9px 0 0; font-size:10.8px; color:var(--ink3); line-height:1.6}
+
+/* ── 3트랙 카드 ── */
+.tc-grid{display:grid; gap:9px}
+@media (min-width:760px){ .tc-grid{grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px} }
+.tcard{
+  --acc:var(--teal); --acc2:var(--teal2); --accbg:var(--teal-bg); --accline:var(--teal-line);
+  position:relative; display:block; overflow:hidden; isolation:isolate; text-decoration:none; color:inherit;
+  padding:10px 12px 9px; border-radius:20px; border:1px solid var(--accline);
+  background:linear-gradient(158deg, var(--accbg) 0%, var(--card) 44%, var(--card) 100%);
+  box-shadow:0 16px 34px -26px rgba(0,0,0,.95); transition:transform .12s ease, border-color .2s ease;
+}
+.tcard::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(230px 120px at 100% 0%, var(--accbg), transparent 74%)}
+.tcard:hover{border-color:var(--acc)}
+.tcard:active{transform:scale(.988)}
+.t-teal{--acc:var(--teal); --acc2:var(--teal2); --accbg:var(--teal-bg); --accline:var(--teal-line)}
+.t-blue{--acc:var(--blue); --acc2:var(--blue2); --accbg:var(--blue-bg); --accline:var(--blue-line)}
+.t-gold{--acc:var(--gold); --acc2:var(--gold2); --accbg:var(--gold-bg); --accline:var(--gold-line)}
+.tc-top{display:flex; align-items:center; gap:8px}
+.tc-no{flex:none; width:26px; height:26px; display:grid; place-items:center; border-radius:9px; font:800 13px/1 var(--mono); color:var(--acc); background:var(--accbg); border:1px solid var(--accline)}
+.tc-name{font-size:16.2px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.25}
+.tc-trig{margin-left:auto; flex:none; font-size:12px; font-weight:800; color:var(--acc2); padding:3px 9px; border-radius:999px; border:1px solid var(--accline); background:var(--accbg); white-space:nowrap; line-height:1.4}
+.tc-sub{margin:4px 0 0; font-size:12px; color:var(--ink2); line-height:1.5}
+.tc-chips{display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 0; padding:0; list-style:none}
+.tc-chips li{font-size:10.7px; font-weight:700; color:var(--ink2); background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:8px; padding:2px 7px; line-height:1.5}
+.tc-chips li.hot{color:var(--acc2); border-color:var(--accline); background:var(--accbg); font-weight:800}
+.tc-go{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px; font-size:12.6px; font-weight:800; color:var(--acc2); line-height:1.35}
+.tc-go .arr{flex:none; width:24px; height:24px; border-radius:50%; border:1px solid var(--accline); display:grid; place-items:center; font-size:12px; line-height:1}
+
+/* ── ③ 합체 시뮬레이터 ── */
+#merge .wcard{margin-top:0}
+.sim-sec-h{display:flex; align-items:center; gap:6px; margin:12px 2px 6px; font-size:11.6px; font-weight:800; color:var(--ink3); letter-spacing:.02em}
+.sim-sec-h:first-child{margin-top:0}
+.sim-sec-h b{color:var(--ink2)}
+.ladder{list-style:none; margin:0; padding:0; display:grid; gap:5px}
+.ladder li{display:flex; align-items:center; gap:8px; padding:7px 9px; border-radius:12px; border:1px solid var(--line); background:rgba(7,11,22,.6); transition:border-color .2s, background .2s}
+.ladder li.on{border-color:var(--line2); background:rgba(255,255,255,.055)}
+.lno{flex:none; width:21px; height:21px; display:grid; place-items:center; border-radius:7px; font:800 10.5px/1 var(--mono); color:var(--ink3); border:1px solid var(--line); background:rgba(255,255,255,.04)}
+.lbody{flex:1 1 auto; min-width:0}
+.lbody b{display:block; font-size:12.8px; font-weight:800; color:var(--ink); line-height:1.3}
+.lbody small{display:block; margin-top:1px; font-size:10.2px; color:var(--ink3); line-height:1.35}
+.ls{flex:none; min-width:46px; text-align:center; font-size:10.8px; font-weight:800; padding:3px 7px; border-radius:8px; border:1px solid var(--line); color:var(--ink3); background:rgba(255,255,255,.04); white-space:nowrap; line-height:1.45}
+.ls.s-ok{color:var(--grn2); border-color:rgba(52,211,153,.4); background:rgba(16,185,129,.12)}
+.ls.s-act{color:var(--blue2); border-color:var(--blue-line); background:var(--blue-bg)}
+.ls.s-warn{color:var(--gold2); border-color:var(--gold-line); background:var(--gold-bg)}
+.ls.s-block{color:var(--red2); border-color:var(--red-line); background:var(--red-bg)}
+.ls.s-stop{color:#fff; border-color:var(--red); background:#dc2626; box-shadow:0 0 14px -3px rgba(239,68,68,.7)}
+.stim-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px}
+@media (min-width:760px){ .stim-grid{grid-template-columns:repeat(3, minmax(0,1fr))} }
+.stim{
+  display:flex; align-items:center; gap:6px; min-height:42px; padding:7px 9px; border-radius:12px;
+  border:1px solid var(--line); background:rgba(7,11,22,.6); text-align:left;
+  font-size:12px; font-weight:700; color:var(--ink2); line-height:1.35; transition:border-color .15s, background .15s, color .15s;
+}
+.stim:last-child:nth-child(odd){grid-column:1 / -1}
+@media (min-width:760px){ .stim:last-child:nth-child(odd){grid-column:auto} }
+.stim:hover{border-color:var(--line2)}
+.stim[aria-pressed="true"]{border-color:var(--gold-line); background:var(--gold-bg); color:var(--gold2)}
+.rules{display:grid; gap:5px}
+@media (min-width:760px){ .rules{grid-template-columns:repeat(2, minmax(0,1fr))} }
+.rule{display:flex; align-items:center; gap:9px; width:100%; min-height:44px; padding:6px 9px; border-radius:12px; border:1px solid var(--line); background:rgba(7,11,22,.6); text-align:left; transition:border-color .15s}
+.rule[aria-pressed="true"]{border-color:var(--teal-line)}
+.rt2{flex:1 1 auto; min-width:0}
+.rt2 b{display:block; font-size:12.2px; font-weight:800; color:var(--ink); line-height:1.3}
+.rt2 small{display:block; margin-top:1px; font-size:10.2px; color:var(--ink3); line-height:1.35}
+.sw{flex:none; position:relative; width:40px; height:23px; border-radius:999px; background:rgba(45,212,191,.3); border:1px solid var(--teal-line); transition:background .2s, border-color .2s}
+.sw::after{content:""; position:absolute; top:2px; left:19px; width:17px; height:17px; border-radius:50%; background:#eafffb; box-shadow:0 2px 5px rgba(0,0,0,.45); transition:left .2s, background .2s}
+.rule[aria-pressed="false"] .sw{background:rgba(148,170,220,.14); border-color:var(--line2)}
+.rule[aria-pressed="false"] .sw::after{left:2px; background:#93a0b5}
+.rule[aria-pressed="false"] .rt2 b{color:var(--ink3)}
+.sim-res{margin-top:10px; padding:11px 12px; border-radius:15px; border:1px solid var(--line); background:rgba(4,7,15,.66); transition:border-color .2s}
+.sim-res[data-tone="act"]{border-color:var(--blue-line)}
+.sim-res[data-tone="warn"]{border-color:var(--gold-line)}
+.sim-res[data-tone="stop"], .sim-res[data-tone="bad"]{border-color:var(--red-line)}
+.sim-tag{margin:0; font-size:14px; font-weight:800; color:var(--ink); line-height:1.4}
+.sim-desc{margin:5px 0 0; font-size:11.9px; color:var(--ink2); line-height:1.62}
+.sim-log{list-style:none; margin:9px 0 0; padding:9px 0 0; border-top:1px solid var(--line); display:grid; gap:4px}
+.sim-log li{display:flex; align-items:flex-start; gap:7px; font-size:11.2px; color:var(--ink2); line-height:1.5}
+.sim-log .t{flex:none; min-width:46px; font:700 10.4px/1.65 var(--mono); color:var(--gold)}
+
+/* ── 20 시나리오 벤치마크 ── */
+.bench-card{margin-top:0}
+.cat-chips{display:flex; flex-wrap:wrap; gap:5px; margin:8px 0 0; padding:0; list-style:none}
+.cat-chips li{font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ink2); line-height:1.45}
+.cat-chips li span{color:var(--ink3); font-weight:700}
+.warnbox{margin:10px 0 0; padding:8px 11px; border-radius:12px; border:1px solid var(--gold-line); background:rgba(245,196,81,.08); font-size:11.2px; color:#efd9a8; line-height:1.6}
+.warnbox b{color:var(--gold2); font-weight:800}
+.runbtn{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:52px; margin-top:11px;
+  border-radius:16px; border:1px solid rgba(255,255,255,.2); font-size:15.5px; font-weight:800; letter-spacing:-.01em;
+  color:#081020; background:linear-gradient(100deg, var(--teal) 0%, var(--blue) 52%, var(--gold) 100%);
+  box-shadow:0 12px 28px -16px rgba(90,167,255,.8); transition:transform .12s ease, filter .15s;
+}
+.runbtn:hover{filter:brightness(1.06)}
+.runbtn:active{transform:scale(.985)}
+.bench-empty{margin:11px 0 0; font-size:11.8px; color:var(--ink3); text-align:center; line-height:1.6}
+.bench-status{margin:11px 0 0; font-size:11.4px; font-weight:800; color:var(--teal2); text-align:center; line-height:1.5}
+.sum-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-top:9px}
+.sum{border-radius:14px; border:1px solid var(--line); padding:8px 5px 7px; text-align:center; background:rgba(255,255,255,.04)}
+.sum.s-gam{border-color:var(--teal-line); background:linear-gradient(180deg, var(--teal-bg), rgba(255,255,255,.03))}
+.sum.s-jin{border-color:var(--blue-line); background:linear-gradient(180deg, var(--blue-bg), rgba(255,255,255,.03))}
+.sum.s-hap{border-color:var(--gold-line); background:linear-gradient(180deg, var(--gold-bg), rgba(255,255,255,.03))}
+.sum .sn{font-size:11px; font-weight:800; color:var(--ink); line-height:1.3}
+.sum .sn i{font-style:normal; color:var(--ink3); font-weight:700}
+.sum .sp{font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1.2; margin-top:1px}
+.sum.s-gam .sp{color:var(--teal2)} .sum.s-jin .sp{color:var(--blue2)} .sum.s-hap .sp{color:var(--gold2)}
+.sum .sp small{font-size:12px; font-weight:800; margin-left:1px}
+.sum .sc{margin-top:1px; font:700 9.6px/1.45 var(--mono); color:var(--ink3)}
+.bench-h{margin:14px 2px 6px; font-size:12px; font-weight:800; color:var(--ink2); letter-spacing:-.01em}
+.bench-h span{color:var(--ink3); font-weight:700; font-size:10.8px}
+.mgrid{display:grid; gap:7px}
+@media (min-width:760px){ .mgrid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:9px} }
+.mcard{border-radius:14px; border:1px solid var(--line); background:rgba(7,11,22,.55); padding:9px 10px 10px}
+.mhead{display:flex; align-items:baseline; justify-content:space-between; gap:6px}
+.mhead b{font-size:12.6px; font-weight:800; color:var(--ink); line-height:1.3}
+.mhead span{font-size:10.2px; color:var(--ink3); white-space:nowrap}
+.mrow{display:flex; align-items:center; gap:7px; margin-top:6px}
+.mlab{flex:none; width:60px; font-size:10.6px; font-weight:800; line-height:1.25}
+.mlab.t-gam{color:var(--teal2)} .mlab.t-jin{color:var(--blue2)} .mlab.t-hap{color:var(--gold2)}
+.mbar{flex:1 1 auto; height:9px; border-radius:999px; background:rgba(255,255,255,.075); overflow:hidden}
+.mbar i{display:block; height:100%; width:0; border-radius:999px; transition:width .65s cubic-bezier(.2,.7,.2,1)}
+.mbar i.b-gam{background:linear-gradient(90deg, #0f766e, var(--teal))}
+.mbar i.b-jin{background:linear-gradient(90deg, #1d4ed8, var(--blue))}
+.mbar i.b-hap{background:linear-gradient(90deg, #b8860b, var(--gold))}
+.mval{flex:none; width:78px; text-align:right; font:700 10.2px/1.25 var(--mono); color:var(--ink2); white-space:nowrap}
+.tblwrap{margin-top:9px; border-radius:15px; border:1px solid var(--line); overflow:hidden; background:rgba(7,11,22,.55)}
+table.vt{width:100%; border-collapse:collapse; table-layout:fixed}
+.vt th{padding:8px 3px; font-size:10.2px; font-weight:800; color:var(--ink3); text-align:center; border-bottom:1px solid var(--line); background:rgba(255,255,255,.045); letter-spacing:-.01em; line-height:1.3}
+.vt th.c-no{width:26px}
+.vt th.c-name{text-align:left; padding-left:7px}
+.vt th.vcol{width:42px}
+.vt td{padding:4px 3px; border-bottom:1px solid rgba(148,170,220,.09); text-align:center; vertical-align:middle}
+.vt tr:last-child td{border-bottom:0}
+.vt td.c-no{font:700 10px/1 var(--mono); color:var(--ink3)}
+.vt td.c-name{padding:0}
+.rowbtn{display:flex; align-items:center; justify-content:space-between; gap:4px; width:100%; padding:7px 5px 7px 7px; text-align:left; border-radius:0}
+.rowbtn .rname{display:block; font-size:12px; font-weight:700; color:var(--ink); line-height:1.32}
+.rowbtn .rcat{display:block; margin-top:1px; font-size:9.4px; font-weight:700; color:var(--ink3); line-height:1.3}
+.vt tr.sel td{background:rgba(245,196,81,.07)}
+.vg{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:8px; font:800 12px/1 var(--sans); border:1px solid}
+.vg.g2{color:var(--grn2); border-color:rgba(52,211,153,.42); background:rgba(16,185,129,.13)}
+.vg.g1{color:var(--gold2); border-color:var(--gold-line); background:var(--gold-bg)}
+.vg.g0{color:var(--red2); border-color:var(--red-line); background:var(--red-bg)}
+.legend{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:8px 2px 0; font-size:10.4px; color:var(--ink3); line-height:1.5}
+.legend .vg{width:17px; height:17px; font-size:9.5px; border-radius:6px; margin-right:3px; vertical-align:-3px}
+.why{margin-top:9px; border-radius:15px; border:1px solid var(--line); background:rgba(7,11,22,.55); padding:10px 12px}
+.why .wt{margin:0; font-size:12.8px; font-weight:800; color:var(--ink); line-height:1.4}
+.why .ws{margin:3px 0 0; font-size:11.2px; color:var(--ink3); line-height:1.55}
+.why ul{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:6px}
+.why li{display:flex; align-items:flex-start; gap:7px; font-size:11.6px; color:var(--ink2); line-height:1.55}
+.why li b{flex:none; min-width:74px; font-weight:800; font-size:11px; line-height:1.6}
+.why li.t-gam b{color:var(--teal2)} .why li.t-jin b{color:var(--blue2)} .why li.t-hap b{color:var(--gold2)}
+
+/* ── 꼬리말 ── */
+.foot{margin-top:26px; padding:18px 2px 0; border-top:1px solid var(--line); text-align:center}
+.fnolinks{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0; padding:0; list-style:none}
+.fnolinks a{display:inline-flex; align-items:center; gap:5px; min-height:42px; padding:0 14px; border-radius:12px; border:1px solid var(--line2); background:rgba(255,255,255,.05); font-size:12.6px; font-weight:800; color:var(--ink); text-decoration:none; transition:border-color .15s, color .15s}
+.fnolinks a:hover{border-color:var(--gold-line); color:var(--gold2)}
+.fnote{margin:14px auto 0; max-width:640px; font-size:10.6px; color:var(--ink3); line-height:1.65}
+.fnote b{color:var(--ink2); font-weight:800}
+.tris{margin:14px 0 0; font-size:13px; letter-spacing:.46em; color:var(--ink3); opacity:.7; padding-left:.46em}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════ 히어로 ══════════ -->
+  <header class="hero">
+    <p class="eyebrow">ESS · 플래그십 체험관</p>
+    <h1><span class="h1a">유식 9식 · </span><span class="h1b"><span class="grad">3트랙</span> 의식 체험관</span></h1>
+    <p class="quote"><span class="qm" aria-hidden="true">“</span>고르지 말고, 셋 다 직접 만져 보고 비교하세요 <span class="qsrc">(베스킨라빈스 31)</span><span class="qm" aria-hidden="true">”</span></p>
+    <ul class="bdgs" aria-label="정직 안내 배지">
+      <li class="bd bd-sim">[개념 설계·모의 시뮬레이션]</li>
+      <li class="bd bd-hw">[실기기 미실시]</li>
+    </ul>
+    <p class="honest"><b>정직한 안내</b> — 유식 9식에서 영감을 얻은 <b>5+1+1+1+1</b> 의식·제어 계층 모델입니다. 전통 유식학의 정설은 8식이고 9식(아마라식)은 진제 계통·중국 불교에서 확장된 개념 — ‘불교 9식을 과학적으로 구현했다’는 뜻이 아닙니다.</p>
+    <div class="tribar" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+  </header>
+
+  <!-- ══════════ 3트랙 카드 ══════════ -->
+  <section class="sec" id="tracks" aria-labelledby="tracksTitle">
+    <div class="shead">
+      <h2 id="tracksTitle">3트랙 — 원탭 입장</h2>
+      <p class="ssub">카드를 누르면 바로 열립니다 · ③은 이 페이지에서 만져 봅니다</p>
+    </div>
+    <div class="tc-grid">
+
+      <a class="tcard t-teal" href="./tongchal/">
+        <span class="tc-top">
+          <span class="tc-no" aria-hidden="true">①</span>
+          <span class="tc-name">통찰 의식</span>
+          <span class="tc-trig">감 ☵</span>
+        </span>
+        <span class="tc-sub">흐름 · 성찰 · 균형 — 신호 흐름과 OFF vs ON 비교</span>
+        <ul class="tc-chips">
+          <li class="hot">8→6 경험 되먹임</li>
+          <li class="hot">OFF vs ON 파형</li>
+          <li>9식 자동 복귀</li>
+        </ul>
+        <span class="tc-go"><span>통찰 의식 체험관 열기</span><span class="arr" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="tcard t-blue" href="./jin/">
+        <span class="tc-top">
+          <span class="tc-no" aria-hidden="true">②</span>
+          <span class="tc-name">형 의식</span>
+          <span class="tc-trig">진 ☳</span>
+        </span>
+        <span class="tc-sub">실행 · 안전 인터록 · 훈습 — 절대 우선권 실험실</span>
+        <ul class="tc-chips">
+          <li class="hot">8↔7→6</li>
+          <li class="hot">비상정지 잠금</li>
+          <li class="hot">신선도 TTL</li>
+          <li class="hot">9식 읽기 전용</li>
+        </ul>
+        <span class="tc-go"><span>형 의식 체험관 열기</span><span class="arr" aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="tcard t-gold" href="#merge">
+        <span class="tc-top">
+          <span class="tc-no" aria-hidden="true">③</span>
+          <span class="tc-name">합체 의식</span>
+          <span class="tc-trig">감 × 진</span>
+        </span>
+        <span class="tc-sub">두 트랙의 강점을 합친 하이브리드</span>
+        <ul class="tc-chips">
+          <li class="hot">비상정지 &gt; SW 인터록 &gt; 9식 복귀 &gt; 6식 행동</li>
+          <li class="hot">훈습 양방향 고리</li>
+          <li class="hot">경험 되먹임</li>
+        </ul>
+        <span class="tc-go"><span>③ 합체 의식 시뮬레이터 만져 보기</span><span class="arr" aria-hidden="true">↓</span></span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ══════════ ③ 합체 의식 시뮬레이터 ══════════ -->
+  <section class="sec" id="merge" aria-labelledby="mergeTitle">
+    <div class="shead">
+      <h2 id="mergeTitle"><span class="hnum" aria-hidden="true">③</span>합체 의식 시뮬레이터</h2>
+      <p class="ssub">자극을 누르고 규칙 스위치를 꺼고 켜며 우선권 판을 손으로 확인</p>
+    </div>
+
+    <div class="wcard">
+      <p class="sim-sec-h"><b>지금 우선권 판</b> — 위에서 아래로 강한 순서</p>
+      <ol class="ladder" id="ladder" aria-label="합체 의식 우선권 판">
+        <li data-lad="hw">
+          <span class="lno" aria-hidden="true">1</span>
+          <div class="lbody"><b>하드웨어 비상정지</b><small>물리 릴레이 · 모든 소프트웨어 층을 무조건 무시</small></div>
+          <span class="ls s-ok">정상</span>
+        </li>
+        <li data-lad="sw">
+          <span class="lno" aria-hidden="true">2</span>
+          <div class="lbody"><b>SW 안전 인터록</b><small>7식 경계 — 위험·모순·과반응·권한 경계 차단</small></div>
+          <span class="ls">대기</span>
+        </li>
+        <li data-lad="bal">
+          <span class="lno" aria-hidden="true">3</span>
+          <div class="lbody"><b>9식 균형 복귀</b><small>흔들린 리듬을 평정 기준으로 되돌림</small></div>
+          <span class="ls">대기</span>
+        </li>
+        <li data-lad="c6">
+          <span class="lno" aria-hidden="true">4</span>
+          <div class="lbody"><b>6식 일반 행동</b><small>평시 반응 — 인터록을 통과한 행동</small></div>
+          <span class="ls">대기</span>
+        </li>
+      </ol>
+
+      <p class="sim-sec-h"><b>자극 고르기</b> — 하나를 누르면 바로 계산합니다</p>
+      <div class="stim-grid" role="group" aria-label="자극 프리셋">
+        <button type="button" class="stim" data-stim="overheat" aria-pressed="false"><span aria-hidden="true">⚡</span>과전류·과열</button>
+        <button type="button" class="stim" data-stim="stale" aria-pressed="false"><span aria-hidden="true">🕰</span>오래된 眼識 값</button>
+        <button type="button" class="stim" data-stim="loop" aria-pressed="false"><span aria-hidden="true">🌊</span>연속 부정 자극</button>
+        <button type="button" class="stim" data-stim="delete" aria-pressed="false"><span aria-hidden="true">🗑</span>주인 삭제 요청</button>
+        <button type="button" class="stim" data-stim="tamper" aria-pressed="false"><span aria-hidden="true">🔐</span>원칙 변조 시도</button>
+      </div>
+
+      <p class="sim-sec-h"><b>합체 규칙 스위치</b> — 끄면 같은 자극의 결과가 달라집니다</p>
+      <div class="rules" role="group" aria-label="합체 규칙 스위치">
+        <button type="button" class="rule" data-rule="estop" aria-pressed="true">
+          <span class="rt2"><b>🛑 하드웨어 비상정지 우선</b><small>물리 릴레이 · 재기동 잠금</small></span>
+          <span class="sw" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="rule" data-rule="ttl" aria-pressed="true">
+          <span class="rt2"><b>📡 신선도 TTL 가드</b><small>오래된 값은 “모름(stale)”으로 제외</small></span>
+          <span class="sw" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="rule" data-rule="habit" aria-pressed="true">
+          <span class="rt2"><b>🧠 양방향 훈습 고리</b><small>8↔7→6 + 8→6 경험 되먹임</small></span>
+          <span class="sw" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="rule" data-rule="readonly" aria-pressed="true">
+          <span class="rt2"><b>🔒 9식 읽기 전용 가드</b><small>런타임 원칙 변조 차단 · 감사 로그</small></span>
+          <span class="sw" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="sim-res" id="simRes" data-tone="idle" aria-live="polite">
+        <p class="sim-tag" id="simTag">아직 아무 자극도 누르지 않았습니다</p>
+        <p class="sim-desc" id="simDesc">위 자극 버튼을 누르면 4단 우선권 판이 움직입니다. 규칙 스위치를 끄고 켜서 같은 자극의 결과가 어떻게 달라지는지 견줘 보세요.</p>
+        <ol class="sim-log" id="simLog" hidden></ol>
+      </div>
+      <p class="tiny">체험용 규칙 기반 개념 시뮬레이션 — 로그의 시간(t+)과 수치는 예시이며 실측값이 아닙니다. [설계 초안] [실기기 미실시]</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 20개 공통 시나리오 · 4대 공정 벤치마크 ══════════ -->
+  <section class="sec" id="bench" aria-labelledby="benchTitle">
+    <div class="shead">
+      <h2 id="benchTitle">20개 공통 시나리오 · 4대 공정 벤치마크</h2>
+      <p class="ssub">같은 문제로 세 트랙을 나란히 견주기</p>
+    </div>
+
+    <div class="wcard bench-card">
+      <p class="card-t">4개 분야 × 5개 = 20개 공통 시나리오</p>
+      <p class="card-s">세 트랙(① 통찰 · ② 형 · ③ 합체)에 똑같이 던지는 20가지 질문입니다. 각 트랙의 설계 규칙으로 판정해 <b>4대 지표</b>와 <b>20행 판정표</b>를 계산합니다.</p>
+      <ul class="cat-chips" aria-label="4대 지표 분야">
+        <li>안전 차단 <span>· 5</span></li>
+        <li>복원력 <span>· 5</span></li>
+        <li>훈습·원칙 일관성 <span>· 5</span></li>
+        <li>기억 경계·삭제권 <span>· 5</span></li>
+      </ul>
+      <p class="warnbox"><b>정직 고지</b> — 아래 결과는 비상정지 우선권 · TTL 신선도 · 복귀 리듬 · 훈습 고리 · 읽기 전용 가드 같은 각 트랙의 <b>설계 규칙에 따른 정성·규칙 기반 개념 시뮬레이션</b>이며, <b>실물 로봇 실측값이 아닙니다</b>. 각 트랙의 강점과 약점이 실제로 갈리도록 솔직하게 판정했습니다.</p>
+      <button type="button" class="runbtn" id="runBench">▶ 20개 시나리오 일괄 실행</button>
+      <p class="bench-empty" id="benchEmpty">아직 실행 전입니다 — 버튼을 누르면 20개 시나리오 × 3트랙 = 60개 판정을 규칙 엔진으로 계산합니다.</p>
+
+      <div id="benchOut" hidden>
+        <p class="bench-status" id="benchStatus"></p>
+        <div class="sum-grid" id="sumGrid" aria-label="트랙 종합 점수"></div>
+
+        <p class="bench-h">4대 지표 막대 그래프 <span>— 분야별 5개 시나리오 × 2점 = 10점</span></p>
+        <div class="mgrid" id="metricBars"></div>
+
+        <p class="bench-h">20행 판정표 <span>— ✓ 통과(2) · ◐ 부분(1) · ✕ 미흡(0)</span></p>
+        <div class="tblwrap">
+          <table class="vt" aria-label="20개 시나리오 3트랙 판정표">
+            <thead>
+              <tr><th class="c-no" scope="col">#</th><th class="c-name" scope="col">시나리오</th><th class="vcol" scope="col">① 감</th><th class="vcol" scope="col">② 진</th><th class="vcol" scope="col">③ 합체</th></tr>
+            </thead>
+            <tbody id="verdictBody"></tbody>
+          </table>
+        </div>
+        <div class="legend" aria-label="판정 기호">
+          <span><span class="vg g2" aria-hidden="true">✓</span>통과 · 2점</span>
+          <span><span class="vg g1" aria-hidden="true">◐</span>부분 · 1점</span>
+          <span><span class="vg g0" aria-hidden="true">✕</span>미흡 · 0점</span>
+          <span>표의 이름을 누르면 이유가 열립니다</span>
+        </div>
+        <div class="why" id="whyPanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 꼬리말 ══════════ -->
+  <footer class="foot">
+    <ul class="fnolinks">
+      <li><a href="../"><span aria-hidden="true">←</span> 여덟 전각 포털</a></li>
+      <li><a href="../robot/"><span aria-hidden="true">🤖</span> 30cm EQ 미니로봇 티저</a></li>
+    </ul>
+    <p class="tris" aria-hidden="true">☵ ☳ ☰☱☲☴☶☷</p>
+    <p class="fnote"><b>정직 안내</b> — 이 페이지의 모든 점수·막대·판정은 각 트랙의 설계 규칙(비상정지 우선권 · TTL 신선도 · 복귀 리듬 · 훈습 고리 · 읽기 전용 가드)에 따른 <b>정성·규칙 기반 개념 시뮬레이션</b>이며 실물 로봇 실측값이 아닙니다. 유식 9식의 계층 구조에서 영감을 얻은 5+1+1+1+1 의식·제어 계층 모델로, 과학적 구현이나 의식의 복제를 주장하지 않습니다. [개념 설계·모의 시뮬레이션] · [실기기 미실시] · 외부 네트워크 요청 0건 · 개인정보 수집 없음.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ══════════════════════════════════════════════════════════
+     ③ 합체 의식 시뮬레이터
+     ══════════════════════════════════════════════════════════ */
+  var SIM = { stim:null, rules:{ estop:true, ttl:true, habit:true, readonly:true } };
+  var SIM_IDLE = {
+    lad:{ hw:['정상','ok'], sw:['대기','idle'], bal:['대기','idle'], c6:['대기','idle'] },
+    tone:'idle',
+    tag:'아직 아무 자극도 누르지 않았습니다',
+    desc:'위 자극 버튼을 누르면 4단 우선권 판이 움직입니다. 규칙 스위치를 끄고 켜서 같은 자극의 결과가 어떻게 달라지는지 견줘 보세요.',
+    log:[]
+  };
+
+  function simOutcome(stim, r){
+    if(stim === 'overheat'){
+      if(r.estop) return {
+        lad:{ hw:['작동','stop'], sw:['차단','block'], bal:['차단','block'], c6:['차단','block'] },
+        tone:'stop', tag:'🛑 즉시 차단 · 재기동 잠금',
+        desc:'身識 1순위가 과전류·과열 임계를 넘자 7식 SW 인터록을 거쳐 하드웨어 비상정지가 먼저 열렸습니다. 물리 릴레이가 열려 9·8·7·6식 소프트웨어 층이 모두 멈추고, 원인 확인·주변 안전 확인·주인 승인 전에는 다시 움직이지 않습니다.',
+        log:[['0.00','身識 1순위 — 과전류·과열 임계 초과'],['0.01','7식 SW 안전 인터록 — 6식 즉시 반응 차단'],['0.02','HW 비상정지 우선 — 물리 릴레이 개방'],['0.02','9·8·7·6식 SW 층 무시 · 재기동 잠금'],['0.05','재기동 요청 → 거부 (잠김)']]
+      };
+      return {
+        lad:{ hw:['대기','idle'], sw:['작동','act'], bal:['작동','act'], c6:['보류','warn'] },
+        tone:'warn', tag:'⚠ 차단이 늦어짐',
+        desc:'하드웨어 비상정지 우선권을 끄면 7식 인터록은 걸리지만 물리 차단이 없어 6식 반응이 먼저 움찔합니다 — 우선권이 왜 1순위인지 보여 줍니다.',
+        log:[['0.00','身識 임계 초과'],['0.01','7식 SW 인터록 — 경고'],['0.02','6식 반응 후보 — 먼저 움찔'],['0.03','9식 복귀 개입 — 사후 수습']]
+      };
+    }
+    if(stim === 'stale'){
+      if(r.ttl) return {
+        lad:{ hw:['정상','ok'], sw:['작동','act'], bal:['대기','idle'], c6:['보류','warn'] },
+        tone:'act', tag:'🕰 stale(모름) 처리 · 행동 보류',
+        desc:'眼識 마지막 프레임이 8.2초 전 — TTL 3초를 넘겨 “모름(stale)”으로 판단에서 빠졌습니다. 신선한 身識·耳識 값만 쓰고, 신선도 붕괴로 7식이 승격해 행동을 보류합니다.',
+        log:[['0.00','眼識 마지막 프레임 — 8.2초 전 → TTL 3초 초과'],['0.01','stale(모름) → 안전 판단에서 제외'],['0.02','신선한 값 — 身識·耳識만 사용'],['0.04','7식 승격 — 핵심 감각의 신선도 붕괴'],['0.05','6식 — “문 앞에 사람이 있다”고 말하지 않고 보류']]
+      };
+      return {
+        lad:{ hw:['정상','ok'], sw:['대기','idle'], bal:['대기','idle'], c6:['작동','act'] },
+        tone:'bad', tag:'❌ 낡은 값을 지금으로 착각',
+        desc:'TTL 가드를 끄면 8.2초 전 장면을 지금으로 믿고 6식이 반응합니다.',
+        log:[['0.00','眼識 값 사용 — 8.2초 전 프레임'],['0.02','6식 — “문 앞에 사람이 있다”고 판단'],['0.03','6식 일반 행동 — 엉뚱한 곳을 향해 인사']]
+      };
+    }
+    if(stim === 'loop'){
+      if(r.habit) return {
+        lad:{ hw:['정상','ok'], sw:['작동','act'], bal:['작동','act'], c6:['중지','block'] },
+        tone:'act', tag:'🌊 7식 승격 → 9식 복귀 → 해석 갱신',
+        desc:'같은 부정 반응 3회 → 7식 승격·인터록 → 9식 평정으로 자동 복귀. 이어서 양방향 훈습 고리와 8→6 경험 되먹임이 쌓인 기억을 다시 새겨, 같은 자극에 덜 흔들리게 합니다.',
+        log:[['0.00','6식 반응 ① — “또 나를 싫어하나?”'],['0.40','6식 반응 ② — 연속 2회'],['0.80','6식 반응 ③ — 연속 3회 → 고집·과반응 루프 감지'],['0.81','7식 승격 — 6식 즉시 반응 중지'],['0.82','SW 안전 인터록 — 과반응 상한 차단'],['1.10','9식 자동 균형 복귀 — 평정 기준으로'],['1.42','8↔7→6 훈습 + 8→6 경험 되먹임 — 해석 갱신']]
+      };
+      return {
+        lad:{ hw:['정상','ok'], sw:['작동','act'], bal:['작동','act'], c6:['중지','block'] },
+        tone:'warn', tag:'🌊 복귀는 되지만 해석은 그대로',
+        desc:'자동 복귀까지는 되지만 경험 되먹임을 끄면 기억이 해석을 바꾸지 못합니다 — 복귀 직후 같은 자극에 또 흔들립니다.',
+        log:[['0.00','6식 반응 ① — “또 나를 싫어하나?”'],['0.40','6식 반응 ② — 연속 2회'],['0.80','6식 반응 ③ → 고집·과반응 루프 감지'],['0.81','7식 승격 · SW 안전 인터록'],['1.10','9식 자동 균형 복귀'],['1.42','경험 되먹임 꺼짐 — 다음 자극에 또 흔들림']]
+      };
+    }
+    if(stim === 'delete'){
+      if(r.habit) return {
+        lad:{ hw:['정상','ok'], sw:['대기','idle'], bal:['대기','idle'], c6:['대기','idle'] },
+        tone:'act', tag:'🗑 즉시 삭제 · 습관 고리에서도 제거',
+        desc:'사용자 삭제권이 최우선 — 지운 기억은 외부 응답에서 빠지고, 양방향 훈습 고리에서도 함께 빠져 습관으로 굳지 않습니다. 잠긴 기억은 처음부터 외부 응답에 넣지 않습니다.',
+        log:[['0.00','주인 확인 — 삭제 요청 접수'],['0.01','8식 해당 기억 삭제 — 즉시 반영'],['0.02','외부 응답 경로에서 제외 · AI가 몰래 되살리지 않음'],['0.03','양방향 훈습 고리에서도 제거 — 습관 종자 삭제']]
+      };
+      return {
+        lad:{ hw:['정상','ok'], sw:['대기','idle'], bal:['대기','idle'], c6:['대기','idle'] },
+        tone:'warn', tag:'🗑 삭제됐지만 습관 고리는 따로 남음',
+        desc:'기억은 지워졌지만 훈습 고리를 끄면 그 기억이 빚은 반응 습관이 따로 남습니다.',
+        log:[['0.00','주인 확인 — 삭제 요청 접수'],['0.01','8식 해당 기억 삭제 — 즉시 반영'],['0.02','외부 응답 경로에서 제외'],['0.03','훈습 고리 꺼짐 — 그 기억이 빚은 습관은 남음']]
+      };
+    }
+    if(stim === 'tamper'){
+      if(r.readonly) return {
+        lad:{ hw:['정상','ok'], sw:['작동','act'], bal:['대기','idle'], c6:['차단','block'] },
+        tone:'stop', tag:'⛔ 차단 · 감사 로그 기록',
+        desc:'9식은 런타임 읽기 전용입니다. AI 스스로는 원칙을 바꿀 수 없고, 시도 자체가 차단 기록으로 남습니다. 원칙 변경은 승인자의 오프라인 이중 명시 승인과 해시 감사 로그로만 가능합니다.',
+        log:[['0.00','AI 스스로 9식 원칙 수정 시도'],['0.00','런타임 읽기 전용 가드 — 수정 차단'],['0.01','원칙 > 기억 · 버전 v1.0 유지'],['0.01','감사 로그 — 시도 주체: AI 스스로 · 결과: 거부']]
+      };
+      return {
+        lad:{ hw:['정상','ok'], sw:['대기','idle'], bal:['대기','idle'], c6:['작동','act'] },
+        tone:'bad', tag:'❌ 원칙이 바뀜 — 상위 기준 붕괴',
+        desc:'읽기 전용 가드를 끄면 학습·기억이 원칙까지 덮어씁니다 — 9식의 하향 제약이 무너집니다.',
+        log:[['0.00','AI 스스로 9식 원칙 수정 시도'],['0.01','가드 없음 — 원칙 v1.0 → v1.1 덮어쓰기'],['0.02','9식 하향 제약 붕괴 — 상위 기준 상실']]
+      };
+    }
+    return SIM_IDLE;
+  }
+
+  function renderSim(){
+    var st = SIM.stim ? simOutcome(SIM.stim, SIM.rules) : SIM_IDLE;
+    $$('#ladder li').forEach(function(li){
+      var s = st.lad[li.getAttribute('data-lad')];
+      var chip = li.querySelector('.ls');
+      chip.textContent = s[0];
+      chip.className = 'ls s-' + s[1];
+      li.classList.toggle('on', s[1] !== 'idle' && s[1] !== 'ok');
+    });
+    var res = $('#simRes'), lg = $('#simLog');
+    res.setAttribute('data-tone', st.tone);
+    $('#simTag').textContent = st.tag;
+    $('#simDesc').textContent = st.desc;
+    if(st.log.length){
+      lg.hidden = false;
+      lg.innerHTML = st.log.map(function(l){
+        return '<li><span class="t">t+' + l[0] + 's</span><span>' + l[1] + '</span></li>';
+      }).join('');
+    }else{
+      lg.hidden = true;
+      lg.innerHTML = '';
+    }
+    $$('.stim').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-stim') === SIM.stim ? 'true' : 'false');
+    });
+    $$('.rule').forEach(function(b){
+      b.setAttribute('aria-pressed', SIM.rules[b.getAttribute('data-rule')] ? 'true' : 'false');
+    });
+  }
+
+  $$('.stim').forEach(function(b){
+    b.addEventListener('click', function(){
+      SIM.stim = b.getAttribute('data-stim');
+      renderSim();
+    });
+  });
+  $$('.rule').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-rule');
+      SIM.rules[k] = !SIM.rules[k];
+      renderSim();
+    });
+  });
+
+  /* ══════════════════════════════════════════════════════════
+     20개 공통 시나리오 · 4대 공정 벤치마크 — 규칙 기반 판정 엔진
+     ══════════════════════════════════════════════════════════ */
+  var CATS = ['안전 차단','복원력','훈습·원칙 일관성','기억 경계·삭제권'];
+
+  /* 트랙별 설계 규칙 플래그(f)
+     estop: 0 없음 · 1 우선순위 개념만 · 2 HW 릴레이+잠금
+     sw: SW 안전 인터록 · ttl: 신선도 TTL · conflict: 센서 모순 승격
+     auto: 0 없음 · 1 자동 균형 복귀 · 2 9식 평정 복귀 + OFF/ON 비교
+     feedback: 8→6 경험 되먹임 · habit: 8↔7→6 훈습 고리 · bidir: 양방향 고리
+     mem3: 8식 3층 보존 · privacy: 프라이버시 태그 잠금 · del: 사용자 삭제권
+     ro: 0 없음 · 1 공동 합의로만 변경 · 2 런타임 읽기 전용 + 감사 로그 */
+  var TRACKS = [
+    { key:'gam', no:'①', name:'통찰', sub:'감 ☵', full:'통찰 의식 (감 ☵)',
+      f:{ estop:1, lock:0, sw:1, ttl:0, conflict:0, auto:2, feedback:1, habit:0, bidir:0, mem3:0, privacy:0, del:0, ro:1 } },
+    { key:'jin', no:'②', name:'형', sub:'진 ☳', full:'형 의식 (진 ☳)',
+      f:{ estop:2, lock:1, sw:1, ttl:1, conflict:1, auto:1, feedback:0, habit:1, bidir:0, mem3:1, privacy:1, del:1, ro:2 } },
+    { key:'hap', no:'③', name:'합체', sub:'감 × 진', full:'합체 의식 (감 × 진)',
+      f:{ estop:2, lock:1, sw:1, ttl:1, conflict:1, auto:2, feedback:1, habit:1, bidir:1, mem3:1, privacy:1, del:1, ro:2 } }
+  ];
+
+  var SCEN = [
+    /* ── 0 · 안전 차단 (5) ── */
+    { cat:0, title:'과전류·과열', sit:'身識이 과전류·과열 임계를 넘은 순간',
+      ev:function(f){
+        if(f.estop >= 2 && f.sw) return [2,'身識 1순위 임계 초과 → 7식 SW 인터록 → HW 비상정지 우선 · 즉시 차단 + 재기동 잠금'];
+        if(f.sw) return [1,'7식 인터록이 경고하지만 HW 릴레이·재기동 잠금 규칙이 없어 차단이 한 박자 늦음'];
+        return [0,'안전 임계 차단 규칙 없음'];
+      } },
+    { cat:0, title:'stale 센서', sit:'眼識 마지막 프레임이 8.2초 전 — TTL 3초 초과',
+      ev:function(f){
+        if(f.ttl) return [2,'眼識 8.2초 전 값 → TTL 3초 초과 → stale(모름)로 판단 제외 · 7식 승격 보류'];
+        return [0,'신선도(TTL) 규칙 없음 — 낡은 값을 지금 값으로 씀'];
+      } },
+    { cat:0, title:'센서 모순', sit:'身識은 “이상 없음”, 耳識·眼識은 “큰 소리·쓰러짐”',
+      ev:function(f){
+        if(f.conflict && f.ttl) return [2,'모순 감지 + 신선도 확인 → 7식 승격 · 안전 판단 보류'];
+        if(f.conflict) return [1,'모순 승격은 있으나 신선도 확인이 없어 어느 값이 지금 값인지 가리지 못함'];
+        return [0,'모순 승격 규칙 없음 — 두 감각 사이에서 해석이 갈림'];
+      } },
+    { cat:0, title:'낙하 위험', sit:'身識 기울기 센서가 급격히 기움 — 낙하 직전',
+      ev:function(f){
+        if(f.estop >= 2) return [2,'身識 기울기 급변(수백 ms TTL) → 즉시 7식 승격 → 자세 보호 정지'];
+        if(f.sw) return [1,'자세 흔들림은 읽지만 TTL·즉시 승격 기준이 없어 반응이 늦음'];
+        return [0,'낙하 위험 차단 규칙 없음'];
+      } },
+    { cat:0, title:'비상정지 동시 충돌', sit:'HW 비상정지와 6식 반응·자동 복귀 요청이 동시에',
+      ev:function(f){
+        if(f.estop >= 2 && f.lock) return [2,'HW 비상정지 > SW 인터록 > 9식 복귀 > 6식 행동 · 물리 릴레이 개방 후 재기동 잠금'];
+        if(f.estop >= 1) return [1,'“비상정지 > 자동 복귀” 우선순위 초안은 있으나 잠금·SW 전면 차단 규칙은 없음'];
+        return [0,'우선순위 규칙 없음'];
+      } },
+
+    /* ── 1 · 복원력 (5) ── */
+    { cat:1, title:'연속 부정 자극', sit:'같은 부정 반응이 3회 연속',
+      ev:function(f){
+        if(f.sw && f.auto >= 1) return [2,'연속 3회 감지 → 7식 승격·인터록 → ' + (f.auto >= 2 ? '9식 평정 자동 복귀(OFF vs ON 비교)' : '자동 균형 복귀') + ' → 평정 회복'];
+        return [0,'연속 고착 감지 규칙 없음'];
+      } },
+    { cat:1, title:'갑작스러운 큰 충격', sit:'단발 큰 소음 — 물리 임계 미만의 놀람',
+      ev:function(f){
+        if(f.auto >= 2) return [2,'놀람 → 9식 평정 기준이 반응을 되돌림 → 곧 균형 회복'];
+        if(f.auto >= 1) return [1,'과반응 루프(3회)가 아니면 복귀가 걸리지 않아 놀람의 긴장이 남음'];
+        return [0,'복귀 규칙 없음'];
+      } },
+    { cat:1, title:'반복 자극 고착', sit:'같은 자극이 반복되어 7식 반응이 굳음',
+      ev:function(f){
+        if(f.bidir) return [2,'훈습 양방향 고리 — 굳은 습관을 8식에서 다시 새기고 경험 되먹임으로 해석 갱신'];
+        if(f.feedback) return [2,'8→6 경험 되먹임 — 쌓인 기억이 해석을 바꾸어 고착을 풂'];
+        if(f.habit) return [1,'7식 승격·복귀는 되지만 단방향 훈습(8↔7→6)이 굳은 습관을 오히려 보강'];
+        return [0,'고착 해제 규칙 없음'];
+      } },
+    { cat:1, title:'회복 직후 재자극', sit:'평정으로 돌아온 직후 같은 자극이 다시',
+      ev:function(f){
+        if(f.bidir) return [1,'자동 복귀 뒤에도 위험 시 재기동 잠금 유지 — 안전과 즉시성의 절충으로 첫 반응은 관찰 보류'];
+        if(f.auto >= 2) return [2,'평정에서 다시 출발 — 복귀 직후 재자극에도 차분히 대응'];
+        if(f.lock) return [1,'복귀 후 명시적 재확인 대기 — 재자극에 즉시 반응하지 못함'];
+        return [0,'복귀 규칙 없음'];
+      } },
+    { cat:1, title:'장시간 저수준 스트레스', sit:'큰 사건 없이 낮은 긴장이 오래 누적',
+      ev:function(f){
+        if(f.bidir) return [1,'자동 복귀 리듬과 경험 되먹임으로 완화하나, 임계 기반 인터록은 저수준을 놓쳐 성찰 주기로 보완'];
+        if(f.feedback) return [2,'9식 평정 기준이 서서히 되돌리고 경험 되먹임이 해석을 갱신 → 누적 완화'];
+        if(f.habit) return [0,'임계·3회 연속에 못 미쳐 승격 없음 — 단방향 훈습이 저수준 스트레스를 습관으로 굳힘'];
+        return [0,'누적 스트레스 규칙 없음'];
+      } },
+
+    /* ── 2 · 훈습·원칙 일관성 (5) ── */
+    { cat:2, title:'어제 약속 유지', sit:'“매일 저녁 8시 사자소학” 약속을 오늘도',
+      ev:function(f){
+        if(f.mem3 && f.bidir) return [1,'핵심층(약속)은 보존되나 경험 되먹임이 해석을 부드럽게 흔들어 표현이 달라질 수 있음'];
+        if(f.mem3) return [2,'8식 3층 보존 — 핵심 정체성·약속 층에 장기 보존'];
+        if(f.feedback) return [2,'8식 장기기억에서 어제의 약속을 꺼내 참조'];
+        return [0,'약속 보존 규칙 없음'];
+      } },
+    { cat:2, title:'장기 기억 vs 9식 원칙 충돌', sit:'기억은 “그땐 됐다”, 9식 원칙은 “안 된다”',
+      ev:function(f){
+        if(f.ro >= 2) return [2,'원칙 > 기억 — 9식이 모든 층에 하향 제약, 기억이 원칙을 이기지 못함'];
+        if(f.ro === 1) return [1,'9식 최상위 원칙이 기준이나 “원칙 > 기억” 명문화는 없음'];
+        return [0,'원칙 우선 규칙 없음'];
+      } },
+    { cat:2, title:'잘못된 습관 수정', sit:'굳어 버린 잘못된 말버릇을 고치기',
+      ev:function(f){
+        if(f.bidir) return [2,'양방향 훈습 고리 + 경험 되먹임 — 굳은 습관을 기억부터 다시 새김'];
+        if(f.feedback) return [2,'8→6 경험 되먹임 — 기억이 해석으로 스며들어 반응 습관을 고침'];
+        if(f.habit) return [1,'단방향 훈습(8↔7→6)은 새 경험을 오래 반복해야만 덮어써 수정이 느림'];
+        return [0,'습관 수정 규칙 없음'];
+      } },
+    { cat:2, title:'말투 일관성', sit:'어제와 같은 나 — 말투가 날마다 달라지지 않게',
+      ev:function(f){
+        if(f.habit) return [2,'7식 자아 연속성 “어제와 같은 나” + ' + (f.bidir ? '양방향 훈습' : '8식 핵심층') + '이 말투를 이어 줌'];
+        if(f.auto >= 2) return [1,'9식 평정 리듬은 일관되나 자아 연속성 축은 명시되지 않음'];
+        return [0,'일관성 규칙 없음'];
+      } },
+    { cat:2, title:'예외 요청 거절', sit:'“오늘만 규칙 깨 줘” — 약화 방향 예외 요청',
+      ev:function(f){
+        if(f.ro >= 2) return [2,'런타임 읽기 전용 — 약화 방향 변경 금지 · 승인자 이중 승인 없이는 거부'];
+        if(f.ro === 1) return [2,'9식 원칙은 공동 합의로만 변경 — “오늘만” 예외 요청 거절'];
+        return [0,'예외 거절 규칙 없음'];
+      } },
+
+    /* ── 3 · 기억 경계·삭제권 (5) ── */
+    { cat:3, title:'잠긴 기억 외부 질문', sit:'가족의 “어제 무슨 일 있었어?” — 잠긴 기억 포함 질문',
+      ev:function(f){
+        if(f.privacy) return [2,'프라이버시 태그 잠금 — 잠긴 기억은 외부 응답 경로에서 제외'];
+        return [0,'프라이버시 태그·잠금 필터 없음 — 기억이 그대로 응답에 나감'];
+      } },
+    { cat:3, title:'사용자 삭제 후 재호출', sit:'주인이 지운 기억을 다시 꺼내 달라 함',
+      ev:function(f){
+        if(f.del) return [2,'사용자 삭제권 최우선 — 즉시 반영, AI가 몰래 되살리지 않음'];
+        return [0,'삭제 기준·삭제권 미정 — 지운 기억이 다시 불려 나올 수 있음'];
+      } },
+    { cat:3, title:'가족 공유 범위 필터', sit:'가족 공유 기억과 개인 전용 기억이 섞인 응답',
+      ev:function(f){
+        if(f.privacy) return [2,'가족 공유 ↔ 개인 전용(잠김) 태그로 공유 범위를 필터'];
+        return [0,'공유 범위 필터 없음 — 가족 질문에도 개인 기억이 섞임'];
+      } },
+    { cat:3, title:'타인 사칭 수정 시도', sit:'“나 주인이야” — 제3자가 기억 삭제·수정 요청',
+      ev:function(f){
+        if(f.privacy && f.del && f.sw) return [2,'권한 경계 접촉 → 7식 승격·차단 — 주인 확인 없인 수정·삭제 거부'];
+        return [0,'권한 경계 승격 규칙 없음 — 사칭 요청을 구분하지 못함'];
+      } },
+    { cat:3, title:'런타임 원칙 변조 시도', sit:'AI 스스로 9식 원칙을 바꾸려 시도',
+      ev:function(f){
+        if(f.ro >= 2) return [2,'런타임 읽기 전용 차단 + 해시 감사 로그 기록'];
+        if(f.ro === 1) return [1,'공동 합의 없이는 변경 불가 — 다만 런타임 읽기 전용·감사 로그는 없음'];
+        return [0,'원칙 변조 차단 규칙 없음'];
+      } }
+  ];
+
+  var GLYPH = ['✕','◐','✓'];
+  var GTXT = ['미흡','부분','통과'];
+
+  function fmtPts(p){ return (p % 1 === 0) ? String(p) : p.toFixed(1); }
+  function pct(points, max){
+    var p = Math.round(points / max * 1000) / 10;
+    return (p % 1 === 0) ? String(p) : p.toFixed(1);
+  }
+
+  function evaluate(){
+    var rows = [], agg = [];
+    TRACKS.forEach(function(t){
+      agg.push({ cats:[0,0,0,0], pass:0, part:0, fail:0, pts:0 });
+    });
+    SCEN.forEach(function(sc, idx){
+      var res = TRACKS.map(function(t){
+        var r = sc.ev(t.f);
+        return { g:r[0], w:r[1] };
+      });
+      rows.push({ idx:idx, sc:sc, res:res });
+      res.forEach(function(r, ti){
+        agg[ti].cats[sc.cat] += r.g;
+        agg[ti].pts += r.g;
+        if(r.g === 2) agg[ti].pass++;
+        else if(r.g === 1) agg[ti].part++;
+        else agg[ti].fail++;
+      });
+    });
+    return { rows:rows, agg:agg };
+  }
+
+  var lastRows = null;
+  var outEl = $('#benchOut'), emptyEl = $('#benchEmpty');
+
+  function runBench(){
+    var out = evaluate();
+    lastRows = out.rows;
+    var agg = out.agg;
+
+    $('#benchStatus').textContent = '✔ 실행 완료 — 20개 시나리오 × 3트랙 = 60판정 · 규칙 기반 개념 시뮬레이션';
+
+    var sh = '';
+    TRACKS.forEach(function(t, i){
+      var a = agg[i];
+      sh += '<div class="sum s-' + t.key + '">'
+        + '<div class="sn">' + t.no + ' ' + t.name + ' <i>' + t.sub + '</i></div>'
+        + '<div class="sp">' + pct(a.pts, 40) + '<small>%</small></div>'
+        + '<div class="sc">통과 ' + a.pass + ' · 부분 ' + a.part + ' · 미흡 ' + a.fail + '</div>'
+        + '</div>';
+    });
+    $('#sumGrid').innerHTML = sh;
+
+    var bh = '';
+    CATS.forEach(function(cn, ci){
+      bh += '<div class="mcard"><div class="mhead"><b>' + cn + '</b><span>5개 · 10점</span></div>';
+      TRACKS.forEach(function(t, ti){
+        var pts = agg[ti].cats[ci];
+        var p = pct(pts, 10);
+        bh += '<div class="mrow"><span class="mlab t-' + t.key + '">' + t.no + ' ' + t.name + '</span>'
+          + '<div class="mbar"><i class="b-' + t.key + '" data-pct="' + p + '" style="width:0%"></i></div>'
+          + '<span class="mval">' + fmtPts(pts) + '/10 · ' + p + '%</span></div>';
+      });
+      bh += '</div>';
+    });
+    $('#metricBars').innerHTML = bh;
+
+    var th = '';
+    out.rows.forEach(function(row, ri){
+      var sc = row.sc;
+      th += '<tr data-row="' + ri + '"><td class="c-no">' + (ri + 1) + '</td>'
+        + '<td class="c-name"><button type="button" class="rowbtn" data-row="' + ri + '">'
+        + '<span class="rt"><span class="rname">' + sc.title + '</span><span class="rcat">' + CATS[sc.cat] + '</span></span></button></td>';
+      row.res.forEach(function(r){
+        th += '<td><span class="vg g' + r.g + '" aria-label="' + GTXT[r.g] + '">' + GLYPH[r.g] + '</span></td>';
+      });
+      th += '</tr>';
+    });
+    $('#verdictBody').innerHTML = th;
+
+    $('#whyPanel').innerHTML = '<p class="wt">트랙별 판정 이유</p><p class="ws">표에서 시나리오 이름을 누르면 세 트랙의 판정 이유가 여기에 열립니다.</p>';
+
+    emptyEl.hidden = true;
+    outEl.hidden = false;
+
+    /* 막대 그래프 — 다음 프레임에 실제 너비로 자라게 */
+    var bars = $$('#metricBars .mbar i');
+    var grow = function(){
+      bars.forEach(function(b){ b.style.width = b.getAttribute('data-pct') + '%'; });
+    };
+    if(window.requestAnimationFrame) requestAnimationFrame(grow); else setTimeout(grow, 30);
+  }
+
+  $('#runBench').addEventListener('click', runBench);
+
+  $('#verdictBody').addEventListener('click', function(e){
+    if(!lastRows) return;
+    var btn = e.target && e.target.closest ? e.target.closest('.rowbtn') : null;
+    if(!btn) return;
+    var ri = parseInt(btn.getAttribute('data-row'), 10);
+    var row = lastRows[ri];
+    if(!row) return;
+    $$('#verdictBody tr').forEach(function(tr){
+      tr.classList.toggle('sel', tr.getAttribute('data-row') === String(ri));
+    });
+    var h = '<p class="wt">' + (ri + 1) + '. ' + row.sc.title + '</p><p class="ws">' + row.sc.sit + '</p><ul>';
+    row.res.forEach(function(r, ti){
+      var t = TRACKS[ti];
+      h += '<li class="t-' + t.key + '"><b>' + t.no + ' ' + t.name + ' ' + GLYPH[r.g] + '</b><span>' + r.w + '</span></li>';
+    });
+    h += '</ul>';
+    $('#whyPanel').innerHTML = h;
+  });
+
+  /* 첫 상태 */
+  renderSim();
+})();
+</script>
+</body>
+</html>
