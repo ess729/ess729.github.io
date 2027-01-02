@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08101c">
+<title>⚡ 3:1 마음 실험실</title>
+<meta name="description" content="3:1 마음 실험실 (Emotion Rhythm Lab) — 하루 파형 시뮬레이터, 후천 8정 슬라이더, 오늘의 체크. 개념 체험용 시뮬레이터이며 임상·진단 도구가 아닙니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308101c'/%3E%3Cpath d='M36 8 L20 36 H31 L26 56 L46 28 H34 Z' fill='%23f0c36d'/%3E%3C/svg%3E">
+<style>
+/* =====================================================================
+   3:1 마음 실험실 (Emotion Rhythm Lab)
+   바탕: 딥 썬더 네이비 #08101c / #0e1726
+   포인트: 썬더 골드 #f0c36d · 청자 틸 #4fd1c5 · 로즈 코랄 #e07a7a
+   제목: Hahmlet / 본문: Pretendard / 숫자: JetBrains Mono
+   ===================================================================== */
+:root{
+  color-scheme: dark;
+  --bg:#08101c; --bg2:#0e1726; --card:#0f1a2d; --card2:#0b1423;
+  --ink:#f3f1e8; --silver:#d5dbe4; --quiet:#a3b3c7; --faint:#8496ac;
+  --gold:#f0c36d; --gold-hi:#ffd98f; --gold-soft:rgba(240,195,109,.13); --gold-line:rgba(240,195,109,.46);
+  --teal:#4fd1c5; --teal-hi:#8ff0e4; --teal-soft:rgba(79,209,197,.13); --teal-line:rgba(79,209,197,.46);
+  --rose:#e07a7a; --rose-hi:#ff9c9c; --rose-soft:rgba(224,122,122,.13); --rose-line:rgba(224,122,122,.46);
+  --sky:#7fb2ff; --sky-hi:#b6d3ff; --sky-soft:rgba(127,178,255,.13); --sky-line:rgba(127,178,255,.46);
+  --line:rgba(140,165,205,.22); --line-soft:rgba(140,165,205,.12);
+  --sans: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --serif: Hahmlet, "Nanum Myeongjo", "Noto Serif KR", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow: 0 18px 42px -30px rgba(0,0,0,.95), 0 1px 0 rgba(255,255,255,.03) inset;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%; background:var(--bg)}
+html,body{margin:0; padding:0}
+body{
+  background:
+    radial-gradient(90% 38% at 50% -6%, rgba(58,86,160,.30) 0%, transparent 62%),
+    radial-gradient(50% 22% at 92% 4%, rgba(240,195,109,.09) 0%, transparent 70%),
+    radial-gradient(46% 20% at 6% 22%, rgba(79,209,197,.08) 0%, transparent 70%),
+    linear-gradient(180deg,#0a1322 0%, #08101c 55%, #060c16 100%);
+  background-attachment:fixed;
+  color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.55;
+  word-break:keep-all; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent;
+  min-height:100vh; min-height:100dvh;
+}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+button:disabled{opacity:.45; cursor:default}
+:focus-visible{outline:2px solid var(--gold-hi); outline-offset:2px; border-radius:10px}
+output{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+.t-gold{color:var(--gold-hi)} .t-teal{color:var(--teal-hi)} .t-rose{color:var(--rose-hi)} .t-sky{color:var(--sky-hi)}
+
+#app{max-width:720px; margin:0 auto; padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+
+/* ── 머리 ── */
+.hero{padding:10px 14px 0}
+.hero-top{display:flex; align-items:center; gap:10px}
+.hero-mark{
+  flex:0 0 auto; width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:20px;
+  background:linear-gradient(160deg, rgba(240,195,109,.24), rgba(79,209,197,.14)); border:1px solid var(--gold-line);
+  box-shadow:0 0 22px -8px rgba(240,195,109,.5);
+}
+.hero-ttl{min-width:0}
+.hero h1{margin:0; font-family:var(--serif); font-size:21px; font-weight:700; line-height:1.18; letter-spacing:-.01em; color:var(--ink)}
+.hero-sub{margin:1px 0 0; font-size:11px; color:var(--quiet); line-height:1.4}
+.badges{display:flex; flex-wrap:wrap; gap:4px 5px; margin-top:6px}
+.bdg{display:inline-block; padding:1px 6px; border-radius:999px; font-size:10.2px; font-weight:800; line-height:1.4; white-space:nowrap; letter-spacing:-.01em}
+.bdg.b1{color:var(--gold-hi); background:var(--gold-soft); border:1px solid var(--gold-line)}
+.bdg.b2{color:var(--teal-hi); background:var(--teal-soft); border:1px solid var(--teal-line)}
+.bdg.b3{color:var(--rose-hi); background:var(--rose-soft); border:1px solid var(--rose-line)}
+.honest{margin:6px 0 0; padding:6px 9px; border-radius:12px; background:rgba(8,16,28,.6); border:1px solid var(--line-soft); font-size:10.6px; line-height:1.5; color:var(--quiet)}
+.honest b{color:var(--silver); font-weight:800}
+
+main{padding-top:0}
+.panel{padding:6px 14px 0}
+
+/* ── 탭 1 · 하루 파형 ── */
+.presets{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px}
+.pchip{
+  min-height:56px; padding:6px 4px; border-radius:14px; border:1px solid var(--line);
+  background:rgba(14,23,38,.72); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  transition:transform .09s, background .16s, border-color .16s, color .16s;
+}
+.pchip:active{transform:scale(.96)}
+.pchip b{font-size:13.6px; font-weight:800; letter-spacing:-.01em; line-height:1.25}
+.pchip small{font-size:10.2px; color:var(--quiet); font-weight:600; line-height:1.3}
+.pchip[data-p="a15"][aria-pressed="true"]{background:linear-gradient(180deg,#e78a8a,#cf6a6a); border-color:#ffc1c1; color:#2a0a0a}
+.pchip[data-p="a15"][aria-pressed="true"] small{color:#451111}
+.pchip[data-p="obs"][aria-pressed="true"]{background:linear-gradient(180deg,#5ed8cc,#37b3a7); border-color:#b5fff5; color:#05211d}
+.pchip[data-p="obs"][aria-pressed="true"] small{color:#0d3a35}
+.pchip[data-p="a31"][aria-pressed="true"]{background:linear-gradient(180deg,#f0c36d,#d8a94f); border-color:#ffe4ad; color:#1f1503}
+.pchip[data-p="a31"][aria-pressed="true"] small{color:#3f2e08}
+.pnote{margin:6px 2px 0; font-size:11.2px; line-height:1.48; color:var(--silver); min-height:34px}
+.pnote b{color:var(--ink); font-weight:800}
+
+.card{border-radius:17px; border:1px solid var(--line-soft); background:linear-gradient(180deg,var(--card) 0%,var(--card2) 100%); box-shadow:var(--shadow)}
+.wavecard{margin-top:5px; padding:7px 8px 6px}
+.wchead{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:0 4px 3px}
+.wcclock{display:flex; align-items:baseline; gap:5px; min-width:0; white-space:nowrap}
+.wcclock .lbl{font-size:10.6px; font-weight:800; color:var(--faint)}
+.wcclock b{font-family:var(--mono); font-size:16px; font-weight:700; color:var(--ink); line-height:1}
+.wcclock span:last-child{font-size:10.8px; color:var(--quiet); font-family:var(--mono)}
+.wcmeta{font-size:10.6px; font-weight:800; color:var(--gold-hi); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#waveCanvas{display:block; width:100%; height:186px; border-radius:12px; touch-action:none; cursor:ew-resize; background:linear-gradient(180deg, rgba(6,12,22,.55), rgba(14,23,38,.25))}
+.wcaption{margin:4px 4px 0; font-size:10px; line-height:1.45; color:var(--faint)}
+
+.transport{display:flex; align-items:center; gap:8px; margin-top:6px}
+.playbtn{
+  flex:0 0 auto; min-height:44px; padding:0 14px; border-radius:13px; display:inline-flex; align-items:center; gap:6px;
+  background:linear-gradient(180deg,#f3c975,#d9a94f); color:#1f1503; font-weight:800; font-size:14px;
+  box-shadow:0 6px 18px -8px rgba(240,195,109,.55);
+}
+.playbtn:active{transform:scale(.96)}
+.playbtn span:first-child{font-size:13px; line-height:1}
+.transport-note{flex:1 1 auto; min-width:0; font-size:10.4px; line-height:1.4; color:var(--faint)}
+.cmpbtn{flex:0 0 auto; min-height:44px; padding:0 10px; border-radius:12px; border:1px solid var(--line); color:var(--quiet); font-size:11.4px; font-weight:800; white-space:nowrap}
+.cmpbtn[aria-pressed="true"]{color:#05211d; background:var(--teal); border-color:#b5fff5}
+
+.surrow{display:flex; align-items:center; gap:8px; margin-top:6px}
+.surrow .lbl{flex:0 0 auto; font-size:11.6px; font-weight:800; color:var(--sky-hi); white-space:nowrap}
+.seg{flex:1 1 auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; padding:2px; border-radius:12px; background:rgba(6,12,22,.7); border:1px solid var(--line-soft)}
+.segbtn{min-height:44px; border-radius:9px; font-size:11.6px; font-weight:800; color:var(--quiet); letter-spacing:-.02em; line-height:1.2; padding:2px}
+.segbtn[aria-pressed="true"]{background:var(--sky); color:#061320}
+.seg-sky .segbtn[aria-pressed="true"]{background:var(--sky); color:#061320}
+.sursay{margin:4px 2px 0; font-size:10.7px; line-height:1.45; color:var(--quiet); min-height:16px}
+
+.metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:4px}
+.mcard{min-width:0; padding:6px 8px 7px; border-radius:13px; border:1px solid var(--line-soft); background:rgba(6,12,22,.55)}
+.mlabel{font-size:10.2px; font-weight:800; color:var(--faint); letter-spacing:.01em; line-height:1.3}
+.mlabel-u{font-weight:600; color:var(--faint); font-size:9.6px}
+.mval{font-size:18px; font-weight:800; line-height:1.2; margin-top:1px; color:var(--ink); letter-spacing:-.01em; white-space:nowrap}
+.msub{font-size:10px; line-height:1.4; color:var(--quiet); margin-top:1px}
+
+.scenrow{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:6px}
+.scenbtn{min-height:44px; border-radius:12px; border:1px solid var(--line); background:rgba(14,23,38,.66); color:var(--quiet); font-size:11.8px; font-weight:800; letter-spacing:-.02em; transition:transform .09s, background .15s}
+.scenbtn:active{transform:scale(.96)}
+.scenbtn[aria-pressed="true"]{background:linear-gradient(180deg,#f0c36d,#d8a94f); border-color:#ffe4ad; color:#1f1503}
+
+/* ── 탭 2 · 8정 슬라이더 ── */
+.donoCard{padding:10px 12px}
+.donoWrap{display:grid; grid-template-columns:128px minmax(0,1fr); gap:10px; align-items:center}
+#donut{display:block; width:128px; height:128px}
+.donoright{min-width:0}
+.rlabel{font-size:10.4px; font-weight:800; color:var(--faint); line-height:1.35}
+.ratioBig{font-size:24px; font-weight:800; line-height:1.24; color:var(--ink); letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums}
+.ratioSub{font-size:11px; color:var(--quiet); margin-top:1px; line-height:1.4}
+.verdict{display:inline-block; margin-top:5px; padding:4px 10px; border-radius:999px; font-size:12.2px; font-weight:800; line-height:1.35}
+.verdict.t-gold{color:#ffd98f; background:var(--gold-soft); border:1px solid var(--gold-line)}
+.verdict.t-teal{color:#8ff0e4; background:var(--teal-soft); border:1px solid var(--teal-line)}
+.verdict.t-rose{color:#ff9c9c; background:var(--rose-soft); border:1px solid var(--rose-line)}
+.verdict.t-sky{color:#b6d3ff; background:var(--sky-soft); border:1px solid var(--sky-line)}
+.vdDesc{margin:5px 0 0; font-size:10.8px; line-height:1.5; color:var(--quiet)}
+
+.gauge2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:7px}
+.gcard{min-width:0; padding:9px 10px 10px; border-radius:14px; border:1px solid var(--line-soft); background:linear-gradient(180deg,var(--card) 0%,var(--card2) 100%)}
+.gval{display:flex; align-items:baseline; gap:6px; margin-top:3px; flex-wrap:wrap}
+.gval b{font-size:23px; font-weight:800; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums}
+.gval .gword{font-size:12px; font-weight:800}
+.gval .gval-b{font-size:22px}
+.gval .gnum{font-size:11px; color:var(--quiet); font-family:var(--mono)}
+.bar{height:8px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; margin-top:6px}
+.bar i{display:block; height:100%; border-radius:99px; transition:width .12s linear}
+.bar i.teal{background:linear-gradient(90deg,#4fd1c5,#8ff0e4)}
+.bar i.gold{background:linear-gradient(90deg,#f0c36d,#ffd98f)}
+.bar i.rose{background:linear-gradient(90deg,#e07a7a,#ff9c9c)}
+.risksteps{display:flex; gap:4px; margin-top:6px}
+.risksteps i{flex:1 1 0; height:8px; border-radius:99px; background:rgba(255,255,255,.09)}
+.risksteps i.on.teal{background:var(--teal)}
+.risksteps i.on.gold{background:var(--gold)}
+.risksteps i.on.rose{background:var(--rose)}
+
+.miniCard{margin-top:7px; padding:7px 8px 6px}
+#miniWave{display:block; width:100%; height:82px; border-radius:11px; background:linear-gradient(180deg, rgba(6,12,22,.55), rgba(14,23,38,.25))}
+.miniCard .wcaption{margin:4px 4px 0}
+
+.stitle{margin:12px 2px 0; font-family:var(--serif); font-size:16px; font-weight:700; color:var(--ink); letter-spacing:-.01em; line-height:1.3}
+.stitle small{margin-left:5px; font-family:var(--sans); font-size:10.6px; font-weight:600; color:var(--quiet); letter-spacing:0}
+
+.sgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:7px}
+.srow{display:block; min-width:0; padding:7px 10px 3px; border-radius:13px; border:1px solid var(--line-soft); background:rgba(14,23,38,.66); --rc:#f0c36d}
+.srow.s-gold{--rc:#f0c36d} .srow.s-teal{--rc:#4fd1c5} .srow.s-rose{--rc:#e07a7a} .srow.s-sky{--rc:#7fb2ff}
+.shead{display:flex; align-items:baseline; justify-content:space-between; gap:4px}
+.sname{font-size:12.6px; font-weight:800; color:var(--ink); white-space:nowrap}
+.sname small{font-size:9.8px; font-weight:700; color:var(--faint); margin-left:2px}
+.sval{font-family:var(--mono); font-size:12.4px; font-weight:700; color:var(--rc); line-height:1}
+input[type=range].rng{-webkit-appearance:none; appearance:none; display:block; width:100%; height:32px; margin:0; padding:0; background:transparent; touch-action:pan-y}
+.rng::-webkit-slider-runnable-track{height:6px; border-radius:99px; background:linear-gradient(90deg, var(--rc) 0%, var(--rc) var(--pct,50%), rgba(255,255,255,.13) var(--pct,50%), rgba(255,255,255,.13) 100%)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:22px; height:22px; margin-top:-8px; border-radius:50%; background:#fff; border:3px solid var(--rc); box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.rng::-moz-range-track{height:6px; border-radius:99px; background:rgba(255,255,255,.13)}
+.rng::-moz-range-progress{height:6px; border-radius:99px; background:var(--rc)}
+.rng::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:#fff; border:3px solid var(--rc)}
+
+.surmodecard{margin-top:7px; padding:8px 10px 7px; border-radius:14px; border:1px solid var(--line-soft); background:rgba(14,23,38,.5)}
+.surmodecard .surlab{display:block; font-size:11px; font-weight:800; color:var(--sky-hi); margin-bottom:5px}
+.surmodecard .sursay{min-height:0; margin-top:5px}
+.quick{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:8px}
+.qbtn{min-height:48px; padding:4px 4px; border-radius:13px; border:1px solid var(--line); background:rgba(14,23,38,.72); color:var(--silver); font-size:11.4px; font-weight:800; letter-spacing:-.02em; line-height:1.28; transition:transform .09s}
+.qbtn:active{transform:scale(.96)}
+.qbtn.q-rose{border-color:var(--rose-line); color:var(--rose-hi)}
+.qbtn.q-gold{border-color:var(--gold-line); color:var(--gold-hi)}
+.qbtn.q-teal{border-color:var(--teal-line); color:var(--teal-hi)}
+.sfoot{margin:9px 2px 0; font-size:10.4px; line-height:1.5; color:var(--faint)}
+
+/* ── 탭 3 · 오늘의 체크 ── */
+#panel-check .stitle{margin-top:4px}
+.chips{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px 7px; margin-top:8px}
+.chipwrap{position:relative; min-width:0}
+.chip{
+  width:100%; min-height:68px; padding:5px 2px 4px; border-radius:14px; border:1px solid var(--line);
+  background:rgba(14,23,38,.7); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  transition:transform .08s, background .15s, border-color .15s; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+}
+.chip:active{transform:scale(.93)}
+.chip .che{font-size:19px; line-height:1.15}
+.chip .chn{font-size:11.2px; font-weight:800; color:var(--silver); line-height:1.2; white-space:nowrap}
+.chip .chn small{font-size:9.4px; font-weight:700; color:var(--faint)}
+.chip .chc{font-family:var(--mono); font-size:12.4px; font-weight:700; color:var(--faint); line-height:1.25}
+.chip.c-gold.on{background:var(--gold-soft); border-color:var(--gold-line)} .chip.c-gold.on .chc{color:var(--gold-hi)}
+.chip.c-teal.on{background:var(--teal-soft); border-color:var(--teal-line)} .chip.c-teal.on .chc{color:var(--teal-hi)}
+.chip.c-rose.on{background:var(--rose-soft); border-color:var(--rose-line)} .chip.c-rose.on .chc{color:var(--rose-hi)}
+.chip.c-sky.on{background:var(--sky-soft); border-color:var(--sky-line)} .chip.c-sky.on .chc{color:var(--sky-hi)}
+.chipminus{
+  position:absolute; top:-6px; right:-5px; width:27px; height:27px; border-radius:50%;
+  background:#1a2942; border:1px solid var(--line); color:var(--rose-hi); font-size:15px; font-weight:800; line-height:1;
+  display:grid; place-items:center; box-shadow:0 4px 10px rgba(0,0,0,.5);
+}
+.memolab{display:block; margin:11px 2px 4px; font-size:11.6px; font-weight:800; color:var(--silver)}
+.memolab small{font-weight:600; color:var(--faint)}
+#memo{
+  display:block; width:100%; min-height:52px; padding:8px 11px; border-radius:13px; resize:vertical;
+  border:1px solid var(--line); background:rgba(6,12,22,.6); color:var(--ink);
+  font:inherit; font-size:13.2px; line-height:1.5;
+}
+#memo::placeholder{color:var(--faint)}
+
+.resCard{margin-top:9px; padding:10px 12px 11px}
+.resTop{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:2px}
+#resRatio{font-size:25px; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.2; font-variant-numeric:tabular-nums}
+#resRatioNum{font-size:11.4px; color:var(--quiet); line-height:1.45}
+.resbar{display:flex; height:10px; border-radius:99px; overflow:hidden; background:rgba(255,255,255,.08); margin-top:7px}
+.resbar i{display:block; height:100%; transition:width .15s linear}
+#resPos{background:linear-gradient(90deg,#4fd1c5,#f0c36d)}
+#resNeg{background:var(--rose)}
+.resCounts{margin-top:5px; font-size:10.8px; color:var(--quiet); line-height:1.45}
+.qbox{margin-top:8px; padding:8px 10px 9px; border-radius:12px; background:rgba(6,12,22,.6); border:1px solid var(--line-soft)}
+.qband{display:inline-block; font-size:10.6px; font-weight:800; letter-spacing:-.01em; line-height:1.4}
+.qtext{margin:3px 0 0; font-family:var(--serif); font-size:14.6px; font-weight:600; line-height:1.55; color:var(--ink)}
+
+.actions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:9px}
+.abtn{min-height:48px; padding:4px 8px; border-radius:13px; font-size:12.6px; font-weight:800; letter-spacing:-.01em; line-height:1.3; transition:transform .09s}
+.abtn:active{transform:scale(.97)}
+.abtn.a-gold{background:linear-gradient(180deg,#f3c975,#d9a94f); color:#1f1503; box-shadow:0 6px 18px -9px rgba(240,195,109,.55)}
+.abtn.a-teal{border:1px solid var(--teal-line); color:var(--teal-hi); background:var(--teal-soft)}
+.savestat{margin:6px 2px 0; font-size:10.8px; color:var(--quiet); line-height:1.5; min-height:16px}
+.copyfall{margin-top:7px; padding:8px 10px; border-radius:12px; border:1px solid var(--sky-line); background:var(--sky-soft)}
+.copyfall label{display:block; font-size:10.8px; font-weight:700; color:var(--sky-hi); margin-bottom:5px}
+#copyArea{display:block; width:100%; padding:7px 9px; border-radius:9px; border:1px solid var(--line); background:rgba(6,12,22,.7); color:var(--ink); font:inherit; font-size:12px; line-height:1.55; resize:vertical; user-select:text; -webkit-user-select:text}
+
+.histwrap{margin-top:7px; padding:10px 10px 8px; border-radius:15px; border:1px solid var(--line-soft); background:rgba(14,23,38,.5)}
+.hist{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; align-items:end}
+.hslot{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0}
+.hstack{width:100%; max-width:34px; height:72px; border-radius:8px; overflow:hidden; display:flex; flex-direction:column-reverse; background:rgba(255,255,255,.045); border:1px solid var(--line-soft)}
+.hstack.empty{border:1px dashed var(--line); background:transparent}
+.hstack .hp{display:block; width:100%; background:linear-gradient(180deg,#f0c36d,#e3b25c)}
+.hstack .hn{display:block; width:100%; background:linear-gradient(180deg,#e07a7a,#c96565)}
+.hdate{font-family:var(--mono); font-size:10px; color:var(--quiet); line-height:1.3; white-space:nowrap}
+.hratio{font-family:var(--mono); font-size:9.6px; color:var(--faint); line-height:1.3; white-space:nowrap}
+.hslot.today .hdate{color:var(--gold-hi); font-weight:700}
+.hslot.today .hstack:not(.empty){border-color:var(--gold-line); box-shadow:0 0 0 1px var(--gold-line), 0 0 16px -6px rgba(240,195,109,.6)}
+.histempty{margin:2px 2px 6px; font-size:11.6px; line-height:1.55; color:var(--quiet); text-align:center}
+.resetbtn{display:block; width:100%; min-height:44px; margin-top:9px; border-radius:12px; border:1px solid var(--line); color:var(--quiet); font-size:11.6px; font-weight:800; background:rgba(14,23,38,.4)}
+.resetbtn.armed{border-color:var(--rose-line); color:var(--rose-hi); background:var(--rose-soft)}
+.footnote{margin:9px 2px 0; font-size:10.3px; line-height:1.5; color:var(--faint)}
+
+/* ── 하단 탭 바 ── */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:50; padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(6,12,22,.93); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--line-soft);
+}
+.tabbar-in{max-width:720px; margin:0 auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:4px 8px}
+.tab{min-height:52px; border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:var(--faint); font-size:11.2px; font-weight:800; letter-spacing:-.01em}
+.tab .ti{font-size:17px; line-height:1}
+.tab[aria-selected="true"]{color:var(--gold-hi); background:var(--gold-soft)}
+
+/* ── 토스트 ── */
+#toast{
+  position:fixed; left:50%; bottom:calc(78px + env(safe-area-inset-bottom)); z-index:60;
+  max-width:min(340px, calc(100vw - 32px)); transform:translate(-50%, 8px); opacity:0; pointer-events:none;
+  padding:9px 15px; border-radius:999px; background:#f0c36d; color:#1f1503; font-size:12.4px; font-weight:800; line-height:1.4; text-align:center;
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.8); transition:opacity .2s, transform .2s;
+}
+#toast.show{opacity:1; transform:translate(-50%, 0)}
+
+@media (min-width: 640px){
+  #waveCanvas{height:232px}
+  .sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hero h1{font-size:26px}
+  .donoWrap{grid-template-columns:148px minmax(0,1fr)}
+  #donut{width:148px; height:148px}
+  .ratioBig{font-size:28px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav aria-label="3트랙 허브" style="padding:12px 14px 0"><a href="../" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid rgba(150,172,210,.34);color:#a9b5c9;text-decoration:none;font:600 12px/1.4 Pretendard,system-ui,sans-serif">← 3트랙 허브</a></nav>
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-mark" aria-hidden="true">⚡</div>
+      <div class="hero-ttl">
+        <h1>3:1 마음 실험실</h1>
+        <p class="hero-sub">Emotion Rhythm Lab · 마음의 리듬을 만져 보는 개념 체험실</p>
+      </div>
+    </div>
+    <div class="badges" aria-label="이용 안내 배지">
+      <span class="bdg b1">[개념 체험 시뮬레이터]</span>
+      <span class="bdg b2">[2001 익명 실측 출발점 참고]</span>
+      <span class="bdg b3">[임상·진단 도구 아님]</span>
+    </div>
+    <p class="honest"><b>개념 체험용 모의 계산</b> · 임상·진단 도구 아님. <b>후천 3:1(75:25)</b>은 측정된 법칙이 아닌 설계 목표, 2001 익명 실측은 선천 관측 출발점입니다.</p>
+  </header>
+
+  <main>
+    <!-- ══════════ 탭 1 · 하루 파형 ══════════ -->
+    <section class="panel" id="panel-wave" role="tabpanel" aria-labelledby="tab-wave">
+      <h2 class="sr-only">하루 파형 — 06시부터 다음날 06시까지 24시간 감정 파형 시뮬레이터</h2>
+
+      <div class="presets" role="group" aria-label="출발점 프리셋 원탭 전환">
+        <button type="button" class="pchip" data-p="a15" aria-pressed="false"><b>선천 1:5</b><small>기쁨 1 : 부정 5</small></button>
+        <button type="button" class="pchip" data-p="obs" aria-pressed="false"><b>2001 관측치</b><small>약 1.2 : 1</small></button>
+        <button type="button" class="pchip" data-p="a31" aria-pressed="true"><b>후천 3:1</b><small>75 : 25 설계 목표</small></button>
+      </div>
+      <p class="pnote" id="presetNote"></p>
+
+      <div class="card wavecard">
+        <div class="wchead">
+          <div class="wcclock"><span class="lbl">지금</span><b id="waveClock">06:00</b><span id="waveElapsed">+0분</span></div>
+          <div class="wcmeta" id="waveMeta">후천 3:1 · 평범한 하루</div>
+        </div>
+        <canvas id="waveCanvas" tabindex="0" role="img" aria-label="하루 파형 캔버스 — 06시부터 다음날 06시까지 24시간 감정 파형. 가로축은 시간, 세로축은 긍정·평정과 경계·부정이며 세로 눈금은 하루에 맞춰 자동으로 잡힙니다. 세로 점선 세 개는 스트레스 사건입니다. 좌우 방향키로 시간을 옮기고, 캔버스를 누르거나 끌어서 시간을 옮길 수 있습니다."></canvas>
+        <p class="wcaption" id="waveCaption"></p>
+      </div>
+
+      <div class="transport">
+        <button type="button" class="playbtn" id="playBtn" aria-pressed="false"><span id="playIco" aria-hidden="true">▶</span><span id="playTxt">재생</span></button>
+        <div class="transport-note">하루 24시간을 약 26초에 흘려 보내며 지표를 갱신합니다</div>
+        <button type="button" class="cmpbtn" id="cmpBtn" aria-pressed="true" aria-label="다른 프리셋 비교선 표시">비교선</button>
+      </div>
+
+      <div class="surrow">
+        <span class="lbl" id="surLbl">놀람 스위치</span>
+        <div class="seg" role="group" aria-labelledby="surLbl">
+          <button type="button" class="segbtn" data-sur="pos" aria-pressed="false">긍정 쪽</button>
+          <button type="button" class="segbtn" data-sur="separate" aria-pressed="true">스위치 분리</button>
+          <button type="button" class="segbtn" data-sur="neg" aria-pressed="false">부정 쪽</button>
+        </div>
+      </div>
+      <p class="sursay" id="surSay"></p>
+
+      <div class="metrics">
+        <div class="mcard"><div class="mlabel">회복 속도</div><div class="mval" id="mSpeed">—</div><div class="msub" id="mSpeedSub">첫 사건 뒤부터 표시</div></div>
+        <div class="mcard"><div class="mlabel">안정 체류율</div><div class="mval" id="mStable">—</div><div class="msub">평정선 위 체류</div></div>
+        <div class="mcard"><div class="mlabel">번아웃 위험도</div><div class="mval" id="mRisk">—</div><div class="msub" id="mRiskSub">—</div></div>
+      </div>
+
+      <div class="scenrow" role="group" aria-label="하루 시나리오">
+        <button type="button" class="scenbtn" data-sc="normal" aria-pressed="true">평범한 하루</button>
+        <button type="button" class="scenbtn" data-sc="friction" aria-pressed="false">마찰 많은 날</button>
+        <button type="button" class="scenbtn" data-sc="flow" aria-pressed="false">깊은 몰입의 날</button>
+      </div>
+    </section>
+
+    <!-- ══════════ 탭 2 · 8정 슬라이더 ══════════ -->
+    <section class="panel" id="panel-sliders" role="tabpanel" aria-labelledby="tab-sliders" hidden>
+      <h2 class="sr-only">8정 슬라이더 — 선천 7정 + 자기보정(성찰) 1 = 후천 8정 리듬 실험실</h2>
+
+      <div class="card donoCard">
+        <div class="donoWrap">
+          <canvas id="donut" role="img" aria-label="긍정·평정과 경계·부정 비율 도넛 게이지. 흰 눈금은 75퍼센트(3대 1) 기준점입니다."></canvas>
+          <div class="donoright">
+            <div class="rlabel">긍정·평정 : 경계·부정</div>
+            <div class="ratioBig" id="ratioBig">75% : 25%</div>
+            <div class="ratioSub" id="ratioSub">≈ 3.0 : 1</div>
+            <span class="verdict t-gold" id="verdict">3:1 평정 리듬</span>
+            <p class="vdDesc" id="verdictDesc"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gauge2">
+        <div class="gcard">
+          <div class="mlabel">회복 탄력성 <span class="mlabel-u">0~100</span></div>
+          <div class="gval"><b id="gRes">78</b><span class="gword t-teal" id="gResWord">높음</span></div>
+          <div class="bar"><i id="barRes" class="teal" style="width:78%"></i></div>
+        </div>
+        <div class="gcard">
+          <div class="mlabel">스파이크 누적 위험도</div>
+          <div class="gval"><b class="gval-b t-teal" id="gRisk">낮음</b><span class="gnum" id="gRiskNum">38 / 100</span></div>
+          <div class="risksteps" id="riskSteps"><i class="on teal"></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="card miniCard">
+        <canvas id="miniWave" role="img" aria-label="현재 슬라이더 설정으로 평범한 하루를 보냈을 때의 미리보기 파형"></canvas>
+        <p class="wcaption">이 설정으로 <b>평범한 하루</b>를 보내면 — 모의 미리보기 (점선 = 스트레스 사건)</p>
+      </div>
+
+      <h2 class="stitle">후천 8정 슬라이더<small>선천 7정 + 자기보정(성찰) 1</small></h2>
+      <div class="sgrid" id="sliderGrid">
+        <label class="srow s-gold" for="sl-joy">
+          <span class="shead"><span class="sname">기쁨<small>긍정</small></span><span class="sval" id="slv-joy">60</span></span>
+          <input class="rng" type="range" id="sl-joy" data-k="joy" min="0" max="100" step="1" value="60" aria-label="기쁨 채널">
+        </label>
+        <label class="srow s-teal" for="sl-reflect">
+          <span class="shead"><span class="sname">자기보정<small>성찰·평정</small></span><span class="sval" id="slv-reflect">75</span></span>
+          <input class="rng" type="range" id="sl-reflect" data-k="reflect" min="0" max="100" step="1" value="75" aria-label="자기보정 성찰 채널">
+        </label>
+        <label class="srow s-rose" for="sl-sad">
+          <span class="shead"><span class="sname">슬픔<small>부정</small></span><span class="sval" id="slv-sad">35</span></span>
+          <input class="rng" type="range" id="sl-sad" data-k="sad" min="0" max="100" step="1" value="35" aria-label="슬픔 채널">
+        </label>
+        <label class="srow s-rose" for="sl-anger">
+          <span class="shead"><span class="sname">분노<small>부정</small></span><span class="sval" id="slv-anger">50</span></span>
+          <input class="rng" type="range" id="sl-anger" data-k="anger" min="0" max="100" step="1" value="50" aria-label="분노 채널">
+        </label>
+        <label class="srow s-rose" for="sl-fear">
+          <span class="shead"><span class="sname">공포<small>부정</small></span><span class="sval" id="slv-fear">40</span></span>
+          <input class="rng" type="range" id="sl-fear" data-k="fear" min="0" max="100" step="1" value="40" aria-label="공포 채널">
+        </label>
+        <label class="srow s-rose" for="sl-disgust">
+          <span class="shead"><span class="sname">혐오<small>부정</small></span><span class="sval" id="slv-disgust">50</span></span>
+          <input class="rng" type="range" id="sl-disgust" data-k="disgust" min="0" max="100" step="1" value="50" aria-label="혐오 채널">
+        </label>
+        <label class="srow s-rose" for="sl-contempt">
+          <span class="shead"><span class="sname">경멸<small>부정</small></span><span class="sval" id="slv-contempt">50</span></span>
+          <input class="rng" type="range" id="sl-contempt" data-k="contempt" min="0" max="100" step="1" value="50" aria-label="경멸 채널">
+        </label>
+        <label class="srow s-sky" for="sl-surprise">
+          <span class="shead"><span class="sname">놀람<small>스위치</small></span><span class="sval" id="slv-surprise">40</span></span>
+          <input class="rng" type="range" id="sl-surprise" data-k="surprise" min="0" max="100" step="1" value="40" aria-label="놀람 전환 스위치 채널">
+        </label>
+      </div>
+
+      <div class="surmodecard">
+        <span class="surlab" id="slSurModeLbl">놀람을 세는 자리</span>
+        <div class="seg seg-sky" role="group" aria-labelledby="slSurModeLbl">
+          <button type="button" class="segbtn" data-surmode="pos" aria-pressed="false">긍정 쪽</button>
+          <button type="button" class="segbtn" data-surmode="separate" aria-pressed="true">스위치 제외</button>
+          <button type="button" class="segbtn" data-surmode="neg" aria-pressed="false">부정 쪽</button>
+        </div>
+        <p class="sursay" id="slSurSay"></p>
+      </div>
+
+      <div class="quick" role="group" aria-label="원탭 되돌리기">
+        <button type="button" class="qbtn q-rose" id="q15">1:5로 되돌리기</button>
+        <button type="button" class="qbtn q-gold" id="q31">3:1 균형 맞추기</button>
+        <button type="button" class="qbtn q-teal" id="qRef0">성찰만 0으로 빼 보기</button>
+      </div>
+      <p class="sfoot">슬라이더 값은 모의 설정값이며 실제 심리검사 점수가 아닙니다. 긍정·평정 = 기쁨 + 자기보정(성찰), 경계·부정 = 5정(슬픔·분노·공포·혐오·경멸)의 평균. 놀람은 스위치로, 긍정·부정 쪽에 세우면 절반 무게(×0.5)로 비율에 들어갑니다.</p>
+    </section>
+
+    <!-- ══════════ 탭 3 · 오늘의 체크 ══════════ -->
+    <section class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+      <h2 class="stitle">오늘의 체크<small>30초 기록 · 감정 칩을 톡톡 누르면 올라가요</small></h2>
+
+      <div class="chips" id="chips" role="group" aria-label="오늘 느낀 감정 8개 칩 — 누르면 1회 증가, 길게 누르거나 − 로 1회 감소"></div>
+
+      <label class="memolab" for="memo">한 줄 메모 <small>(선택)</small></label>
+      <textarea id="memo" rows="2" maxlength="160" placeholder="오늘 마음에 남은 한 줄..."></textarea>
+
+      <div class="card resCard">
+        <div class="mlabel">오늘 내 하루 비율</div>
+        <div class="resTop"><b id="resRatio">—</b><span id="resRatioNum"></span></div>
+        <div class="resbar" aria-hidden="true"><i id="resPos" style="width:0%"></i><i id="resNeg" style="width:0%"></i></div>
+        <div class="resCounts" id="resCounts"></div>
+        <div class="qbox">
+          <span class="qband t-gold" id="qBand"></span>
+          <p class="qtext" id="qText"></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="abtn a-gold" id="saveBtn">오늘 기록 저장</button>
+        <button type="button" class="abtn a-teal" id="copyBtn">오늘 결과 텍스트 복사</button>
+      </div>
+      <p class="savestat" id="saveStat" aria-live="polite"></p>
+      <div class="copyfall" id="copyFall" hidden>
+        <label for="copyArea" id="copyFallLabel">결과 텍스트 — 길게 눌러 전체 선택·복사할 수 있어요.</label>
+        <textarea id="copyArea" readonly rows="6"></textarea>
+      </div>
+
+      <h2 class="stitle">최근 7일 리듬<small>저장한 날의 긍정·평정 / 경계·부정 비율</small></h2>
+      <div class="histwrap">
+        <div class="hist" id="hist" aria-label="최근 7일 리듬 막대 히스토리"></div>
+        <p class="histempty" id="histEmpty">아직 저장된 기록이 없어요. 오늘 기록을 저장하면 여기에 7일 막대가 쌓입니다.</p>
+      </div>
+
+      <button type="button" class="resetbtn" id="resetBtn">기록 전체 초기화</button>
+      <p class="footnote">이 기록은 이 미니앱 안에만 저장됩니다. 개념 체험용 기록이며 임상·진단 도구가 아닙니다.</p>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar" aria-label="마음 실험실 탭">
+  <div class="tabbar-in" role="tablist">
+    <button type="button" class="tab" role="tab" id="tab-wave" aria-controls="panel-wave" aria-selected="true" data-tab="wave"><span class="ti" aria-hidden="true">📈</span><span class="tl">하루 파형</span></button>
+    <button type="button" class="tab" role="tab" id="tab-sliders" aria-controls="panel-sliders" aria-selected="false" tabindex="-1" data-tab="sliders"><span class="ti" aria-hidden="true">🎚️</span><span class="tl">8정 슬라이더</span></button>
+    <button type="button" class="tab" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1" data-tab="check"><span class="ti" aria-hidden="true">🪞</span><span class="tl">오늘의 체크</span></button>
+  </div>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+function $(id){ return document.getElementById(id); }
+function qsa(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+var FONT = 'Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+
+/* ── 저장소 ── */
+var store = {
+  get: function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set: function(k, v){ try{ localStorage.setItem(k, v); }catch(e){} },
+  del: function(k){ try{ localStorage.removeItem(k); }catch(e){} },
+  sget: function(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } },
+  sset: function(k, v){ try{ sessionStorage.setItem(k, v); }catch(e){} }
+};
+var K = {
+  wave: 'rhythmLab.v1.wave',
+  sliders: 'rhythmLab.v1.sliders',
+  check: 'rhythmLab.v1.check',
+  history: 'rhythmLab.v1.history',
+  tab: 'rhythmLab.v1.tab'
+};
+function loadJSON(key, fb){
+  var raw = store.get(key);
+  if (!raw) return fb;
+  try{ var o = JSON.parse(raw); return (o === null || o === undefined) ? fb : o; }catch(e){ return fb; }
+}
+function saveJSON(key, val){ store.set(key, JSON.stringify(val)); }
+function todayStr(){ var d = new Date(); return ymd(d); }
+function ymd(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function fmtHM(mins){
+  var tot = ((360 + Math.round(mins)) % 1440 + 1440) % 1440;
+  var h = Math.floor(tot / 60), m = tot % 60;
+  return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+}
+function escAttr(s){ return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+/* ═══════════════════════════════════════════════════════════════
+   1. 파형 엔진 — 24시간(06시 → 다음날 06시) 감정 파형 모의 계산
+   ═══════════════════════════════════════════════════════════════ */
+var T_STEP = 4, T_N = 361, DAY = 1440;   // 4분 간격 361점
+
+var PRESETS = {
+  a15: { key:'a15', label:'선천 1:5', target:1/6, k:0.016, amp:1.60, carry:0.20, carryDecay:0.0012, ripple:0.135 },
+  obs: { key:'obs', label:'2001 관측치', target:0.545, k:0.042, amp:1.55, carry:0.065, carryDecay:0.0035, ripple:0.105 },
+  a31: { key:'a31', label:'후천 3:1', target:0.75, k:0.10, amp:1.90, carry:0.012, carryDecay:0.008, ripple:0.09 }
+};
+var PRESET_NOTES = {
+  a15: '<b>선천 1:5</b> — 기쁨 1 : 부정 5, 놀람은 스위치로 분리, 자기보정 약함. 스트레스 스파이크가 쌓이고 회복이 느린 출발 상태입니다.',
+  obs: '<b>2001 관측치 (익명 실측 출발점)</b> — 국내 대학생 n=396 〈표11〉 주관 약 1.2:1 · 객관 약 1.5~1.7:1. <b>후천 3:1 실증이 아닌 선천 관측 출발점</b>입니다.',
+  a31: '<b>후천 3:1 (75:25)</b> — 긍정·평정 75% : 경계·부정 25%, 자기보정(성찰) 1채널 활성. 스파이크 뒤 빠르게 복원되는 안정 리듬(설계 목표)입니다.'
+};
+var SCEN = {
+  normal: { label:'평범한 하루', flow:0, events:[
+    { min:230, label:'갑작스러운 변수', short:'변수', amp:0.75 },
+    { min:520, label:'마찰', short:'마찰', amp:0.65 },
+    { min:930, label:'피로', short:'피로', amp:0.60 }
+  ]},
+  friction: { label:'마찰 많은 날', flow:0, fric:0.07, events:[
+    { min:150, label:'갑작스러운 변수', short:'변수', amp:1.05 },
+    { min:420, label:'마찰', short:'마찰', amp:1.00 },
+    { min:870, label:'피로', short:'피로', amp:0.95 }
+  ]},
+  flow: { label:'깊은 몰입의 날', flow:0.17, events:[
+    { min:300, label:'갑작스러운 변수', short:'변수', amp:0.42 },
+    { min:640, label:'마찰', short:'마찰', amp:0.32 },
+    { min:1080, label:'피로', short:'피로', amp:0.40 }
+  ]}
+};
+var SUR = {
+  pos: { label:'긍정 쪽', say:'긍정 쪽 — 사건 직후 호기심·각성으로 한 번 튀고, 스파이크 부담을 줄여요.' },
+  separate: { label:'스위치 분리', say:'스위치 분리 — 사건 때 짧게 깜짝 반응하고 곧 스스로 빠집니다.' },
+  neg: { label:'부정 쪽', say:'부정 쪽 — 같은 사건에도 스파이크가 커지고 회복이 느려져요.' }
+};
+
+/* 하루 파형의 날것(raw) 곡선 — 파라미터 P: k(회복속도), amp(스파이크 크기), carry(누적 잔여), carryDecay, ripple */
+function synthRaw(P, skey, surprise){
+  var sc = SCEN[skey];
+  var k = P.k * (surprise === 'neg' ? 0.82 : 1);
+  var surMul = surprise === 'neg' ? 1.32 : (surprise === 'pos' ? 0.84 : 1);
+  var evs = sc.events;
+  var arr = new Float64Array(T_N);
+  for (var i = 0; i < T_N; i++){
+    var t = i * T_STEP;
+    var circ = 0.14 * Math.sin(t / DAY * 6.283185 - 1.6) - 0.03;
+    var rip = P.ripple * (0.9 * Math.sin(t / 47 + 0.6) + 0.55 * Math.sin(t / 29 + 2.0) + 0.32 * Math.sin(t / 16.5 + 4.0)) / 1.77;
+    var flow = sc.flow ? sc.flow * Math.exp(-Math.pow((t - 470) / 240, 2)) : 0;
+    var drag = sc.fric ? sc.fric * (0.55 + 0.45 * Math.sin(t / 13.0 + 1.1)) * (1 - Math.exp(-t / 120)) : 0;
+    var v = circ + rip + flow - drag;
+    for (var j = 0; j < evs.length; j++){
+      var e = evs[j], dt = t - e.min;
+      if (dt <= 0) continue;
+      var prev = 0, m;
+      for (m = 0; m < j; m++){
+        var dtm = e.min - evs[m].min;
+        if (P.carry > 0) prev += P.carry * evs[m].amp * (1 - Math.exp(-dtm / 25)) * Math.exp(-dtm * P.carryDecay);
+      }
+      if (P.carry > 0) v -= P.carry * e.amp * (1 - Math.exp(-dt / 25)) * Math.exp(-dt * P.carryDecay);
+      v -= e.amp * P.amp * surMul * (1 + prev * 1.1) * (1 - Math.exp(-dt / 6)) * Math.exp(-dt * k);
+      if (surprise === 'separate'){
+        v -= 0.18 * e.amp * P.amp * 0.55 * (1 - Math.exp(-dt / 2)) * Math.exp(-dt / 7);
+      } else if (surprise === 'pos'){
+        v += 0.30 * e.amp * Math.exp(-Math.pow((dt - 8) / 7, 2));
+      }
+    }
+    arr[i] = v;
+  }
+  return arr;
+}
+
+/* 프리셋 기준선: '평범한 하루 · 스위치 분리'에서 목표 체류율(target)이 나오도록 한 번만 보정 */
+var baseCache = {};
+function presetBase(pkey){
+  if (baseCache[pkey] !== undefined) return baseCache[pkey];
+  var raw = synthRaw(PRESETS[pkey], 'normal', 'separate');
+  var sorted = Array.prototype.slice.call(raw).sort(function(a, b){ return a - b; });
+  var idx = clamp(Math.round((1 - PRESETS[pkey].target) * (T_N - 1)), 0, T_N - 1);
+  var b = -sorted[idx];
+  baseCache[pkey] = b;
+  return b;
+}
+var curveCache = {};
+function presetCurve(pkey, skey, surprise){
+  var ck = pkey + '|' + skey + '|' + surprise;
+  if (curveCache[ck]) return curveCache[ck];
+  var raw = synthRaw(PRESETS[pkey], skey, surprise);
+  var b = presetBase(pkey);
+  var v = new Float64Array(T_N);
+  for (var i = 0; i < T_N; i++) v[i] = raw[i] + b;
+  curveCache[ck] = v;
+  return v;
+}
+
+/* 사건별 회복 시간 (평정선 0 위로 다시 올라오는 데 걸린 시간) */
+var infoCache = {};
+function curveInfo(pkey, skey, surprise){
+  var ck = pkey + '|' + skey + '|' + surprise;
+  if (infoCache[ck]) return infoCache[ck];
+  var v = presetCurve(pkey, skey, surprise), evs = SCEN[skey].events, rec = [];
+  for (var j = 0; j < evs.length; j++){
+    var e = evs[j], start = Math.round(e.min / T_STEP);
+    var endW = Math.min(T_N - 1, start + Math.round(150 / T_STEP));
+    var minI = start, minV = v[start], i;
+    for (i = start; i <= endW; i++){ if (v[i] < minV){ minV = v[i]; minI = i; } }
+    var tr = null, dur = null, noDip = (minV >= 0);
+    if (!noDip){
+      for (i = minI; i < T_N; i++){ if (v[i] >= 0){ tr = i * T_STEP; break; } }
+      if (tr !== null) dur = tr - e.min;
+    }
+    rec.push({ min:e.min, label:e.label, short:e.short, tr:tr, dur:dur, noDip:noDip });
+  }
+  var info = { rec: rec };
+  infoCache[ck] = info;
+  return info;
+}
+
+function metricsAt(pk, sk, su, cursorMin){
+  var v = presetCurve(pk, sk, su), info = curveInfo(pk, sk, su);
+  var iMax = clamp(Math.floor(cursorMin / T_STEP), 0, T_N - 1);
+  var above = 0, i;
+  for (i = 0; i <= iMax; i++) if (v[i] >= 0) above++;
+  var share = above / (iMax + 1);
+  var durs = [], pending = 0, passed = 0;
+  for (i = 0; i < info.rec.length; i++){
+    var r = info.rec[i];
+    if (r.min <= cursorMin){
+      passed++;
+      if (r.tr !== null && r.tr <= cursorMin) durs.push(r.dur);
+      else if (!r.noDip) pending++;
+    }
+  }
+  var avg = null;
+  if (durs.length){
+    var sum = 0;
+    for (i = 0; i < durs.length; i++) sum += durs[i];
+    avg = Math.round(sum / durs.length);
+  }
+  var P = PRESETS[pk];
+  var risk = clamp(Math.round((1 - share) * 100 * (0.82 + 0.55 * P.carry + 0.22 * (passed / 3))), 0, 100);
+  return { share: share, avg: avg, pending: pending, passed: passed, risk: risk };
+}
+function recoveryWord(avg){ return avg <= 15 ? '빠름' : (avg <= 40 ? '보통' : '느림'); }
+function riskWord(r){ return r < 40 ? '낮음' : (r < 70 ? '주의' : '높음'); }
+
+var rangeCache = {};
+function rangeFor(skey, surprise){
+  var ck = skey + '|' + surprise;
+  if (rangeCache[ck]) return rangeCache[ck];
+  var mx = 0;
+  for (var pk in PRESETS){
+    var v = presetCurve(pk, skey, surprise);
+    for (var i = 0; i < T_N; i++){ var a = v[i] < 0 ? -v[i] : v[i]; if (a > mx) mx = a; }
+  }
+  var rg = Math.max(0.7, mx * 1.05);
+  rangeCache[ck] = rg;
+  return rg;
+}
+
+/* ── 캔버스 유틸 ── */
+function fitCanvas(cv){
+  var rect = cv.getBoundingClientRect();
+  if (rect.width < 2 || rect.height < 2) return null;
+  var dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+  var w = Math.round(rect.width), h = Math.round(rect.height);
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  }
+  return { w: w, h: h, dpr: dpr };
+}
+function roundRectPath(ctx, x, y, w, h, r){
+  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+function strokeCurve(ctx, v, xFor, yFor, lw){
+  ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  var runSign = null, px = 0, py = 0;
+  for (var i = 0; i < T_N; i++){
+    var cx = xFor(i * T_STEP), cy = yFor(v[i]);
+    if (i === 0){ px = cx; py = cy; continue; }
+    var sign = (v[i - 1] + v[i]) >= 0;
+    if (sign !== runSign){
+      if (runSign !== null) ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx, cy);
+      ctx.strokeStyle = sign ? '#f0c36d' : '#e07a7a';
+      runSign = sign;
+    } else {
+      ctx.lineTo(cx, cy);
+    }
+    px = cx; py = cy;
+  }
+  if (runSign !== null) ctx.stroke();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   2. 탭 1 · 하루 파형
+   ═══════════════════════════════════════════════════════════════ */
+var waveCv = $('waveCanvas'), waveCtx = waveCv.getContext('2d');
+var DEFAULT_WAVE = { preset:'a31', scenario:'normal', surprise:'separate', cursor:540, compare:true };
+var wave = (function(){
+  var s = loadJSON(K.wave, null);
+  if (!s || typeof s !== 'object') s = {};
+  return {
+    preset: PRESETS[s.preset] ? s.preset : DEFAULT_WAVE.preset,
+    scenario: SCEN[s.scenario] ? s.scenario : DEFAULT_WAVE.scenario,
+    surprise: SUR[s.surprise] ? s.surprise : DEFAULT_WAVE.surprise,
+    cursor: (typeof s.cursor === 'number' && isFinite(s.cursor)) ? clamp(s.cursor, 0, DAY) : DEFAULT_WAVE.cursor,
+    compare: (typeof s.compare === 'boolean') ? s.compare : DEFAULT_WAVE.compare,
+    playing: false
+  };
+})();
+function saveWave(){
+  saveJSON(K.wave, { preset: wave.preset, scenario: wave.scenario, surprise: wave.surprise, cursor: Math.round(wave.cursor * 10) / 10, compare: wave.compare });
+}
+
+function drawWave(){
+  if ($('panel-wave').hidden) return;
+  var m = fitCanvas(waveCv); if (!m) return;
+  var W = m.w, H = m.h, ctx = waveCtx;
+  ctx.setTransform(m.dpr, 0, 0, m.dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  var padL = 8, padR = 8, padT = 30, padB = 20;
+  var x0 = padL, x1 = W - padR, y0 = padT, y1 = H - padB;
+  var midY = (y0 + y1) / 2, half = (y1 - y0) / 2;
+  var RANGE = rangeFor(wave.scenario, wave.surprise);
+  var yFor = function(val){ return midY - clamp(val / RANGE, -1, 1) * half; };
+  var xFor = function(min){ return x0 + (clamp(min, 0, DAY) / DAY) * (x1 - x0); };
+  var v = presetCurve(wave.preset, wave.scenario, wave.surprise);
+  var sc = SCEN[wave.scenario];
+  var i;
+
+  /* 세로 눈금 (3시간 간격) */
+  ctx.lineWidth = 1;
+  ctx.font = '500 9.5px ' + FONT;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (var hh = 0; hh <= 8; hh++){
+    var xt = xFor(hh * 180);
+    ctx.strokeStyle = 'rgba(140,165,205,.09)';
+    ctx.beginPath(); ctx.moveTo(xt, y0); ctx.lineTo(xt, y1); ctx.stroke();
+    ctx.fillStyle = '#8496ac';
+    ctx.fillText(fmtHM(hh * 180).slice(0, 2), xt, y1 + 5);
+  }
+  /* 가로 보조선 */
+  ctx.strokeStyle = 'rgba(140,165,205,.08)';
+  [half * 0.5, half, -half * 0.5, -half].forEach(function(dy){
+    ctx.beginPath(); ctx.moveTo(x0, midY + dy); ctx.lineTo(x1, midY + dy); ctx.stroke();
+  });
+  /* 평정선 (0) */
+  ctx.save();
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(220,230,245,.42)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x0, midY); ctx.lineTo(x1, midY); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = 'rgba(220,230,245,.55)';
+  ctx.font = '700 9px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillText('평정선', x0 + 2, midY - 2);
+
+  /* 영역 채우기 — 평정선 위(틸→골드), 아래(로즈) */
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, midY - y0); ctx.clip();
+  var gTop = ctx.createLinearGradient(0, midY, 0, y0);
+  gTop.addColorStop(0, 'rgba(79,209,197,.34)');
+  gTop.addColorStop(1, 'rgba(240,195,109,.10)');
+  ctx.fillStyle = gTop;
+  ctx.beginPath(); ctx.moveTo(x0, midY);
+  for (i = 0; i < T_N; i++) ctx.lineTo(xFor(i * T_STEP), yFor(v[i]));
+  ctx.lineTo(x1, midY); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x0, midY, x1 - x0, y1 - midY); ctx.clip();
+  var gBot = ctx.createLinearGradient(0, midY, 0, y1);
+  gBot.addColorStop(0, 'rgba(224,122,122,.42)');
+  gBot.addColorStop(1, 'rgba(224,122,122,.03)');
+  ctx.fillStyle = gBot;
+  ctx.beginPath(); ctx.moveTo(x0, midY);
+  for (i = 0; i < T_N; i++) ctx.lineTo(xFor(i * T_STEP), yFor(v[i]));
+  ctx.lineTo(x1, midY); ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  /* 비교 유령선 */
+  if (wave.compare){
+    var ghosts = wave.preset === 'a31' ? ['a15'] : (wave.preset === 'a15' ? ['a31'] : ['a15', 'a31']);
+    ghosts.forEach(function(gk){
+      var gv = presetCurve(gk, wave.scenario, wave.surprise);
+      ctx.save();
+      ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
+      ctx.strokeStyle = gk === 'a15' ? 'rgba(224,122,122,.72)' : 'rgba(240,195,109,.72)';
+      ctx.beginPath();
+      for (var k2 = 0; k2 < T_N; k2++){
+        var gx = xFor(k2 * T_STEP), gy = yFor(gv[k2]);
+        if (k2 === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+      }
+      ctx.stroke(); ctx.restore();
+    });
+  }
+
+  /* 현재 곡선 */
+  strokeCurve(ctx, v, xFor, yFor, 2.2);
+
+  /* 아직 지나지 않은 시간은 살짝 어둡게 */
+  var cx0 = xFor(wave.cursor);
+  if (wave.cursor < DAY){
+    ctx.fillStyle = 'rgba(8,14,24,.44)';
+    ctx.fillRect(cx0, y0, x1 - cx0, y1 - y0);
+  }
+
+  /* 스트레스 사건 마커 3개 */
+  sc.events.forEach(function(e, j){
+    var ex = xFor(e.min), passed = wave.cursor >= e.min;
+    ctx.save();
+    ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+    ctx.strokeStyle = passed ? 'rgba(240,195,109,.55)' : 'rgba(190,205,225,.25)';
+    ctx.beginPath(); ctx.moveTo(ex, y0); ctx.lineTo(ex, y1); ctx.stroke();
+    ctx.restore();
+
+    var txt = ['①', '②', '③'][j] + ' ' + fmtHM(e.min) + ' ' + e.short;
+    ctx.font = '700 9.8px ' + FONT;
+    var tw = ctx.measureText(txt).width;
+    var pw = tw + 12, ph = 17;
+    var pxc = clamp(ex, x0 + pw / 2, x1 - pw / 2);
+    var pyc = y0 - 23;
+    roundRectPath(ctx, pxc - pw / 2, pyc, pw, ph, 8.5);
+    ctx.fillStyle = passed ? 'rgba(44,33,10,.94)' : 'rgba(12,21,36,.94)';
+    ctx.fill();
+    ctx.strokeStyle = passed ? 'rgba(240,195,109,.65)' : 'rgba(140,165,205,.32)';
+    ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = passed ? '#ffd98f' : '#b9c6d8';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(txt, pxc, pyc + ph / 2 + 0.5);
+  });
+
+  /* 커서 */
+  var fi = clamp(wave.cursor / T_STEP, 0, T_N - 1);
+  var i0 = Math.floor(fi), i1 = Math.min(T_N - 1, i0 + 1), fr = fi - i0;
+  var cv0 = v[i0] * (1 - fr) + v[i1] * fr;
+  var cyv = yFor(cv0);
+  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(cx0, y0); ctx.lineTo(cx0, y1); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx0, cyv, 8, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx0, cyv, 4.2, 0, Math.PI * 2); ctx.fillStyle = cv0 >= 0 ? '#ffd98f' : '#ff9c9c'; ctx.fill();
+  ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(8,16,28,.9)'; ctx.stroke();
+}
+
+function updateWaveView(){
+  var cur = wave.cursor;
+  $('waveClock').textContent = fmtHM(cur);
+  var el = Math.round(cur);
+  $('waveElapsed').textContent = el >= 60 ? ('+' + Math.floor(el / 60) + '시간 ' + (el % 60) + '분') : ('+' + el + '분');
+  $('waveMeta').textContent = PRESETS[wave.preset].label + ' · ' + SCEN[wave.scenario].label;
+
+  qsa('.pchip').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-p') === wave.preset ? 'true' : 'false'); });
+  qsa('.scenbtn').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-sc') === wave.scenario ? 'true' : 'false'); });
+  qsa('.segbtn[data-sur]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-sur') === wave.surprise ? 'true' : 'false'); });
+  $('presetNote').innerHTML = PRESET_NOTES[wave.preset];
+  $('surSay').textContent = SUR[wave.surprise].say;
+  $('cmpBtn').setAttribute('aria-pressed', wave.compare ? 'true' : 'false');
+
+  var cap = '금색=긍정·평정 · 로즈=경계·부정 · 세로 점선=사건';
+  if (wave.compare){
+    if (wave.preset === 'a31') cap += ' · 유령선 로즈=선천 1:5';
+    else if (wave.preset === 'a15') cap += ' · 유령선 금색=후천 3:1';
+    else cap += ' · 유령선=1:5 · 3:1';
+  }
+  $('waveCaption').textContent = cap;
+
+  var mm = metricsAt(wave.preset, wave.scenario, wave.surprise, cur);
+  var spEl = $('mSpeed'), spSub = $('mSpeedSub');
+  if (mm.avg !== null){
+    var rw = recoveryWord(mm.avg);
+    spEl.textContent = mm.avg + '분';
+    spEl.className = 'mval ' + (rw === '빠름' ? 't-teal' : (rw === '보통' ? 't-gold' : 't-rose'));
+    spSub.textContent = '평균 회복 · ' + rw;
+  } else if (mm.pending > 0){
+    spEl.textContent = '회복 중'; spEl.className = 'mval t-rose';
+    spSub.textContent = '사건 뒤 아직 평정선 아래';
+  } else if (mm.passed > 0){
+    spEl.textContent = '—'; spEl.className = 'mval t-teal';
+    spSub.textContent = '스파이크가 평정선을 넘지 않았어요';
+  } else {
+    spEl.textContent = '—'; spEl.className = 'mval';
+    spSub.textContent = '첫 사건 뒤부터 표시';
+  }
+  var pct = Math.round(mm.share * 100);
+  var stEl = $('mStable');
+  stEl.textContent = pct + '%';
+  stEl.className = 'mval ' + (pct >= 62 ? 't-teal' : (pct >= 42 ? 't-gold' : 't-rose'));
+  var rl = riskWord(mm.risk);
+  var rkEl = $('mRisk');
+  rkEl.textContent = rl;
+  rkEl.className = 'mval ' + (rl === '낮음' ? 't-teal' : (rl === '주의' ? 't-gold' : 't-rose'));
+  $('mRiskSub').textContent = '위험 지수 ' + mm.risk + ' / 100';
+
+  var pBtn = $('playBtn');
+  if (wave.playing){ $('playIco').textContent = '⏸'; $('playTxt').textContent = '일시정지'; }
+  else if (wave.cursor >= DAY){ $('playIco').textContent = '↺'; $('playTxt').textContent = '다시 재생'; }
+  else { $('playIco').textContent = '▶'; $('playTxt').textContent = '재생'; }
+  pBtn.setAttribute('aria-pressed', wave.playing ? 'true' : 'false');
+
+  drawWave();
+}
+
+var rafId = null, lastTs = 0;
+var PLAY_MS = 26000;
+function tick(ts){
+  if (!wave.playing) return;
+  if (!lastTs) lastTs = ts;
+  var dt = Math.min(140, ts - lastTs);
+  lastTs = ts;
+  wave.cursor += dt * (DAY / PLAY_MS);
+  if (wave.cursor >= DAY){
+    wave.cursor = DAY; wave.playing = false; rafId = null;
+    saveWave(); updateWaveView();
+    return;
+  }
+  updateWaveView();
+  rafId = requestAnimationFrame(tick);
+}
+function stopPlay(){
+  wave.playing = false;
+  if (rafId){ cancelAnimationFrame(rafId); rafId = null; }
+  lastTs = 0;
+}
+
+function initWave(){
+  qsa('.pchip').forEach(function(b){
+    b.addEventListener('click', function(){ wave.preset = b.getAttribute('data-p'); saveWave(); updateWaveView(); });
+  });
+  qsa('.scenbtn').forEach(function(b){
+    b.addEventListener('click', function(){ wave.scenario = b.getAttribute('data-sc'); saveWave(); updateWaveView(); });
+  });
+  qsa('.segbtn[data-sur]').forEach(function(b){
+    b.addEventListener('click', function(){ wave.surprise = b.getAttribute('data-sur'); saveWave(); updateWaveView(); });
+  });
+  $('cmpBtn').addEventListener('click', function(){ wave.compare = !wave.compare; saveWave(); updateWaveView(); });
+  $('playBtn').addEventListener('click', function(){
+    if (wave.playing){ stopPlay(); saveWave(); updateWaveView(); }
+    else {
+      if (wave.cursor >= DAY - 0.5) wave.cursor = 0;
+      wave.playing = true; lastTs = 0; rafId = requestAnimationFrame(tick);
+      updateWaveView();
+    }
+  });
+
+  var scrubbing = false;
+  function minFromEvent(ev){
+    var r = waveCv.getBoundingClientRect();
+    var px = ev.clientX - r.left;
+    var plotW = r.width - 16;
+    return clamp((px - 8) / plotW, 0, 1) * DAY;
+  }
+  waveCv.addEventListener('pointerdown', function(ev){
+    scrubbing = true;
+    try{ waveCv.setPointerCapture(ev.pointerId); }catch(e){}
+    wave.cursor = minFromEvent(ev); updateWaveView(); ev.preventDefault();
+  });
+  waveCv.addEventListener('pointermove', function(ev){
+    if (!scrubbing) return;
+    wave.cursor = minFromEvent(ev); updateWaveView();
+  });
+  function endScrub(){ if (!scrubbing) return; scrubbing = false; saveWave(); }
+  waveCv.addEventListener('pointerup', endScrub);
+  waveCv.addEventListener('pointercancel', endScrub);
+  waveCv.addEventListener('keydown', function(ev){
+    var step = 0;
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') step = -15;
+    else if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') step = 15;
+    else if (ev.key === 'Home') step = -DAY;
+    else if (ev.key === 'End') step = DAY;
+    else if (ev.key === ' ' || ev.key === 'Enter'){ $('playBtn').click(); ev.preventDefault(); return; }
+    if (step){ wave.cursor = clamp(wave.cursor + step, 0, DAY); updateWaveView(); saveWave(); ev.preventDefault(); }
+  });
+  updateWaveView();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   3. 탭 2 · 8정 슬라이더
+   ═══════════════════════════════════════════════════════════════ */
+var SL_KEYS = ['joy', 'sad', 'anger', 'fear', 'disgust', 'contempt', 'surprise', 'reflect'];
+var SL_DEFAULT = { joy:60, sad:35, anger:50, fear:40, disgust:50, contempt:50, surprise:40, reflect:75, surMode:'separate' };
+var SL_15 = { joy:10, sad:100, anger:100, fear:100, disgust:100, contempt:100, surprise:40, reflect:10, surMode:'separate' };
+var sliders = (function(){
+  var s = loadJSON(K.sliders, null) || {};
+  var o = {};
+  SL_KEYS.forEach(function(k){
+    o[k] = (typeof s[k] === 'number' && isFinite(s[k])) ? clamp(Math.round(s[k]), 0, 100) : SL_DEFAULT[k];
+  });
+  o.surMode = (s.surMode === 'pos' || s.surMode === 'separate' || s.surMode === 'neg') ? s.surMode : SL_DEFAULT.surMode;
+  return o;
+})();
+function saveSliders(){ saveJSON(K.sliders, sliders); }
+var slSaveTimer = null;
+function queueSaveSliders(){ clearTimeout(slSaveTimer); slSaveTimer = setTimeout(saveSliders, 160); }
+
+function verdictFor(r){
+  if (r < 0.55) return { label:'소진 위험 구간', tone:'rose', desc:'경계·부정이 긍정·평정을 크게 앞질러요. 자기보정(성찰) 채널을 올려 회복 속도를 되찾아 보세요.' };
+  if (r < 1.9) return { label:'건강한 완충 구간', tone:'teal', desc:'긍정과 경계가 함께 숨 쉬는 완충 구간 — 자기보정이 회복을 받쳐 주고 있어요.' };
+  if (r < 4.2) return { label:'3:1 평정 리듬', tone:'gold', desc:'긍정·평정 3 : 경계·부정 1 부근 — 스파이크도 빠르게 복원되는 설계 목표 리듬입니다.' };
+  return { label:'과평정 · 경계 둔화 주의', tone:'sky', desc:'경계 신호가 너무 눌려 있어요. 위험을 알아차리는 채널도 조금은 깨어 있어야 합니다.' };
+}
+function sliderMetrics(s){
+  var negMean = (s.sad + s.anger + s.fear + s.disgust + s.contempt) / 5;
+  var P = s.joy + s.reflect, N = negMean;
+  var surW = 0.5 * s.surprise;
+  if (s.surMode === 'pos') P += surW; else if (s.surMode === 'neg') N += surW;
+  var total = P + N;
+  var sharePos = total > 0 ? P / total : 0.5;
+  var r = N > 0.0001 ? P / N : (P > 0 ? 99 : 1);
+  var resilience = clamp(Math.round(0.65 * s.reflect + 0.25 * s.joy + 0.15 * (100 - negMean) + 0.15 * (s.reflect / 100) * Math.max(0, 100 - negMean) + (s.surMode === 'neg' ? -6 : (s.surMode === 'pos' ? 3 : 0))), 0, 100);
+  var risk = clamp(Math.round(0.65 * negMean + 0.35 * (100 - s.reflect) + (s.surMode === 'neg' ? 8 : (s.surMode === 'pos' ? -4 : 0))), 0, 100);
+  return { negMean: negMean, P: P, N: N, sharePos: sharePos, r: r, resilience: resilience, risk: risk, verdict: verdictFor(r) };
+}
+
+function sliderCurve(s, m){
+  var P = {
+    k: 0.012 + 0.115 * Math.pow(s.reflect / 100, 1.25),
+    amp: clamp(1.55 - 0.62 * (s.reflect / 100) + 0.25 * ((m.negMean - 50) / 50), 0.55, 1.95),
+    carry: 0.24 * Math.pow(1 - s.reflect / 100, 2.0) * (0.5 + m.negMean / 100),
+    carryDecay: 0.0012 + 0.006 * (s.reflect / 100),
+    ripple: 0.075 + 0.075 * (1 - m.sharePos)
+  };
+  var raw = synthRaw(P, 'normal', s.surMode);
+  var sorted = Array.prototype.slice.call(raw).sort(function(a, b){ return a - b; });
+  var idx = clamp(Math.round((1 - clamp(m.sharePos, 0.04, 0.96)) * (T_N - 1)), 0, T_N - 1);
+  var base = -sorted[idx];
+  var out = new Float64Array(T_N);
+  for (var i = 0; i < T_N; i++) out[i] = raw[i] + base;
+  return out;
+}
+
+var donutCv = $('donut'), donutCtx = donutCv.getContext('2d');
+var miniCv = $('miniWave'), miniCtx = miniCv.getContext('2d');
+
+function drawDonut(m){
+  if ($('panel-sliders').hidden) return;
+  var fit = fitCanvas(donutCv); if (!fit) return;
+  var W = fit.w, H = fit.h, ctx = donutCtx;
+  ctx.setTransform(fit.dpr, 0, 0, fit.dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  var cx = W / 2, cy = H / 2, rad = Math.min(W, H) / 2 - 13, lw = 13;
+  ctx.lineWidth = lw; ctx.lineCap = 'butt';
+  ctx.strokeStyle = 'rgba(255,255,255,.08)';
+  ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+
+  var a0 = -Math.PI / 2, a1 = a0 + Math.PI * 2 * m.sharePos;
+  if (m.sharePos < 0.9995){
+    ctx.strokeStyle = 'rgba(224,122,122,.88)';
+    ctx.beginPath(); ctx.arc(cx, cy, rad, a1, a0 + Math.PI * 2); ctx.stroke();
+  }
+  if (m.sharePos > 0.0005){
+    var gg = ctx.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
+    gg.addColorStop(0, '#4fd1c5'); gg.addColorStop(0.55, '#9be3b5'); gg.addColorStop(1, '#f0c36d');
+    ctx.strokeStyle = gg;
+    ctx.beginPath(); ctx.arc(cx, cy, rad, a0, a1); ctx.stroke();
+  }
+  /* 75%(3:1) 기준 눈금 */
+  var ta = a0 + Math.PI * 2 * 0.75;
+  ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx + Math.cos(ta) * (rad - lw / 2 - 2), cy + Math.sin(ta) * (rad - lw / 2 - 2));
+  ctx.lineTo(cx + Math.cos(ta) * (rad + lw / 2 + 3), cy + Math.sin(ta) * (rad + lw / 2 + 3));
+  ctx.stroke();
+
+  var pct = Math.round(m.sharePos * 100);
+  ctx.fillStyle = '#f3f1e8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '800 25px ' + FONT;
+  ctx.fillText(pct + '%', cx, cy - 4);
+  ctx.font = '700 10.5px ' + FONT; ctx.fillStyle = '#a3b3c7';
+  ctx.fillText('긍정·평정', cx, cy + 16);
+}
+
+function drawMini(s, m){
+  if ($('panel-sliders').hidden) return;
+  var fit = fitCanvas(miniCv); if (!fit) return;
+  var W = fit.w, H = fit.h, ctx = miniCtx;
+  ctx.setTransform(fit.dpr, 0, 0, fit.dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  var v = sliderCurve(s, m), i, mx = 0;
+  for (i = 0; i < T_N; i++){ var a = v[i] < 0 ? -v[i] : v[i]; if (a > mx) mx = a; }
+  var range = Math.max(0.9, mx * 1.04);
+  var x0 = 6, x1 = W - 6, y0 = 5, y1 = H - 4;
+  var midY = (y0 + y1) / 2, half = (y1 - y0) / 2;
+  var yFor = function(val){ return midY - clamp(val / range, -1, 1) * half; };
+  var xFor = function(min){ return x0 + (clamp(min, 0, DAY) / DAY) * (x1 - x0); };
+
+  SCEN.normal.events.forEach(function(e){
+    var ex = xFor(e.min);
+    ctx.setLineDash([2, 4]); ctx.strokeStyle = 'rgba(190,205,225,.26)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(ex, y0); ctx.lineTo(ex, y1); ctx.stroke();
+    ctx.setLineDash([]);
+  });
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(220,230,245,.3)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x0, midY); ctx.lineTo(x1, midY); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, midY - y0); ctx.clip();
+  ctx.fillStyle = 'rgba(79,209,197,.24)';
+  ctx.beginPath(); ctx.moveTo(x0, midY);
+  for (i = 0; i < T_N; i++) ctx.lineTo(xFor(i * T_STEP), yFor(v[i]));
+  ctx.lineTo(x1, midY); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, midY, x1 - x0, y1 - midY); ctx.clip();
+  ctx.fillStyle = 'rgba(224,122,122,.28)';
+  ctx.beginPath(); ctx.moveTo(x0, midY);
+  for (i = 0; i < T_N; i++) ctx.lineTo(xFor(i * T_STEP), yFor(v[i]));
+  ctx.lineTo(x1, midY); ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  strokeCurve(ctx, v, xFor, yFor, 2.0);
+}
+
+function renderSliders(){
+  var s = sliders, m = sliderMetrics(s);
+  SL_KEYS.forEach(function(k){
+    var inp = $('sl-' + k), out = $('slv-' + k);
+    if (inp.value !== String(s[k])) inp.value = s[k];
+    out.textContent = s[k];
+    inp.style.setProperty('--pct', s[k] + '%');
+  });
+  qsa('.segbtn[data-surmode]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-surmode') === s.surMode ? 'true' : 'false');
+  });
+
+  var pPct = Math.round(m.sharePos * 100), nPct = 100 - pPct;
+  $('ratioBig').textContent = pPct + '% : ' + nPct + '%';
+  var ratioNum;
+  if (m.N <= 0.0001) ratioNum = (m.P > 0 ? '∞ : 1' : '—');
+  else ratioNum = (m.P / m.N).toFixed(1) + ' : 1';
+  $('ratioSub').textContent = '≈ ' + ratioNum + '  (긍정·평정 : 경계·부정)';
+
+  var v = m.verdict;
+  var vd = $('verdict');
+  vd.textContent = v.label; vd.className = 'verdict t-' + v.tone;
+  $('verdictDesc').textContent = v.desc;
+
+  $('gRes').textContent = m.resilience;
+  var rw = m.resilience >= 70 ? '높음' : (m.resilience >= 40 ? '보통' : '낮음');
+  var gw = $('gResWord');
+  gw.textContent = rw; gw.className = 'gword ' + (rw === '높음' ? 't-teal' : (rw === '보통' ? 't-gold' : 't-rose'));
+  var bar = $('barRes');
+  bar.style.width = m.resilience + '%';
+  bar.className = rw === '높음' ? 'teal' : (rw === '보통' ? 'gold' : 'rose');
+
+  var rl = riskWord(m.risk);
+  var gr = $('gRisk');
+  gr.textContent = rl; gr.className = 'gval-b ' + (rl === '낮음' ? 't-teal' : (rl === '주의' ? 't-gold' : 't-rose'));
+  $('gRiskNum').textContent = m.risk + ' / 100';
+  var lit = m.risk < 40 ? 1 : (m.risk < 70 ? 2 : 3);
+  var stepCls = lit === 1 ? 'on teal' : (lit === 2 ? 'on gold' : 'on rose');
+  qsa('#riskSteps i').forEach(function(el, i){ el.className = i < lit ? stepCls : ''; });
+
+  $('slSurSay').textContent = s.surMode === 'separate'
+    ? '놀람은 전환 스위치 — 지금은 비율에서 빼고 셉니다. 긍정·부정 쪽에 세우면 놀람의 절반 무게(×0.5)가 그쪽 비율에 들어가요.'
+    : (s.surMode === 'pos'
+      ? '놀람을 긍정 쪽에 세웠습니다 — 놀람의 절반 무게(×0.5)가 긍정·평정 몫에 들어가요.'
+      : '놀람을 부정 쪽에 세웠습니다 — 놀람의 절반 무게(×0.5)가 경계·부정 몫에 들어가요.');
+
+  drawDonut(m);
+  drawMini(s, m);
+}
+
+function setSliders(o){
+  SL_KEYS.forEach(function(k){ sliders[k] = o[k]; });
+  sliders.surMode = o.surMode;
+  renderSliders(); saveSliders();
+}
+
+function initSliders(){
+  SL_KEYS.forEach(function(k){
+    var inp = $('sl-' + k);
+    inp.addEventListener('input', function(){
+      var val = clamp(Math.round(+inp.value), 0, 100);
+      if (sliders[k] === val) return;
+      sliders[k] = val; renderSliders(); queueSaveSliders();
+    });
+    inp.addEventListener('change', function(){
+      sliders[k] = clamp(Math.round(+inp.value), 0, 100); saveSliders();
+    });
+  });
+  qsa('.segbtn[data-surmode]').forEach(function(b){
+    b.addEventListener('click', function(){
+      sliders.surMode = b.getAttribute('data-surmode'); renderSliders(); saveSliders();
+    });
+  });
+  $('q15').addEventListener('click', function(){
+    setSliders(SL_15); toast('선천 1:5 (기쁨 1 : 부정 5)로 되돌렸어요');
+  });
+  $('q31').addEventListener('click', function(){
+    setSliders(SL_DEFAULT); toast('후천 3:1 균형을 맞췄어요');
+  });
+  $('qRef0').addEventListener('click', function(){
+    sliders.reflect = 0; renderSliders(); saveSliders();
+    toast('자기보정(성찰)만 0으로 — 회복이 느려지는 걸 느껴 보세요');
+  });
+  renderSliders();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   4. 탭 3 · 오늘의 체크
+   ═══════════════════════════════════════════════════════════════ */
+var EMO = [
+  { key:'joy', name:'기쁨', emoji:'😊', kind:'gold', hint:'긍정' },
+  { key:'reflect', name:'자기보정', emoji:'🪞', kind:'teal', hint:'성찰' },
+  { key:'sad', name:'슬픔', emoji:'😢', kind:'rose', hint:'부정' },
+  { key:'anger', name:'분노', emoji:'😠', kind:'rose', hint:'부정' },
+  { key:'fear', name:'공포', emoji:'😨', kind:'rose', hint:'부정' },
+  { key:'disgust', name:'혐오', emoji:'🤢', kind:'rose', hint:'부정' },
+  { key:'contempt', name:'경멸', emoji:'😒', kind:'rose', hint:'부정' },
+  { key:'surprise', name:'놀람', emoji:'😲', kind:'sky', hint:'스위치' }
+];
+var check = (function(){
+  var s = loadJSON(K.check, null);
+  var t = todayStr();
+  var o = { date: t, counts: {}, memo: '' };
+  var sameDay = !!(s && s.date === t && s.counts && typeof s.counts === 'object');
+  EMO.forEach(function(e){
+    var val = sameDay ? +s.counts[e.key] : 0;
+    o.counts[e.key] = (isFinite(val) && val > 0) ? Math.min(999, Math.floor(val)) : 0;
+  });
+  if (sameDay && typeof s.memo === 'string') o.memo = s.memo.slice(0, 160);
+  return o;
+})();
+var history = (function(){
+  var h = loadJSON(K.history, []);
+  if (!Array.isArray(h)) return [];
+  return h.filter(function(x){
+    return x && typeof x.date === 'string' && typeof x.pos === 'number' && typeof x.neg === 'number';
+  }).slice(-30);
+})();
+function saveCheck(){ saveJSON(K.check, check); }
+
+function checkMetrics(){
+  var c = check.counts;
+  var pos = c.joy + c.reflect;
+  var neg = c.sad + c.anger + c.fear + c.disgust + c.contempt;
+  var sur = c.surprise;
+  var total = pos + neg;
+  var share = total > 0 ? pos / total : 0;
+  var r = neg > 0 ? pos / neg : (pos > 0 ? Infinity : null);
+  return { pos: pos, neg: neg, sur: sur, total: total, share: share, r: r };
+}
+function reflectQuestion(pos, neg){
+  var total = pos + neg;
+  if (total === 0) return { band:'아직 비어 있어요', tone:'gold', q:'오늘 마음에 가장 오래 남은 감정 하나부터 가볍게 눌러 볼까요?' };
+  var r = neg > 0 ? pos / neg : Infinity;
+  if (r <= 0.4) return { band:'1:5 무렵 · 소진 주의 구간', tone:'rose', q:'오늘 가장 에너지를 깎은 순간 하나만 적어 두고 내려놓아 볼까요?' };
+  if (r < 1.0) return { band:'경계·부정 우세 · 회복 필요 구간', tone:'rose', q:'오늘 버텨 낸 순간 하나를 떠올리고, 스스로에게 "수고했어"라고 한 번 말해 줄까요?' };
+  if (r < 2.0) return { band:'건강한 완충 구간', tone:'teal', q:'기분이 조금 올라왔던 순간 하나를 골라, 내일 한 번 더 만들어 볼 수 있을까요?' };
+  if (r < 4.5) return { band:'3:1 평정 리듬 무렵', tone:'gold', q:'이 안정감을 지켜 준 나만의 습관 하나는 뭐였나요?' };
+  return { band:'평온 우세 · 경계 둔화 주의 구간', tone:'sky', q:'오늘은 참 평온했네요. 그 안에 작게 스쳐 간 불편함은 없었는지 한 번만 들여다볼까요?' };
+}
+
+function buildChips(){
+  var wrap = $('chips');
+  EMO.forEach(function(e){
+    var w = document.createElement('div'); w.className = 'chipwrap';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip c-' + e.kind; b.setAttribute('data-em', e.key);
+    b.setAttribute('aria-label', e.name + (e.hint === '스위치' ? ' (전환 스위치)' : '') + ' — 누르면 1회 늘고, 길게 누르면 1회 줄어요');
+    b.innerHTML = '<span class="che" aria-hidden="true">' + e.emoji + '</span>'
+      + '<span class="chn">' + e.name + (e.hint === '스위치' ? '<small> 스위치</small>' : '') + '</span>'
+      + '<span class="chc" id="cnt-' + e.key + '">0</span>';
+    var minus = document.createElement('button');
+    minus.type = 'button'; minus.className = 'chipminus'; minus.setAttribute('data-minus', e.key);
+    minus.setAttribute('aria-label', e.name + ' 1회 줄이기'); minus.textContent = '−';
+    w.appendChild(b); w.appendChild(minus); wrap.appendChild(w);
+
+    var pressTimer = null, longFired = false;
+    b.addEventListener('pointerdown', function(ev){
+      longFired = false;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(function(){
+        longFired = true;
+        bump(e.key, -1);
+        if (navigator.vibrate){ try{ navigator.vibrate(12); }catch(err){} }
+      }, 480);
+    });
+    function clearP(){ clearTimeout(pressTimer); }
+    b.addEventListener('pointerup', clearP);
+    b.addEventListener('pointerleave', clearP);
+    b.addEventListener('pointercancel', clearP);
+    b.addEventListener('click', function(ev){
+      if (longFired){ longFired = false; ev.preventDefault(); return; }
+      bump(e.key, +1);
+    });
+    b.addEventListener('contextmenu', function(ev){ ev.preventDefault(); });
+    minus.addEventListener('click', function(ev){ ev.stopPropagation(); bump(e.key, -1); });
+  });
+}
+function bump(key, delta){
+  var c = check.counts;
+  var n = clamp((c[key] || 0) + delta, 0, 99);
+  if (n === c[key]) return;
+  c[key] = n;
+  saveCheck(); renderCheck();
+  if (delta > 0 && navigator.vibrate){ try{ navigator.vibrate(6); }catch(e){} }
+}
+
+function renderCheck(){
+  var c = check.counts, m = checkMetrics();
+  var wrap = $('chips');
+  EMO.forEach(function(e){
+    var btn = wrap.querySelector('.chip[data-em="' + e.key + '"]');
+    var cnt = $('cnt-' + e.key);
+    var minus = wrap.querySelector('.chipminus[data-minus="' + e.key + '"]');
+    if (!btn || !cnt || !minus) return;
+    cnt.textContent = c[e.key];
+    if (c[e.key] > 0) btn.classList.add('on'); else btn.classList.remove('on');
+    minus.hidden = !(c[e.key] > 0);
+  });
+  var memoEl = $('memo');
+  if (memoEl.value !== check.memo) memoEl.value = check.memo;
+
+  if (m.total === 0){
+    $('resRatio').textContent = '—';
+    $('resRatioNum').textContent = '아직 누른 감정이 없어요';
+    $('resPos').style.width = '0%'; $('resNeg').style.width = '0%';
+    $('resCounts').textContent = '감정 칩을 톡톡 누르면 오늘의 비율이 바로 계산됩니다.';
+  } else {
+    var pPct = Math.round(m.share * 100), nPct = 100 - pPct;
+    $('resRatio').textContent = pPct + '% : ' + nPct + '%';
+    var rtxt;
+    if (m.neg === 0) rtxt = '긍정·평정만 · 경계·부정 0 (∞)';
+    else if (m.pos === 0) rtxt = '긍정·평정 0 : 경계·부정 ' + m.neg;
+    else rtxt = '긍정·평정 ' + m.pos + ' : 경계·부정 ' + m.neg + ' ≈ ' + (m.pos / m.neg).toFixed(1) + ' : 1';
+    $('resRatioNum').textContent = rtxt;
+    $('resPos').style.width = pPct + '%';
+    $('resNeg').style.width = nPct + '%';
+    $('resCounts').textContent = '기쁨 ' + c.joy + ' · 자기보정 ' + c.reflect + ' · 놀람 ' + c.surprise + ' (스위치, 비율 제외)';
+  }
+  var q = reflectQuestion(m.pos, m.neg);
+  var qb = $('qBand');
+  qb.textContent = q.band; qb.className = 'qband t-' + q.tone;
+  $('qText').textContent = q.q;
+
+  var saved = null;
+  for (var i = 0; i < history.length; i++) if (history[i].date === check.date) saved = history[i];
+  $('saveStat').textContent = saved
+    ? ('✓ ' + check.date + ' 오늘 기록이 저장되어 있어요 — 다시 눌러 덮어쓸 수 있어요.')
+    : (m.total > 0 ? '아직 저장 전 — 「오늘 기록 저장」을 누르면 7일 리듬에 쌓입니다.' : '');
+  $('saveBtn').disabled = (m.total === 0);
+}
+
+function buildReport(){
+  var c = check.counts, m = checkMetrics(), q = reflectQuestion(m.pos, m.neg);
+  var lines = [];
+  lines.push('⚡ 3:1 마음 실험실 — ' + check.date + ' 오늘의 체크');
+  if (m.total === 0){
+    lines.push('아직 기록한 감정이 없어요.');
+  } else {
+    lines.push('긍정·평정 ' + m.pos + ' (기쁨 ' + c.joy + ' · 자기보정 ' + c.reflect + ')');
+    lines.push('경계·부정 ' + m.neg + ' (슬픔 ' + c.sad + ' · 분노 ' + c.anger + ' · 공포 ' + c.fear + ' · 혐오 ' + c.disgust + ' · 경멸 ' + c.contempt + ')');
+    lines.push('놀람 ' + c.surprise + ' (전환 스위치 · 비율 제외)');
+    var rt;
+    if (m.neg === 0) rt = '긍정·평정 100% : 경계·부정 0% (∞)';
+    else rt = '긍정·평정 ' + Math.round(m.share * 100) + '% : 경계·부정 ' + (100 - Math.round(m.share * 100)) + '% (≈ ' + (m.pos / m.neg).toFixed(1) + ' : 1)';
+    lines.push('오늘 내 하루 비율: ' + rt);
+    lines.push('성찰 질문: ' + q.q);
+  }
+  if ((check.memo || '').trim()) lines.push('메모: ' + check.memo.trim());
+  lines.push('— 개념 체험용 기록 · 임상·진단 도구 아님');
+  return lines.join('\n');
+}
+function copyText(txt, cb){
+  var done = false;
+  function fin(ok){ if (done) return; done = true; cb(ok); }
+  function fallback(){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      fin(!!ok);
+    }catch(e){ fin(false); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    try{ navigator.clipboard.writeText(txt).then(function(){ fin(true); }, function(){ fallback(); }); }
+    catch(e){ fallback(); }
+  } else fallback();
+}
+
+function historyDates(){
+  var out = [], now = new Date();
+  for (var i = 6; i >= 0; i--) out.push(ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - i)));
+  return out;
+}
+function shortDate(ds){ var p = ds.split('-'); return parseInt(p[1], 10) + '/' + parseInt(p[2], 10); }
+function renderHistory(){
+  var dates = historyDates(), map = {}, any = false, html = '';
+  history.forEach(function(h){ map[h.date] = h; });
+  dates.forEach(function(ds){
+    var h = map[ds], isToday = (ds === check.date);
+    var lab = isToday ? '오늘' : shortDate(ds);
+    if (h){
+      any = true;
+      var share = clamp(typeof h.share === 'number' ? h.share : (h.pos / (h.pos + h.neg) || 0), 0, 1);
+      var pp = Math.round(share * 100), np = 100 - pp;
+      var ratioTxt = h.neg > 0 ? (h.pos / h.neg).toFixed(1) + ':1' : (h.pos > 0 ? '∞' : '—');
+      var title = ds + ' · 긍정·평정 ' + h.pos + ' : 경계·부정 ' + h.neg + (h.memo ? ' · ' + h.memo : '');
+      html += '<div class="hslot' + (isToday ? ' today' : '') + '" title="' + escAttr(title) + '">'
+        + '<div class="hstack"><span class="hn" style="height:' + np + '%"></span><span class="hp" style="height:' + pp + '%"></span></div>'
+        + '<div class="hdate">' + lab + '</div><div class="hratio">' + ratioTxt + '</div></div>';
+    } else {
+      html += '<div class="hslot' + (isToday ? ' today' : '') + '">'
+        + '<div class="hstack empty"></div>'
+        + '<div class="hdate">' + lab + '</div><div class="hratio">·</div></div>';
+    }
+  });
+  $('hist').innerHTML = html;
+  $('hist').style.display = any ? '' : 'none';
+  $('histEmpty').hidden = any;
+}
+
+function initCheck(){
+  buildChips();
+  var memoTimer = null;
+  $('memo').addEventListener('input', function(){
+    check.memo = $('memo').value.slice(0, 160);
+    clearTimeout(memoTimer);
+    memoTimer = setTimeout(saveCheck, 220);
+  });
+  $('memo').addEventListener('change', function(){ check.memo = $('memo').value.slice(0, 160); saveCheck(); });
+
+  $('saveBtn').addEventListener('click', function(){
+    var m = checkMetrics(); if (m.total === 0) return;
+    var q = reflectQuestion(m.pos, m.neg);
+    var entry = {
+      date: check.date, pos: m.pos, neg: m.neg, share: Math.round(m.share * 10000) / 10000,
+      surprise: check.counts.surprise, memo: (check.memo || '').trim(), band: q.band,
+      r: m.neg > 0 ? Math.round((m.pos / m.neg) * 100) / 100 : null
+    };
+    history = history.filter(function(h){ return h.date !== entry.date; });
+    history.push(entry);
+    history.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    if (history.length > 30) history = history.slice(-30);
+    saveJSON(K.history, history); saveCheck();
+    renderHistory(); renderCheck();
+    toast('오늘 기록을 저장했어요 ✓');
+  });
+
+  $('copyBtn').addEventListener('click', function(){
+    var txt = buildReport();
+    $('copyArea').value = txt;
+    $('copyFall').hidden = false;
+    $('copyFallLabel').textContent = '결과 텍스트 — 길게 눌러 전체 선택·복사할 수 있어요.';
+    copyText(txt, function(ok){
+      if (ok) toast('복사했어요 ✓ 아래 글에서 길게 눌러도 복사할 수 있어요');
+      else toast('자동 복사가 막혀 결과 글을 띄웠어요 — 길게 눌러 복사해 주세요');
+    });
+  });
+
+  var resetArmed = false, resetTimer = null;
+  $('resetBtn').addEventListener('click', function(){
+    var b = $('resetBtn');
+    if (!resetArmed){
+      resetArmed = true; b.classList.add('armed'); b.textContent = '정말 초기화할까요? 한 번 더 누르기';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function(){
+        resetArmed = false; b.classList.remove('armed'); b.textContent = '기록 전체 초기화';
+      }, 4000);
+      return;
+    }
+    resetArmed = false; clearTimeout(resetTimer);
+    b.classList.remove('armed'); b.textContent = '기록 전체 초기화';
+    EMO.forEach(function(e){ check.counts[e.key] = 0; });
+    check.memo = ''; check.date = todayStr();
+    history = [];
+    store.del(K.check); store.del(K.history);
+    $('copyFall').hidden = true;
+    renderCheck(); renderHistory();
+    toast('오늘 기록과 7일 히스토리를 초기화했어요');
+  });
+  renderCheck();
+}
+
+/* ── 토스트 ── */
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   5. 탭 전환 · 시작
+   ═══════════════════════════════════════════════════════════════ */
+var tabBtns = qsa('.tab');
+function activateTab(name, opts){
+  tabBtns.forEach(function(b){
+    var on = b.getAttribute('data-tab') === name;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+    var p = $('panel-' + b.getAttribute('data-tab'));
+    if (p) p.hidden = !on;
+  });
+  if (opts && opts.save) store.sset(K.tab, name);
+  if (opts && opts.scroll) window.scrollTo(0, 0);
+  if (name === 'wave') updateWaveView();
+  else if (name === 'sliders') renderSliders();
+  else if (name === 'check'){ renderCheck(); renderHistory(); }
+}
+tabBtns.forEach(function(b, idx){
+  b.addEventListener('click', function(){ activateTab(b.getAttribute('data-tab'), { save:true, scroll:true }); });
+  b.addEventListener('keydown', function(ev){
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft'){
+      var n = (idx + (ev.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length;
+      tabBtns[n].focus(); tabBtns[n].click(); ev.preventDefault();
+    }
+  });
+});
+
+function onResize(){
+  if (!$('panel-wave').hidden) drawWave();
+  if (!$('panel-sliders').hidden){ var m = sliderMetrics(sliders); drawDonut(m); drawMini(sliders, m); }
+}
+
+initWave();
+initSliders();
+initCheck();
+renderHistory();
+
+var savedTab = store.sget(K.tab);
+if (['wave', 'sliders', 'check'].indexOf(savedTab) < 0) savedTab = 'wave';
+activateTab(savedTab, { scroll:false });
+
+window.addEventListener('resize', onResize);
+window.addEventListener('orientationchange', function(){ setTimeout(onResize, 120); });
+})();
+</script>
+</body>
+</html>
