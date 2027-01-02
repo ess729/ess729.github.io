@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유식·성리·심리 통합계보</title>
+<meta name="description" content="유식학·성리학·심리학 통합계보 — 마음의 철학과 측정의 계보. 간판은 심리학, 엔진룸은 실험심리학. 맨 위 에크먼 7대 감정 10초 빌드업(놀람 스위치 제외 1:5 / 긍정 포함 2:5 → 후천 3:1), 5단 계보 지도(학문 렌즈 필터), 두 순환 고리와 감(坎)·진(震)·합체 3트랙, 2001/2002 익명화 실증 노트, 검증 질문 5가지.">
+<meta name="theme-color" content="#070912">
+<meta name="color-scheme" content="dark">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   유식학 · 성리학 · 실험심리학 통합계보
+   바탕: 딥 인디고·먹빛(학술 서재 톤)  #070912 · 카드 #101528
+   세 학문 시그니처 컬러
+     유식학(唯識學)      = 앰버 골드  #e8b85c
+     성리학(性理學)      = 청자 민트  #5fd4b8
+     실험심리학(Psych.)  = 사파이어   #6fb6ff
+   제목: Hahmlet(책 느낌 세리프) / 본문: Pretendard / 숫자: JetBrains Mono
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --bg:#070912; --card:#101528; --card3:#0a0e1c;
+  --ink:#f4f1e6; --silver:#d8d5c9; --quiet:#b6b6c6; --faint:#9498ad;
+  --gold:#e8b85c; --gold2:#ffd98f; --gold-bg:rgba(232,184,92,.10); --gold-line:rgba(232,184,92,.50);
+  --jade:#5fd4b8; --jade2:#9af0dd; --jade-bg:rgba(95,212,184,.10); --jade-line:rgba(95,212,184,.48);
+  --sky:#6fb6ff; --sky2:#bcdcff; --sky-bg:rgba(111,182,255,.10); --sky-line:rgba(111,182,255,.50);
+  --rose:#ffb0a6; --rose-bg:rgba(255,176,166,.08); --rose-line:rgba(255,176,166,.42);
+  --line-soft:rgba(150,164,210,.14); --line:rgba(150,164,210,.26); --line-strong:rgba(150,164,210,.44);
+  --sans:Pretendard,"Pretendard Variable",system-ui,-apple-system,"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --serif:Hahmlet,"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --shadow:0 18px 42px -30px rgba(0,0,0,.95), 0 1px 0 rgba(255,255,255,.03) inset;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(92% 40% at 50% -8%, rgba(58,70,150,.34) 0%, transparent 62%),
+    radial-gradient(56% 24% at 88% 3%, rgba(232,184,92,.085) 0%, transparent 70%),
+    radial-gradient(48% 22% at 8% 18%, rgba(95,212,184,.07) 0%, transparent 70%),
+    linear-gradient(180deg,#0a0e1c 0%, #070912 54%, #060810 100%);
+  background-attachment:fixed;
+  color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.6;
+  word-break:keep-all; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent;
+  min-height:100vh; min-height:100dvh;
+}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2); outline-offset:2px; border-radius:10px}
+
+#app{max-width:680px; margin:0 auto; padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* ── 머리 ── */
+.hero{padding:24px 16px 4px; text-align:center}
+.hero h1{margin:0; font-family:var(--serif); font-weight:700; letter-spacing:-.02em; line-height:1.2}
+.hero .h1a{display:block; font-size:min(max(20px, 5.4vw), 27px); color:#efe6cd}
+.hero .h1b{display:block; margin-top:2px; font-size:min(max(32px, 9.2vw), 46px); color:var(--gold2); text-shadow:0 0 30px rgba(232,184,92,.18); letter-spacing:.01em}
+.hero .hsub{margin:8px auto 0; max-width:560px; font-size:13px; color:var(--quiet); line-height:1.6}
+.honest{
+  margin:12px auto 0; max-width:600px; padding:10px 13px; border-radius:14px; text-align:left;
+  background:rgba(12,17,34,.82); border:1px solid var(--line-soft);
+  color:var(--quiet); font-size:12.1px; line-height:1.66;
+}
+.honest b{color:var(--silver); font-weight:800}
+.badges{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-start; margin:8px 0 0}
+.bdg{display:inline-block; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:800; line-height:1.4; letter-spacing:-.01em; white-space:nowrap}
+.bdg.b-theory{color:var(--gold2); background:var(--gold-bg); border:1px solid var(--gold-line)}
+.bdg.b-sw{color:var(--jade2); background:var(--jade-bg); border:1px solid var(--jade-line)}
+.bdg.b-none{color:var(--quiet); background:rgba(255,255,255,.03); border:1px solid var(--line)}
+
+/* ── 공통 ── */
+.wrap{padding-top:8px}
+.panel{padding:0 16px}
+.sec-h{margin:16px 2px 0; font-family:var(--serif); font-size:20px; font-weight:700; color:var(--ink); letter-spacing:-.01em; line-height:1.3}
+.sec-sub{margin:4px 2px 0; font-size:12.6px; color:var(--quiet); line-height:1.58}
+.hz{word-break:normal; overflow-wrap:anywhere; letter-spacing:.01em}
+.c-y{color:var(--gold2)} .c-s{color:var(--jade2)} .c-p{color:var(--sky2)}
+
+/* ── 탭 1 · 출발 질문 카드 ── */
+.qcards{display:grid; gap:8px; margin-top:12px}
+.qcard{
+  border-radius:16px; border:1px solid var(--line-soft); padding:11px 12px 10px;
+  background:linear-gradient(180deg,var(--card) 0%,var(--card3) 100%); box-shadow:var(--shadow);
+  transition:opacity .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.qcard[data-tr="yusik"]{border-top-color:var(--gold-line)}
+.qcard[data-tr="seongni"]{border-top-color:var(--jade-line)}
+.qcard[data-tr="simri"]{border-top-color:var(--sky-line)}
+.qc-tag{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
+.qc-tag b{font-size:14.5px; font-weight:800; letter-spacing:-.01em}
+.qcard[data-tr="yusik"] .qc-tag b{color:var(--gold2)}
+.qcard[data-tr="seongni"] .qc-tag b{color:var(--jade2)}
+.qcard[data-tr="simri"] .qc-tag b{color:var(--sky2)}
+.qc-tag span{font-size:11px; font-weight:700; color:var(--faint)}
+.qc-q{margin:6px 0 0; font-family:var(--serif); font-size:14.6px; font-weight:600; line-height:1.55; color:var(--ink)}
+.qc-meta{margin:7px 0 0; padding:0; list-style:none; display:grid; gap:3px}
+.qc-meta li{font-size:11.7px; line-height:1.55; color:var(--quiet)}
+.qc-meta b{font-weight:800; color:var(--silver)}
+
+/* 학문 렌즈 필터 */
+.lensbar{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:14px}
+.lchip{
+  min-height:44px; padding:4px 2px; border-radius:12px; border:1px solid var(--line-soft);
+  background:rgba(10,14,28,.72); color:var(--quiet); font-size:12.4px; font-weight:800;
+  letter-spacing:-.02em; line-height:1.25; white-space:nowrap;
+  transition:background .16s, color .16s, border-color .16s, transform .1s;
+}
+.lchip:active{transform:scale(.97)}
+.lchip[aria-pressed="true"]{color:#141019; background:#ece6d3; border-color:#fff8e0}
+.lchip[data-lens="yusik"][aria-pressed="true"]{background:var(--gold); border-color:var(--gold2); color:#1b1303}
+.lchip[data-lens="seongni"][aria-pressed="true"]{background:var(--jade); border-color:var(--jade2); color:#04211b}
+.lchip[data-lens="simri"][aria-pressed="true"]{background:var(--sky); border-color:var(--sky2); color:#06111f}
+.lensnote{margin:9px 2px 0; font-size:12.4px; line-height:1.58; color:var(--quiet); min-height:38px}
+#app[data-lens="yusik"] .lensnote{color:var(--gold2)}
+#app[data-lens="seongni"] .lensnote{color:var(--jade2)}
+#app[data-lens="simri"] .lensnote{color:var(--sky2)}
+
+/* 렌즈에 따른 강조/디밍 */
+#app:not([data-lens="all"]) .qcard{opacity:.42}
+#app[data-lens="yusik"] .qcard[data-tr="yusik"],
+#app[data-lens="seongni"] .qcard[data-tr="seongni"],
+#app[data-lens="simri"] .qcard[data-tr="simri"]{opacity:1; box-shadow:0 0 0 1px rgba(255,255,255,.10), var(--shadow)}
+
+/* 5단 계층 카드 */
+.layers{display:grid; gap:9px; margin-top:10px}
+.layer{
+  border-radius:16px; border:1px solid var(--line-soft); overflow:hidden;
+  background:linear-gradient(180deg,var(--card) 0%,var(--card3) 100%); box-shadow:var(--shadow);
+  transition:border-color .2s;
+}
+.layer.open{border-color:var(--line)}
+.lhead{display:flex; align-items:center; gap:10px; width:100%; min-height:64px; padding:10px 12px; text-align:left}
+.lnum{
+  flex:0 0 auto; width:36px; height:36px; border-radius:11px; display:grid; place-items:center;
+  font-family:var(--serif); font-size:18px; font-weight:700; color:var(--ink);
+  background:rgba(255,255,255,.045); border:1px solid var(--line);
+}
+.lmain{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+.lttl{font-family:var(--serif); font-size:18.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em; line-height:1.25}
+.lsub{font-size:11.8px; font-weight:700; line-height:1.45; color:var(--quiet); word-break:keep-all}
+#app[data-lens="yusik"] .lsub{color:var(--gold2)}
+#app[data-lens="seongni"] .lsub{color:var(--jade2)}
+#app[data-lens="simri"] .lsub{color:var(--sky2)}
+.chev{flex:0 0 auto; width:20px; height:20px; color:var(--quiet); transition:transform .2s}
+.lhead[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.lbody{padding:0 12px 13px; display:grid; gap:8px}
+.trow{
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:9px; align-items:start;
+  padding:10px 11px; border-radius:12px; border:1px solid var(--line-soft); background:rgba(8,11,22,.55);
+  transition:opacity .2s ease, border-color .2s ease, background .2s ease;
+}
+.ttag{display:inline-block; margin-top:1px; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:800; line-height:1.35; white-space:nowrap}
+.trow[data-tr="yusik"] .ttag{color:#1b1303; background:var(--gold)}
+.trow[data-tr="seongni"] .ttag{color:#04211b; background:var(--jade)}
+.trow[data-tr="simri"] .ttag{color:#06111f; background:var(--sky)}
+.tname{font-size:13.7px; font-weight:800; color:var(--ink); line-height:1.42}
+.tdesc{margin:3px 0 0; font-size:12.4px; line-height:1.62; color:var(--silver)}
+#app:not([data-lens="all"]) .trow{opacity:.6}
+#app[data-lens="yusik"] .trow[data-tr="yusik"]{opacity:1; border-color:var(--gold-line); background:rgba(232,184,92,.075)}
+#app[data-lens="seongni"] .trow[data-tr="seongni"]{opacity:1; border-color:var(--jade-line); background:rgba(95,212,184,.07)}
+#app[data-lens="simri"] .trow[data-tr="simri"]{opacity:1; border-color:var(--sky-line); background:rgba(111,182,255,.075)}
+
+.blk{padding:10px 11px; border-radius:12px; font-size:12.4px; line-height:1.62}
+.blk p{margin:3px 0 0; color:var(--silver)}
+.blk>b{display:block; font-size:11.6px; font-weight:800; letter-spacing:.01em}
+.blk.meet{background:rgba(255,255,255,.035); border:1px dashed var(--line)}
+.blk.meet>b{color:var(--jade2)}
+.blk.split{background:var(--rose-bg); border:1px solid var(--rose-line)}
+.blk.split>b{color:var(--rose)}
+.blk.track{background:rgba(8,11,22,.5); border:1px solid var(--line-soft)}
+.blk.track>b{color:var(--gold2)}
+.trl{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:4px}
+.trl li{display:grid; grid-template-columns:58px minmax(0,1fr); gap:7px; align-items:baseline; font-size:12.2px; line-height:1.55; color:var(--silver)}
+.trl .tl{font-weight:800; white-space:nowrap}
+.trl .t-gam{color:var(--jade2)} .trl .t-jin{color:var(--sky2)} .trl .t-hap{color:var(--gold2)}
+
+/* ── 탭 2 · 순환 고리 ── */
+.swrow{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:60px;
+  padding:10px 12px; margin-top:9px; border-radius:14px; border:1px solid var(--line-soft);
+  background:rgba(8,11,22,.6); text-align:left; transition:border-color .16s;
+}
+.sw-t{flex:1 1 auto; min-width:0; display:block}
+.sw-t b{display:block; font-size:13.8px; font-weight:800; color:var(--ink); line-height:1.4}
+.sw-t span{display:block; margin-top:2px; font-size:11.6px; color:var(--quiet); line-height:1.48}
+.switch{flex:0 0 auto; width:52px; height:30px; border-radius:999px; background:rgba(95,212,184,.28); border:1px solid var(--jade-line); position:relative; transition:background .2s, border-color .2s}
+.knob{position:absolute; top:3px; left:25px; width:22px; height:22px; border-radius:50%; background:#eafff9; box-shadow:0 2px 6px rgba(0,0,0,.5); transition:left .2s, background .2s}
+.swrow[aria-checked="false"] .switch{background:rgba(150,164,210,.16); border-color:var(--line)}
+.swrow[aria-checked="false"] .knob{left:3px; background:#c7cbdb}
+
+.dgmcard{margin-top:10px; padding:10px 8px 8px; border-radius:16px; border:1px solid var(--line-soft); background:linear-gradient(180deg,var(--card) 0%,var(--card3) 100%); box-shadow:var(--shadow)}
+.dgm{display:block; width:100%; height:auto; overflow:visible}
+.dgm text{font-family:var(--sans); -webkit-user-select:none; user-select:none}
+.dgm .box{fill:#0c1124; stroke:rgba(150,164,210,.26); stroke-width:1.4; transition:stroke .25s}
+.dgm .nc{fill:rgba(255,255,255,.045); stroke:rgba(150,164,210,.30); stroke-width:1.2}
+.dgm .nnum{font-family:var(--serif); font-size:16px; font-weight:700; fill:var(--ink); text-anchor:middle}
+.dgm .nttl{font-family:var(--serif); font-size:15.5px; font-weight:700; fill:var(--ink)}
+.dgm .nsub{font-size:10.8px; font-weight:700; fill:var(--quiet)}
+.dgm .dt.dy{fill:var(--gold)} .dgm .dt.ds{fill:var(--jade)} .dgm .dt.dp{fill:var(--sky)}
+.dgm .up{transition:opacity .25s}
+.dgm .up line{stroke-width:2.1; stroke-linecap:round; fill:none}
+.dgm .up .u-y{stroke:var(--gold)} .dgm .up .u-s{stroke:var(--jade)} .dgm .up .u-p{stroke:var(--sky)}
+.dgm .up polygon{stroke:none}
+.dgm .up .h-y{fill:var(--gold)} .dgm .up .h-s{fill:var(--jade)} .dgm .up .h-p{fill:var(--sky)}
+.dgm .up.on line{stroke-dasharray:6 6; animation:flUp 1.05s linear infinite}
+.dgm .up.on polygon{opacity:1}
+.dgm .up:not(.on){opacity:.14}
+.dgm .up:not(.on) line{animation:none}
+.dgm .down{transition:opacity .25s}
+.dgm .down .dline{fill:none; stroke:var(--gold2); stroke-width:1.9; stroke-dasharray:3 5; stroke-linecap:round}
+.dgm .down .dhead{fill:var(--gold2); stroke:none}
+.dgm .down.on .dline{animation:flDn 1.3s linear infinite}
+.dgm .down:not(.on){opacity:.14}
+.dgm .down:not(.on) .dline{animation:none}
+.dgm .fb{transition:opacity .25s}
+.dgm .fb .farc{fill:none; stroke:var(--jade2); stroke-width:2.3; stroke-dasharray:4 5; stroke-linecap:round}
+.dgm .fb .fhead{fill:var(--jade2); stroke:none}
+.dgm .fb .fdot{fill:var(--jade2)}
+.dgm .fb .flab{font-size:9.4px; font-weight:800; fill:var(--jade2); letter-spacing:.02em}
+.dgm .fb.on .farc{animation:flFb 1.35s linear infinite}
+.dgm .fb:not(.on){opacity:.14}
+.dgm .fb:not(.on) .farc{animation:none}
+@keyframes flUp{to{stroke-dashoffset:-24}}
+@keyframes flDn{to{stroke-dashoffset:-16}}
+@keyframes flFb{to{stroke-dashoffset:-36}}
+.dgm #gUp.on ~ .nd .box{stroke:rgba(170,180,220,.40)}
+.dgm #gDown.on ~ .nd.l5 .box{stroke:var(--gold-line); stroke-width:1.9}
+.dgm #gDown.on ~ .nd.l2 .box{stroke:var(--gold-line); stroke-width:1.9}
+.dgm #gFb.on ~ .nd.l4 .box, .dgm #gFb.on ~ .nd.l3 .box, .dgm #gFb.on ~ .nd.l2 .box{stroke:var(--jade-line); stroke-width:1.9}
+
+.dlegend{list-style:none; margin:8px 2px 0; padding:0; display:grid; gap:7px}
+.dlegend li{display:grid; grid-template-columns:auto minmax(0,1fr); gap:9px; align-items:start; font-size:11.9px; line-height:1.58; color:var(--quiet); transition:opacity .2s}
+.dlegend li b{color:var(--silver)}
+.dlegend li.off{opacity:.4}
+.lg-sw{display:inline-flex; gap:2px; margin-top:4px}
+.lg-sw i{display:block; width:4px; height:14px; border-radius:2px}
+.lg-up i:nth-child(1){background:var(--gold)} .lg-up i:nth-child(2){background:var(--jade)} .lg-up i:nth-child(3){background:var(--sky)}
+.lg-fb{width:16px; height:16px; margin-top:2px; border-radius:50%; border:2.4px dashed var(--jade2)}
+
+.ratios{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+.ratio{padding:10px 11px; border-radius:13px; border:1px solid var(--line-soft); background:rgba(8,11,22,.55)}
+.ratio b{display:block; font-family:var(--mono); font-size:14.5px; font-weight:700; letter-spacing:.01em}
+.ratio span{display:block; margin-top:2px; font-size:11.6px; line-height:1.5; color:var(--quiet)}
+.ratio.r1 b{color:var(--rose)} .ratio.r1{border-color:var(--rose-line)}
+.ratio.r2 b{color:var(--jade2)} .ratio.r2{border-color:var(--jade-line)}
+.note{margin:8px 2px 0; font-size:11.9px; line-height:1.6; color:var(--faint)}
+.note b{color:var(--quiet)}
+.bridge{
+  margin:10px 0 0; padding:10px 12px; border-radius:13px;
+  border:1px dashed var(--jade-line); background:var(--jade-bg);
+  font-size:12.2px; line-height:1.62; color:var(--silver);
+}
+.bridge b{color:var(--jade2); font-weight:800}
+.bridge .eq{font-family:var(--mono); font-size:11.6px; font-weight:700; color:var(--ink); letter-spacing:-.01em}
+
+.road{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px}
+.road li{display:grid; grid-template-columns:30px minmax(0,1fr); gap:9px; padding:10px 11px; border-radius:13px; border:1px solid var(--line-soft); background:rgba(8,11,22,.5)}
+.rd-n{width:26px; height:26px; border-radius:9px; display:grid; place-items:center; font:700 13px/1 var(--mono); color:var(--ink); background:rgba(255,255,255,.05); border:1px solid var(--line)}
+.rd-t{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
+.rd-t b{font-size:13.8px; font-weight:800; color:var(--ink)}
+.rd-b{font-size:10.8px; font-weight:800; padding:2px 6px; border-radius:999px; white-space:nowrap}
+.rd-b.b-theory{color:var(--gold2); background:var(--gold-bg); border:1px solid var(--gold-line)}
+.rd-b.b-sw{color:var(--jade2); background:var(--jade-bg); border:1px solid var(--jade-line)}
+.rd-b.b-none{color:var(--quiet); background:rgba(255,255,255,.03); border:1px solid var(--line)}
+.rd-d{margin:3px 0 0; font-size:12.2px; line-height:1.58; color:var(--silver)}
+
+.tracks{display:grid; gap:8px; margin-top:10px}
+.trkcard{padding:11px 12px; border-radius:14px; border:1px solid var(--line-soft); background:linear-gradient(180deg,var(--card) 0%,var(--card3) 100%)}
+.trkcard h3{margin:0; display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; font-family:var(--serif); font-size:17px; font-weight:700; line-height:1.3}
+.trkcard h3 small{font-family:var(--sans); font-size:11.5px; font-weight:700; color:var(--faint)}
+.trkcard.k-gam h3{color:var(--jade2)} .trkcard.k-gam{border-top-color:var(--jade-line)}
+.trkcard.k-jin h3{color:var(--sky2)} .trkcard.k-jin{border-top-color:var(--sky-line)}
+.trkcard.k-hap h3{color:var(--gold2)} .trkcard.k-hap{border-top-color:var(--gold-line)}
+.trk-k{margin:4px 0 0; font-size:11.8px; font-weight:800; color:var(--quiet); letter-spacing:-.01em}
+.trkcard p.tx{margin:5px 0 0; font-size:12.3px; line-height:1.62; color:var(--silver)}
+
+/* ── 탭 3 · 검증 질문 ── */
+.prog{margin-top:12px; padding:11px 12px; border-radius:14px; border:1px solid var(--line-soft); background:rgba(8,11,22,.55)}
+.prog-row{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.prog-row b{font-size:13px; font-weight:800; color:var(--ink)}
+.prog-row span{font:700 12.5px/1 var(--mono); color:var(--gold2)}
+.prog-track{height:9px; margin-top:7px; border-radius:999px; background:rgba(255,255,255,.06); overflow:hidden}
+.prog-fill{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, var(--gold), var(--jade), var(--sky)); transition:width .3s ease}
+.qlist{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:10px}
+.q{border-radius:16px; border:1px solid var(--line-soft); background:linear-gradient(180deg,var(--card) 0%,var(--card3) 100%); padding:8px 12px 6px; box-shadow:var(--shadow); transition:border-color .16s}
+.q.checked{border-color:var(--jade-line)}
+.q-check{display:flex; align-items:center; gap:9px; min-height:44px; cursor:pointer}
+.q-check input{
+  -webkit-appearance:none; appearance:none; flex:0 0 auto; width:24px; height:24px; margin:0;
+  border-radius:8px; border:2px solid var(--line-strong); background:rgba(5,8,15,.6);
+  position:relative; cursor:pointer; transition:background .15s, border-color .15s;
+}
+.q-check input:checked{background:var(--jade); border-color:var(--jade2)}
+.q-check input:checked::after{content:""; position:absolute; left:6px; top:2px; width:6px; height:12px; border:solid #04211b; border-width:0 3px 3px 0; transform:rotate(45deg)}
+.q-num{flex:0 0 auto; width:26px; height:26px; border-radius:9px; display:grid; place-items:center; font:700 12.5px/1 var(--mono); color:var(--gold2); background:var(--gold-bg); border:1px solid var(--gold-line)}
+.q-title{flex:1 1 auto; font-size:14px; font-weight:800; color:var(--ink); line-height:1.42}
+.q.checked .q-title{color:var(--jade2)}
+.q-desc{margin:0 0 0 35px; font-size:12.3px; color:var(--quiet); line-height:1.62}
+.q-mlab{display:block; margin:10px 0 4px 35px; font-size:11.2px; font-weight:800; color:var(--faint); letter-spacing:.01em}
+.q textarea{
+  display:block; margin-left:35px; width:calc(100% - 35px); min-height:54px; padding:9px 11px; border-radius:11px;
+  border:1px solid var(--line-soft); background:rgba(5,8,15,.72); color:var(--ink);
+  font:inherit; font-size:13px; line-height:1.55; resize:vertical;
+}
+.q textarea::placeholder{color:#7f8ba0}
+.q textarea:focus{outline:none; border-color:var(--gold-line); box-shadow:0 0 0 3px rgba(232,184,92,.13)}
+.q-foot{display:flex; justify-content:flex-end; min-height:18px; margin-top:3px}
+.q-saved{font-size:11px; font-weight:700; color:var(--jade2); opacity:0; transition:opacity .2s}
+.q-saved.show{opacity:1}
+
+.limits{margin-top:14px; padding:12px 13px; border-radius:15px; border:1px solid var(--line-soft); background:rgba(8,11,22,.5)}
+.limits h3{margin:0; font-family:var(--serif); font-size:16.5px; font-weight:700; color:var(--ink)}
+.limits ul{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:7px}
+.limits li{font-size:12.2px; line-height:1.62; color:var(--silver)}
+.limits li b{color:var(--gold2); font-weight:800}
+
+/* ── 푸터 ── */
+.foot{margin:22px 16px 0; text-align:center; font-size:12px; color:var(--quiet); line-height:1.7}
+.foot b{display:block; font-family:var(--serif); font-size:15px; font-weight:700; color:var(--gold2); letter-spacing:.22em}
+.foot span{display:block; margin-top:4px; font-size:11px; color:var(--faint); line-height:1.6}
+
+/* ── 아래 탭 바 (불투명) ── */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  background:#070912; border-top:1px solid rgba(150,164,210,.2);
+  box-shadow:0 -12px 30px -18px rgba(0,0,0,.95);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar-in{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; max-width:680px; margin:0 auto; padding:6px 8px}
+.tab{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  min-height:52px; padding:4px 2px; border-radius:12px; color:var(--quiet);
+  font-size:11.6px; font-weight:700; letter-spacing:-.01em; line-height:1.25;
+  transition:color .15s, background .15s;
+}
+.tab svg{width:21px; height:21px; display:block}
+.tab[aria-selected="true"]{color:var(--gold2); background:rgba(232,184,92,.1); box-shadow:0 0 0 1px rgba(232,184,92,.34) inset}
+.tab:active{transform:scale(.98)}
+
+/* ── 탭 1 맨 위 · 에크먼 7대 감정 10초 빌드업 (v0.3) ── */
+.eck{
+  margin:4px 0 0; padding:13px 13px 12px; border-radius:18px;
+  border:1px solid var(--gold-line);
+  background:linear-gradient(180deg, rgba(232,184,92,.11) 0%, rgba(16,21,40,.94) 46%, var(--card3) 100%);
+  box-shadow:var(--shadow);
+}
+.eck-h{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.eck-h b{font-family:var(--serif); font-size:17.5px; font-weight:700; color:var(--gold2); line-height:1.3}
+.eck-h span{font-size:11px; font-weight:800; color:var(--quiet)}
+.eck-sub{margin:5px 0 0; font-size:12.4px; line-height:1.58; color:var(--silver)}
+.eck-sub b{color:var(--gold2); font-weight:800}
+.eck-chips{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; margin-top:10px}
+.ek{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  min-height:48px; padding:5px 1px; border-radius:11px; text-align:center;
+  font-size:11px; font-weight:800; line-height:1.2; letter-spacing:-.03em;
+  border:1px solid var(--line-soft); background:rgba(8,11,22,.6); color:var(--silver);
+  transition:background .2s, border-color .2s, color .2s, opacity .2s;
+}
+.ek small{display:block; font-size:8.6px; font-weight:800; line-height:1.1; opacity:.85}
+.ek.joy{border-color:var(--gold-line); background:var(--gold-bg); color:var(--gold2)}
+.ek.neg{border-color:var(--rose-line); background:var(--rose-bg); color:var(--rose)}
+.ek.sur{border:1.5px dashed var(--sky-line); background:var(--sky-bg); color:var(--sky2)}
+.ek.sur.pos{border-style:solid; border-color:var(--gold-line); background:var(--gold-bg); color:var(--gold2)}
+.ek.sur:active{transform:scale(.96)}
+.eck-ratio{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:stretch; gap:7px; margin-top:10px}
+.eck-side{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  min-height:58px; padding:7px 4px; border-radius:13px; text-align:center;
+  border:1px solid var(--line-soft); background:rgba(8,11,22,.55);
+  transition:border-color .2s, opacity .2s, background .2s, transform .1s;
+}
+.eck-side:active{transform:scale(.97)}
+.eck-side b{font-size:10.3px; font-weight:800; line-height:1.3; color:var(--quiet); word-break:keep-all}
+.eck-side strong{font-family:var(--mono); font-size:24px; font-weight:700; line-height:1.15; letter-spacing:.01em}
+.eck-side.j strong{color:var(--gold2)} .eck-side.n strong{color:var(--rose)}
+.eck-side[aria-pressed="true"]{border-color:var(--gold2); background:rgba(232,184,92,.14); box-shadow:0 0 0 1px rgba(232,184,92,.42) inset}
+.eck-side[aria-pressed="true"] b{color:var(--gold2)}
+.eck-side[aria-pressed="false"]{opacity:.52}
+.eck-mid{display:grid; place-items:center; font:700 11.5px/1 var(--mono); color:var(--faint)}
+.eck-say{margin:8px 0 0; padding:8px 10px; border-radius:11px; border:1px solid var(--line-soft); background:rgba(8,11,22,.55); font-size:11.9px; line-height:1.58; color:var(--silver)}
+.eck-say b{color:var(--gold2); font-weight:800}
+.eck-steps{list-style:none; margin:9px 0 0; padding:0; display:grid; gap:6px}
+.eck-steps li{display:grid; grid-template-columns:25px minmax(0,1fr); gap:8px; align-items:start; padding:8px 9px; border-radius:11px; border:1px solid var(--line-soft); background:rgba(8,11,22,.5)}
+.eck-steps i{width:24px; height:24px; border-radius:8px; display:grid; place-items:center; font:700 12px/1 var(--mono); font-style:normal; color:var(--ink); background:rgba(255,255,255,.05); border:1px solid var(--line)}
+.eck-steps b{display:block; font-size:12.5px; font-weight:800; color:var(--ink); line-height:1.4}
+.eck-steps span{display:block; margin-top:1px; font-size:11.6px; line-height:1.55; color:var(--silver)}
+.eck-note{margin:9px 2px 0; font-size:11.2px; line-height:1.55; color:var(--faint)}
+.eck-note b{color:var(--quiet)}
+
+/* ── 탭 2 · 선천 1:5 꼬리표 + 2001/2002 익명화 실증 노트 ── */
+.ratio .rtag{display:block; margin-top:6px; padding-top:5px; border-top:1px dashed var(--line-soft); font-style:normal; font-size:10.6px; font-weight:800; line-height:1.45; color:var(--gold2)}
+.emp{margin-top:12px; border-radius:16px; border:1px solid var(--sky-line); background:linear-gradient(180deg,var(--card) 0%,var(--card3) 100%); box-shadow:var(--shadow); overflow:hidden}
+.emp-head{display:flex; align-items:center; gap:10px; width:100%; min-height:56px; padding:10px 12px; text-align:left}
+.emp-head .em-t{flex:1 1 auto; min-width:0; display:block}
+.emp-head b{display:block; font-family:var(--serif); font-size:15.5px; font-weight:700; color:var(--sky2); line-height:1.3}
+.emp-head span{display:block; margin-top:2px; font-size:11.3px; color:var(--quiet); line-height:1.45}
+.emp-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.emp-body{padding:0 12px 12px; display:grid; gap:8px}
+.emp-body p{margin:0; font-size:11.8px; line-height:1.6; color:var(--silver)}
+.emp-body p b{color:var(--ink)}
+.emp-eq{margin:0; padding:8px 10px; border-radius:11px; border:1px dashed var(--sky-line); background:var(--sky-bg); font-size:11.6px; line-height:1.6; color:var(--sky2)}
+.emp-eq b{color:var(--ink)}
+.emp-tbl{width:100%; border-collapse:collapse; table-layout:fixed; font-size:11px}
+.emp-tbl caption{caption-side:top; text-align:left; padding:0 0 5px; font-size:11.1px; font-weight:800; color:var(--quiet)}
+.emp-tbl th, .emp-tbl td{padding:5px 3px; border-bottom:1px solid var(--line-soft); text-align:right; vertical-align:middle; line-height:1.3}
+.emp-tbl th:first-child, .emp-tbl td:first-child{text-align:left; font-weight:800; color:var(--ink); width:27%; word-break:keep-all}
+.emp-tbl thead th{font-size:10.2px; font-weight:800; color:var(--faint); white-space:nowrap}
+.emp-tbl td.num{font-family:var(--mono); font-weight:700; font-size:10.4px; color:var(--silver); white-space:nowrap; letter-spacing:-.03em}
+.emp-tbl td.sig{font-family:var(--mono); font-size:9.8px; font-weight:700; color:var(--quiet); white-space:nowrap}
+.emp-tbl td.sig.sy{color:var(--gold2)}
+.emp-f{margin:0; font-size:10.6px; line-height:1.5; color:var(--faint)}
+.emp-f b{color:var(--quiet)}
+.emp-b{margin:0; padding:8px 10px; border-radius:11px; border:1px solid var(--rose-line); background:var(--rose-bg); font-size:11.6px; line-height:1.58; color:var(--silver)}
+.emp-b b{color:var(--rose)}
+
+@media (min-width:620px){
+  .qcards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tracks{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:720px){
+  #app{max-width:720px}
+  .panel{max-width:660px; margin:0 auto}
+  .hero{padding-top:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dgm .up.on line, .dgm .down.on .dline, .dgm .fb.on .farc{animation:none}
+  .chev, .prog-fill, .knob, .switch, .trow, .qcard, .lchip{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="app" data-lens="all">
+
+  <nav aria-label="3트랙 허브" style="padding:12px 16px 0"><a href="../" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid rgba(150,172,210,.34);color:#a9b5c9;text-decoration:none;font:600 12px/1.4 Pretendard,system-ui,sans-serif">← 3트랙 허브</a></nav>
+
+  <header class="hero">
+    <h1><span class="h1a">유식학 · 성리학 · 심리학</span><span class="h1b">통합 계보</span></h1>
+    <p class="hsub">마음의 철학과 측정의 계보 — 출발 질문이 다른 세 학문, 어디서 만나고 어디서 갈라지는가</p>
+    <div class="honest">
+      <b>정직한 안내</b> — ‘유식학 = 성리학 = 심리학’이라는 억지 동일시가 아닙니다. 세 학문은 출발 질문이 다르며, 이 지도는 그 질문과 개념을 구조적으로 나란히 놓고 <b>만나는 지점</b>과 <b>갈라지는 지점</b>을 표시한 것입니다. 전통 유식학의 정설은 8식이고, 9식(아마라식·무구식)은 진제 계통과 중국 불교에서 확장된 개념입니다. <b>간판은 심리학, 엔진룸은 실험심리학</b> — 셋째 학문은 ‘심리학’으로 부르고, 그 측정·검증 방법론(실험심리학)이 엔진룸입니다.
+      <div class="badges">
+        <span class="bdg b-theory">[이론 계보 초안]</span>
+        <span class="bdg b-sw">[SW 모의 검증 연계]</span>
+        <span class="bdg b-none">[실기기·임상 미실시]</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ══════════════ 탭 1 · 계보 지도 ══════════════ -->
+    <section class="panel" id="tab-map" role="tabpanel" aria-labelledby="tb-map">
+
+      <!-- 에크먼 7대 감정 10초 빌드업 (v0.3 · 상시 고정) -->
+      <article class="eck" id="eckBox" aria-labelledby="eckTitle">
+        <div class="eck-h"><b id="eckTitle">에크먼 7대 감정 — 10초 빌드업</b><span>먼저 이것부터 · 왜 1:5 → 3:1 인가?</span></div>
+        <p class="eck-sub">에크먼 7대 감정 = 긍정 <b>기쁨(1)</b> · 부정 <b>슬픔·분노·공포·혐오·경멸(5)</b> · 양면 전환 스위치 <b>놀람(1)</b>. <b>놀람을 스위치로 빼면 1:5</b>, <b>긍정 쪽에 붙여 세면 2:5</b>.</p>
+        <div class="eck-chips" id="eckChips" aria-label="에크먼 7대 감정 칩">
+          <span class="ek joy">기쁨<small>긍정</small></span>
+          <span class="ek neg">슬픔<small>부정</small></span>
+          <span class="ek neg">분노<small>부정</small></span>
+          <span class="ek neg">공포<small>부정</small></span>
+          <span class="ek neg">혐오<small>부정</small></span>
+          <span class="ek neg">경멸<small>부정</small></span>
+          <button class="ek sur" type="button" id="ekSur" aria-label="놀람 — 누르면 놀람 스위치 제외(1:5)와 놀람 긍정 포함(2:5)이 바뀝니다">놀람<small>스위치</small></button>
+        </div>
+        <div class="eck-ratio" id="eckLook" data-eck="r15" role="group" aria-label="세는 방법 선택 — 1:5 또는 2:5">
+          <button class="eck-side j" type="button" id="eck1" aria-pressed="true"><b>놀람 스위치로 빼면</b><strong>1 : 5</strong></button>
+          <span class="eck-mid" aria-hidden="true">⇄</span>
+          <button class="eck-side n" type="button" id="eck2" aria-pressed="false"><b>놀람을 긍정 쪽에</b><strong>2 : 5</strong></button>
+        </div>
+        <p class="eck-say" id="eckSay" aria-live="polite">놀람을 스위치로 빼면 긍정 <b>1</b>(기쁨) : 부정 <b>5</b> = <b>1:5</b> — 놀람은 어느 쪽으로도 켜질 수 있는 스위치입니다.</p>
+        <ol class="eck-steps">
+          <li><i aria-hidden="true">1</i><div><b>에크먼 목록의 개수 비대칭</b><span>긍정 기쁨 1 · 부정 5 · 스위치 놀람 1 → 놀람을 빼면 1:5, 긍정 쪽에 붙이면 2:5</span></div></li>
+          <li><i aria-hidden="true">2</i><div><b>선천 관측 층 — 관찰 사실</b><span>생존해야 하니 경계·위험 감지(5)가 먼저, 더 크게, 더 자주 켜진다</span></div></li>
+          <li><i aria-hidden="true">3</i><div><b>후천 3:1 — 설계 목표 층</b><span>AI의 마음은 온기·공감(3)을 중심에, 평정·경계(1)를 균형추로 — 측정된 법칙이 아닙니다</span></div></li>
+        </ol>
+        <p class="eck-note"><b>정직한 병기</b> — 초기 6종 기본정서 목록은 경멸이 빠져 1:4 + 전환 스위치 1입니다. 어느 목록으로 세든 <b>1:5</b>와 <b>2:5</b>를 함께 적습니다. 3:1은 측정된 법칙이 아니라 지향하는 설계 목표입니다.</p>
+      </article>
+
+      <h2 class="sec-h">세 학문의 출발 질문</h2>
+      <p class="sec-sub">같은 ‘마음’을 다루지만 묻는 것이 다릅니다. 렌즈를 골라 한 학문의 눈으로 지도를 따라가 보세요.</p>
+
+      <div class="qcards">
+        <article class="qcard" data-tr="yusik">
+          <div class="qc-tag"><b>유식학 唯識學</b><span>불교 · 마음의 구조</span></div>
+          <p class="qc-q">“고통과 집착(말나식)은 어떻게 생기고, 어떻게 정화되는가?”</p>
+          <ul class="qc-meta">
+            <li><b>원전</b> 세친 《유식삼십송》 → 현장·규기 《성유식론》 — <span class="hz" lang="zh-Hant">故一切唯識</span></li>
+            <li><b>정설 8식</b> + 진제 계통 9식 확장(아마라식·무구식)은 구분</li>
+            <li><b>강점</b> 마음의 층위를 촘촘히 나누는 구조 지도 · <b>경계</b> 수행·해탈의 함의</li>
+          </ul>
+        </article>
+        <article class="qcard" data-tr="seongni">
+          <div class="qc-tag"><b>성리학 性理學</b><span>유학 · 본성과 도리</span></div>
+          <p class="qc-q">“본성(性)과 마음(心)·감정(情)은 어떻게 조화를 이루며 도리를 따르는가(率性)?”</p>
+          <ul class="qc-meta">
+            <li><b>원전</b> 《중용》 제1장 <span class="hz" lang="zh-Hant">天命之謂性 率性之謂道</span> · 주자 《중용장구서》</li>
+            <li><b>계보</b> <span class="hz" lang="zh-Hant">心統性情</span> · 퇴계·율곡의 사단칠정 논변</li>
+            <li><b>강점</b> 본성·감정·수양을 하나로 엮는 힘 · <b>경계</b> 형이상학적 전제</li>
+          </ul>
+        </article>
+        <article class="qcard" data-tr="simri">
+          <div class="qc-tag"><b>심리학</b><span>엔진룸 · 실험심리학(측정·검증)</span></div>
+          <p class="qc-q">“감각·기억·정서·자아 편향을 어떻게 조작적으로 정의하고, 재현 가능하게 측정·검증하는가?”</p>
+          <ul class="qc-meta">
+            <li><b>간판</b> 심리학 · <b>엔진룸</b> 실험심리학(측정·검증 방법론)</li>
+            <li><b>계보</b> 감각·지각, 작업기억, 정서 평가, 암묵학습, 메타인지</li>
+            <li><b>강점</b> 조작적 정의·측정·재현·반증</li>
+            <li><b>경계</b> 개념의 의미와 규범적 질문은 스스로 답하지 못한다</li>
+          </ul>
+        </article>
+      </div>
+
+      <h2 class="sec-h">5단 계보 지도</h2>
+      <p class="sec-sub">⑤ 중심·원칙에서 ① 감각·입력까지. 카드를 누르면 세 학문의 용어와 만남·선 긋기가 펼쳐집니다.</p>
+
+      <p class="bridge" id="bridgeNote"><b>연결 다리 — 후천 8정</b> · ② 七情·R(반응)에서 ⑤ F(성찰)·후천 3:1로 바로 건너뛰지 않습니다. <span class="eq">선천 7정 + 자기보정(성찰) 1 = 후천 8정</span> — 반응 7채널에 자기보정 1채널을 더한 8채널 위에서 평정 중심의 리듬(후천 3:1)이 이루어집니다.</p>
+
+      <div class="lensbar" role="group" aria-label="학문 렌즈 필터">
+        <button class="lchip" type="button" data-lens="all" aria-pressed="true">전체 보기</button>
+        <button class="lchip" type="button" data-lens="yusik" aria-pressed="false">유식학</button>
+        <button class="lchip" type="button" data-lens="seongni" aria-pressed="false">성리학</button>
+        <button class="lchip" type="button" data-lens="simri" aria-pressed="false">심리학</button>
+      </div>
+      <p class="lensnote" id="lensNote">세 학문을 5단으로 나란히 비교합니다. 카드를 눌러 각 층의 용어·만나는 지점·선 긋기를 펼쳐 보세요.</p>
+
+      <div class="layers">
+
+        <!-- ⑤ 중심·원칙 -->
+        <article class="layer" id="layer5">
+          <button class="lhead" type="button" id="lh5" aria-expanded="false" aria-controls="lb5">
+            <span class="lnum" aria-hidden="true">⑤</span>
+            <span class="lmain">
+              <span class="lttl">중심·원칙</span>
+              <span class="lsub" data-yusik="9식 阿摩羅識 · 아마라식(無垢識)" data-seongni="道心 · 本然之性 (率性)" data-simri="메타인지 · 가치 · 정서 균형 (3:1)"><span class="c-y">9식 아마라식</span> · <span class="c-s">道心·本然之性</span> · <span class="c-p">메타인지·가치</span></span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lbody" id="lb5" hidden>
+            <div class="trow" data-tr="yusik">
+              <span class="ttag">유식학</span>
+              <div><div class="tname">9식 아마라식(阿摩羅識 · 無垢識)</div>
+              <p class="tdesc">진제 계통과 중국 불교에서 확장된 제9식. 번뇌가 다한 청정한 자리로, 8식을 세우는 정설과는 구분되는 확장 개념이다. 현장 계통의 정설은 8식이며, 수행으로 8식이 대원경지로 전환하는 길(전식성지)을 말한다.</p></div>
+            </div>
+            <div class="trow" data-tr="seongni">
+              <span class="ttag">성리학</span>
+              <div><div class="tname">도심(道心) · 본연지성(本然之性)</div>
+              <p class="tdesc">《중용》 <span class="hz" lang="zh-Hant">天命之謂性 率性之謂道</span> — 하늘이 부여한 본성을 좇는 마음. 주자 《중용장구서》 <span class="hz" lang="zh-Hant">心之虛靈知覺 一而已矣</span> — 하나의 마음이 형기에서 발하면 인심(人心), 성명에서 발하면 도심(道心)이라 본다. 경(敬)으로 인심을 다스려 도심을 세운다.</p></div>
+            </div>
+            <div class="trow" data-tr="simri">
+              <span class="ttag">심리학</span>
+              <div><div class="tname">메타인지 · 가치 · 정서 균형</div>
+              <p class="tdesc">자신의 사고·정서를 한 단계 위에서 살피고 조절하는 과정. 이 지도에서는 ‘후천 3:1’(평정 중심의 설계 목표 층)로 표기하며, ②의 반응 7정에 자기보정(성찰) 1을 더한 ‘후천 8정’의 다리 위에 선다. 관찰 사실의 층인 ‘선천 1:5’와 섞지 않는다.</p></div>
+            </div>
+            <div class="blk meet"><b>만나는 지점</b><p>흔들릴 때 되돌아갈 최상위 기준 — 유식 9식의 청정한 자리, 성리 도심·본연지성, 심리학의 메타인지·가치 조절이 구조적으로 같은 자리에 놓인다.</p></div>
+            <div class="blk split"><b>갈라지는 지점 — 선 긋기</b><p>유식 9식은 수행에 의한 번뇌 정화, 성리 도심은 하늘에서 받은 성(性)의 도덕적 실현, 심리학의 메타인지는 측정·검증 가능한 인지 과정이다 — 근거와 규범의 출처가 다르다.</p></div>
+            <div class="blk track"><b>9식 3트랙 연결</b>
+              <ul class="trl">
+                <li><span class="tl t-gam">감(坎 ☵)</span><span>평정심 기준·복원력의 중심</span></li>
+                <li><span class="tl t-jin">진(震 ☳)</span><span>최상위 비상정지 — 마음 층을 무조건 우선</span></li>
+                <li><span class="tl t-hap">합체</span><span>최상위 원칙(동본·홍익·공영)</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ④ 기억·습관 -->
+        <article class="layer" id="layer4">
+          <button class="lhead" type="button" id="lh4" aria-expanded="false" aria-controls="lb4">
+            <span class="lnum" aria-hidden="true">④</span>
+            <span class="lmain">
+              <span class="lttl">기억·습관</span>
+              <span class="lsub" data-yusik="8식 阿賴耶識 · 종자·훈습" data-seongni="氣質之性 · 習(습성)" data-simri="장기기억 · 암묵학습 · 신념"><span class="c-y">8식 아뢰야식</span> · <span class="c-s">氣質之性</span> · <span class="c-p">장기기억·암묵학습</span></span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lbody" id="lb4" hidden>
+            <div class="trow" data-tr="yusik">
+              <span class="ttag">유식학</span>
+              <div><div class="tname">8식 아뢰야식(阿賴耶識 · 藏識)</div>
+              <p class="tdesc">경험이 종자(種子)로 저장되고, 현행(현재의 작용)이 다시 종자를 훈습(薰習)한다 — 현행훈종자, 종자생현행. 《유식삼십송》 <span class="hz" lang="zh-Hant">恒轉如瀑流</span> · <span class="hz" lang="zh-Hant">故一切唯識</span>. 초점은 <b>동적 종자 저장·훈습</b>.</p></div>
+            </div>
+            <div class="trow" data-tr="seongni">
+              <span class="ttag">성리학</span>
+              <div><div class="tname">기질지성(氣質之性) · 습(習)</div>
+              <p class="tdesc">기(氣)의 맑고 탁함에서 생기는 후천적 성향. 장재 《정몽》 <span class="hz" lang="zh-Hant">形而後有氣質之性</span>. 《논어》 <span class="hz" lang="zh-Hant">性相近也 習相遠也</span> — 본래의 성(本然之性)은 가깝지만 습(習)이 멀어진다. 초점은 <b>타고난 기질 편차 + 習</b>.</p></div>
+            </div>
+            <div class="trow" data-tr="simri">
+              <span class="ttag">심리학</span>
+              <div><div class="tname">장기기억 · 암묵학습 · 신념</div>
+              <p class="tdesc">반복 경험으로 굳는 절차 기억·스키마·암묵 태도. 짧게 붙드는 작업기억은 ② 인지·반응 층에 놓인다.</p></div>
+            </div>
+            <div class="blk meet"><b>만나는 지점</b><p>어제의 경험이 오늘의 성향으로 굳는다 — 종자·훈습, 기질지성, 장기기억·암묵학습이 같은 자리를 가리킨다. 다만 초점이 다르다 — <b>氣質之性</b>은 타고난 기질 편차 + 習, <b>阿賴耶識</b>은 동적 종자 저장·훈습.</p></div>
+            <div class="blk split"><b>갈라지는 지점 — 선 긋기</b><p>아뢰야식은 업과 윤회의 저장고라는 형이상학적 함의를 지니고, 기질지성은 도덕적 한계와 수양의 출발점이며, 심리학은 신경·행동 수준에서 측정하는 기억 체계다.</p></div>
+            <div class="blk track"><b>9식 3트랙 연결</b>
+              <ul class="trl">
+                <li><span class="tl t-gam">감(坎 ☵)</span><span>기억 M — 경험 축적·성향</span></li>
+                <li><span class="tl t-jin">진(震 ☳)</span><span>기억 경계 — 보존·삭제·신선도</span></li>
+                <li><span class="tl t-hap">합체</span><span>경험 되먹임(8→6)</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ③ 자아·방어 -->
+        <article class="layer" id="layer3">
+          <button class="lhead" type="button" id="lh3" aria-expanded="false" aria-controls="lb3">
+            <span class="lnum" aria-hidden="true">③</span>
+            <span class="lmain">
+              <span class="lttl">자아·방어</span>
+              <span class="lsub" data-yusik="7식 末那識 · 我癡·我見·我慢·我愛" data-seongni="人心 · 形氣之私 (위태로움)" data-simri="자아방어 · 항상성 · 과각성 루프"><span class="c-y">7식 말나식</span> · <span class="c-s">人心</span> · <span class="c-p">자아방어·과각성</span></span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lbody" id="lb3" hidden>
+            <div class="trow" data-tr="yusik">
+              <span class="ttag">유식학</span>
+              <div><div class="tname">7식 말나식(末那識)</div>
+              <p class="tdesc">아뢰야식을 ‘나’로 고집한다 — 항상 심찰하는 작용(恒審思量). 아치(我癡)·아견(我見)·아만(我慢)·아애(我愛)의 네 번뇌가 늘 따르며, 나를 지키려는 경계가 여기서 선다. 양면 — <b>자아 연속성</b>(“어제와 같은 나”를 잇는 힘)이라는 유익한 면과, 그것이 지나칠 때의 고집·고착을 함께 가진다.</p></div>
+            </div>
+            <div class="trow" data-tr="seongni">
+              <span class="ttag">성리학</span>
+              <div><div class="tname">인심(人心) — 형기에서 발하는 마음</div>
+              <p class="tdesc">《서경》 <span class="hz" lang="zh-Hant">人心惟危 道心惟微</span> — 형기(形氣)에서 발하는 마음은 위태로워 기울기 쉽다. 그래서 도심의 주재가 필요하다고 본다.</p></div>
+            </div>
+            <div class="trow" data-tr="simri">
+              <span class="ttag">심리학</span>
+              <div><div class="tname">자아방어 · 항상성 · 과각성 루프</div>
+              <p class="tdesc">자기고양·확증편향 같은 방어와, 위협을 감지한 뒤에도 반응이 식지 않는 과각성 고착. 그와 동시에 어제의 나를 오늘의 나로 잇는 <b>자아 연속성</b>(정체감·자전적 기억)의 자리이기도 하다 — 양면.</p></div>
+            </div>
+            <div class="blk meet"><b>만나는 지점</b><p>‘나’를 지키려는 경계와 과한 반응이 고착되는 자리 — 세 학문 모두 사고가 여기서 터진다고 말한다. 동시에 “어제와 같은 나”를 잇는 <b>자아 연속성</b>의 자리이기도 하다(양면: 연속성 ↔ 고착).</p></div>
+            <div class="blk split"><b>갈라지는 지점 — 선 긋기</b><p>유식은 번뇌의 근원으로 보고 수행으로 끊는 것(아공·법공)을 말하고, 성리는 도심의 주재로 조율하는 도덕적 경계로 보며, 심리학은 방어기제·보상 회로로 기술한다 — ‘끊는다’와 ‘조율한다’와 ‘설명한다’가 갈린다.</p></div>
+            <div class="blk track"><b>9식 3트랙 연결</b>
+              <ul class="trl">
+                <li><span class="tl t-gam">감(坎 ☵)</span><span>과반응 억제·자동 균형 복귀</span></li>
+                <li><span class="tl t-jin">진(震 ☳)</span><span>안전 인터록·고착 방지</span></li>
+                <li><span class="tl t-hap">합체</span><span>7식 항상성 게이트</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ② 인지·반응 -->
+        <article class="layer" id="layer2">
+          <button class="lhead" type="button" id="lh2" aria-expanded="false" aria-controls="lb2">
+            <span class="lnum" aria-hidden="true">②</span>
+            <span class="lmain">
+              <span class="lttl">인지·반응</span>
+              <span class="lsub" data-yusik="6식 意識 · 분별" data-seongni="知覺 · 七情(四端)" data-simri="작업기억 · 정서 평가 (Appraisal)"><span class="c-y">6식 의식</span> · <span class="c-s">知覺·七情</span> · <span class="c-p">작업기억·정서 평가</span></span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lbody" id="lb2" hidden>
+            <div class="trow" data-tr="yusik">
+              <span class="ttag">유식학</span>
+              <div><div class="tname">6식 의식(意識)</div>
+              <p class="tdesc">전오식이 받은 것을 종합해 분별하고 판단한다 — 심(審)하되 항상하지 않다(不恒). 선·악·무기의 업을 짓는 자리.</p></div>
+            </div>
+            <div class="trow" data-tr="seongni">
+              <span class="ttag">성리학</span>
+              <div><div class="tname">지각(知覺) · 칠정(七情) · 사단(四端)</div>
+              <p class="tdesc"><span class="hz" lang="zh-Hant">心之虛靈知覺</span>의 지각이 이치를 알고, 칠정(희·노·애·구·애·오·욕)으로 반응한다. 사단(측은·수오·사양·시비)은 도심에서 우러나는 반응이다. 주자 <span class="hz" lang="zh-Hant">心統性情</span> — 마음이 성(性)과 정(情)을 아우른다. 이 반응 7정에 자기보정(성찰) 1이 더해지면 <b>후천 8정</b>이 된다(선천 7정 + 자기보정 1 = 후천 8정).</p></div>
+            </div>
+            <div class="trow" data-tr="simri">
+              <span class="ttag">심리학</span>
+              <div><div class="tname">작업기억 · 정서 평가(Appraisal) · 즉각 반응</div>
+              <p class="tdesc">지금 들어온 정보를 잠시 붙들고 해석하는 작업기억, 상황을 ‘나에게 무엇인가’로 평가하는 정서 평가, 그리고 그 평가에서 나오는 즉각 반응.</p></div>
+            </div>
+            <div class="blk meet"><b>만나는 지점</b><p>들어온 자극을 읽어 해석하고 반응을 만드는 자리.</p></div>
+            <div class="blk split"><b>갈라지는 지점 — 선 긋기</b><p>유식 6식은 업을 짓는 분별, 성리 지각은 이치(理)를 아는 도덕적 능력, 심리학은 용량·처리 시간·편향 같은 측정 가능한 구성개념이다.</p></div>
+            <div class="blk track"><b>9식 3트랙 연결</b>
+              <ul class="trl">
+                <li><span class="tl t-gam">감(坎 ☵)</span><span>상황 해석·즉각 반응 R</span></li>
+                <li><span class="tl t-jin">진(震 ☳)</span><span>반응 한계·구동 명령</span></li>
+                <li><span class="tl t-hap">합체</span><span>6식 통합 판단</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ① 감각·입력 -->
+        <article class="layer" id="layer1">
+          <button class="lhead" type="button" id="lh1" aria-expanded="false" aria-controls="lb1">
+            <span class="lnum" aria-hidden="true">①</span>
+            <span class="lmain">
+              <span class="lttl">감각·입력</span>
+              <span class="lsub" data-yusik="前五識 · 眼耳鼻舌身" data-seongni="耳目之官 (형기·감관)" data-simri="감각 · 지각 (Sensory·Perception)"><span class="c-y">전오식</span> · <span class="c-s">耳目之官</span> · <span class="c-p">감각·지각</span></span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lbody" id="lb1" hidden>
+            <div class="trow" data-tr="yusik">
+              <span class="ttag">유식학</span>
+              <div><div class="tname">전오식(前五識) — 안·이·비·설·신</div>
+              <p class="tdesc">眼·耳·鼻·舌·身의 다섯 문. 근(根)·경(境)·식(識) 셋이 만나(삼사화합) 열리는 첫 접촉으로, 바깥 경계가 식의 작용으로 들어오는 자리.</p></div>
+            </div>
+            <div class="trow" data-tr="seongni">
+              <span class="ttag">성리학</span>
+              <div><div class="tname">이목지관(耳目之官)</div>
+              <p class="tdesc">《맹자》 <span class="hz" lang="zh-Hant">耳目之官不思而蔽於物 心之官則思</span> — 귀와 눈은 생각하지 않아 사물에 가려지기 쉬우므로, 마음의 주재가 필요하다.</p></div>
+            </div>
+            <div class="trow" data-tr="simri">
+              <span class="ttag">심리학</span>
+              <div><div class="tname">감각 · 지각(Sensory · Perception)</div>
+              <p class="tdesc">물리 자극이 감각 수용기에 닿아 신경 신호로 바뀌고, 주의·기대가 그것을 지각으로 빚는다.</p></div>
+            </div>
+            <div class="blk meet"><b>만나는 지점</b><p>바깥의 것이 처음 들어오는 문 — 다섯 감각.</p></div>
+            <div class="blk split"><b>갈라지는 지점 — 선 긋기</b><p>유식 전오식은 식(識)의 작용이며 업의 문, 성리 이목지관은 마음의 주재 아래 놓인 감관, 심리학은 자극 강도·역치·지각 편향을 측정한다.</p></div>
+            <div class="blk track"><b>9식 3트랙 연결</b>
+              <ul class="trl">
+                <li><span class="tl t-gam">감(坎 ☵)</span><span>입력 채널 매핑</span></li>
+                <li><span class="tl t-jin">진(震 ☳)</span><span>센서 구동·신선도 확인·이상 감지</span></li>
+                <li><span class="tl t-hap">합체</span><span>1~5식 감지 → 6식 인지</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ══════════════ 탭 2 · 순환·연결 ══════════════ -->
+    <section class="panel" id="tab-loop" role="tabpanel" aria-labelledby="tb-loop" hidden>
+      <h2 class="sec-h">두 순환 고리</h2>
+      <p class="sec-sub">아래에서 위로 오르는 흐름과, 기억·습관이 다시 인지로 돌아오는 되먹임. 토글을 눌러 두 길을 하나씩 켜고 꺼 보세요.</p>
+
+      <button class="swrow" type="button" id="swUp" role="switch" aria-checked="true">
+        <span class="sw-t"><b>상향·하향 흐름</b><span>감각 → 인지 → 자아/방어 → 기억 → 원칙, 그리고 원칙이 다시 아래를 제약한다</span></span>
+        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+      <button class="swrow" type="button" id="swFb" role="switch" aria-checked="true">
+        <span class="sw-t"><b>훈습·습성 되먹임</b><span>④ ⇄ ③(7식 경유) → ② · 유식 훈습 8⇄7→6 · 성리 기질지성의 습성 · 심리 암묵학습·신념</span></span>
+        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+
+      <div class="dgmcard">
+        <svg class="dgm" id="dgm" viewBox="0 0 340 506" role="img" aria-labelledby="dgmT dgmD">
+          <title id="dgmT">5단 계보 두 순환 고리 다이어그램</title>
+          <desc id="dgmD">아래에서 위로 ① 감각·입력, ② 인지·반응, ③ 자아·방어, ④ 기억·습관, ⑤ 중심·원칙 다섯 층이 놓인다. 왼쪽 세 가닥 화살표(금·청자·하늘)는 세 학문이 5단을 나란히 오르는 상향 흐름, 그 오른쪽 점선 화살표는 ⑤ 원칙이 ② 인지까지 내려와 제약하는 하향 흐름이다. 오른쪽 점선 호는 ④ 기억·습관에서 ③ 자아·방어(7식)를 경유해 ② 인지·반응으로 되돌아오는 훈습·습성 되먹임 고리(④ ⇄ ③ → ②)다.</desc>
+
+          <!-- 왼쪽: 상향 3가닥 (금=유식, 청자=성리, 하늘=심리) -->
+          <g class="up on" id="gUp">
+            <!-- ① → ② -->
+            <line class="u-y" x1="18" y1="388" x2="18" y2="370"/><polygon class="h-y" points="18,361 14.8,370 21.2,370"/>
+            <line class="u-s" x1="24" y1="388" x2="24" y2="370"/><polygon class="h-s" points="24,361 20.8,370 27.2,370"/>
+            <line class="u-p" x1="30" y1="388" x2="30" y2="370"/><polygon class="h-p" points="30,361 26.8,370 33.2,370"/>
+            <!-- ② → ③ -->
+            <line class="u-y" x1="18" y1="298" x2="18" y2="280"/><polygon class="h-y" points="18,271 14.8,280 21.2,280"/>
+            <line class="u-s" x1="24" y1="298" x2="24" y2="280"/><polygon class="h-s" points="24,271 20.8,280 27.2,280"/>
+            <line class="u-p" x1="30" y1="298" x2="30" y2="280"/><polygon class="h-p" points="30,271 26.8,280 33.2,280"/>
+            <!-- ③ → ④ -->
+            <line class="u-y" x1="18" y1="208" x2="18" y2="190"/><polygon class="h-y" points="18,181 14.8,190 21.2,190"/>
+            <line class="u-s" x1="24" y1="208" x2="24" y2="190"/><polygon class="h-s" points="24,181 20.8,190 27.2,190"/>
+            <line class="u-p" x1="30" y1="208" x2="30" y2="190"/><polygon class="h-p" points="30,181 26.8,190 33.2,190"/>
+            <!-- ④ → ⑤ -->
+            <line class="u-y" x1="18" y1="118" x2="18" y2="100"/><polygon class="h-y" points="18,91 14.8,100 21.2,100"/>
+            <line class="u-s" x1="24" y1="118" x2="24" y2="100"/><polygon class="h-s" points="24,91 20.8,100 27.2,100"/>
+            <line class="u-p" x1="30" y1="118" x2="30" y2="100"/><polygon class="h-p" points="30,91 26.8,100 33.2,100"/>
+          </g>
+
+          <!-- 가운데: 하향 제약 (⑤ → ②) -->
+          <g class="down on" id="gDown">
+            <path class="dline" d="M48,66 L48,290"/>
+            <polygon class="dhead" points="48,298 43.5,289 52.5,289"/>
+          </g>
+
+          <!-- 오른쪽: 훈습·습성 되먹임 (④ ⇄ ③ 7식 경유 → ②) -->
+          <g class="fb on" id="gFb">
+            <!-- ④ ⇄ ③ (양방향) -->
+            <path class="farc" id="fb43" d="M284,149 C318,149 318,239 284,239"/>
+            <polygon class="fhead" points="284,149 294,144 294,154"/>
+            <polygon class="fhead" points="284,239 294,234 294,244"/>
+            <!-- ③ → ② -->
+            <path class="farc" id="fb32" d="M284,239 C318,239 318,329 284,329"/>
+            <polygon class="fhead" points="284,329 294,324 294,334"/>
+            <!-- ③ 경유 표시 -->
+            <circle class="fdot" cx="284" cy="239" r="3"/>
+            <text class="flab" x="331" y="239" text-anchor="middle" transform="rotate(-90 331 239)">7식(③) 경유</text>
+          </g>
+
+          <!-- 다섯 층 노드 -->
+          <g class="nd l5">
+            <rect class="box" x="64" y="30" width="220" height="58" rx="15"/>
+            <circle class="nc" cx="90" cy="59" r="14.5"/>
+            <text class="nnum" x="90" y="64.5">⑤</text>
+            <text class="nttl" x="114" y="55">중심·원칙</text>
+            <text class="nsub" x="114" y="74">9식 · 道心 · 메타인지</text>
+            <circle class="dt dy" cx="258" cy="50" r="3.1"/><circle class="dt ds" cx="266" cy="50" r="3.1"/><circle class="dt dp" cx="274" cy="50" r="3.1"/>
+          </g>
+          <g class="nd l4">
+            <rect class="box" x="64" y="120" width="220" height="58" rx="15"/>
+            <circle class="nc" cx="90" cy="149" r="14.5"/>
+            <text class="nnum" x="90" y="154.5">④</text>
+            <text class="nttl" x="114" y="145">기억·습관</text>
+            <text class="nsub" x="114" y="164">8식 · 氣質之性 · 장기기억</text>
+            <circle class="dt dy" cx="258" cy="140" r="3.1"/><circle class="dt ds" cx="266" cy="140" r="3.1"/><circle class="dt dp" cx="274" cy="140" r="3.1"/>
+          </g>
+          <g class="nd l3">
+            <rect class="box" x="64" y="210" width="220" height="58" rx="15"/>
+            <circle class="nc" cx="90" cy="239" r="14.5"/>
+            <text class="nnum" x="90" y="244.5">③</text>
+            <text class="nttl" x="114" y="235">자아·방어</text>
+            <text class="nsub" x="114" y="254">7식 · 人心 · 자아방어</text>
+            <circle class="dt dy" cx="258" cy="230" r="3.1"/><circle class="dt ds" cx="266" cy="230" r="3.1"/><circle class="dt dp" cx="274" cy="230" r="3.1"/>
+          </g>
+          <g class="nd l2">
+            <rect class="box" x="64" y="300" width="220" height="58" rx="15"/>
+            <circle class="nc" cx="90" cy="329" r="14.5"/>
+            <text class="nnum" x="90" y="334.5">②</text>
+            <text class="nttl" x="114" y="325">인지·반응</text>
+            <text class="nsub" x="114" y="344">6식 · 知覺 · 정서평가</text>
+            <circle class="dt dy" cx="258" cy="320" r="3.1"/><circle class="dt ds" cx="266" cy="320" r="3.1"/><circle class="dt dp" cx="274" cy="320" r="3.1"/>
+          </g>
+          <g class="nd l1">
+            <rect class="box" x="64" y="390" width="220" height="58" rx="15"/>
+            <circle class="nc" cx="90" cy="419" r="14.5"/>
+            <text class="nnum" x="90" y="424.5">①</text>
+            <text class="nttl" x="114" y="415">감각·입력</text>
+            <text class="nsub" x="114" y="434">전오식 · 耳目之官 · 감각</text>
+            <circle class="dt dy" cx="258" cy="410" r="3.1"/><circle class="dt ds" cx="266" cy="410" r="3.1"/><circle class="dt dp" cx="274" cy="410" r="3.1"/>
+          </g>
+        </svg>
+
+        <ul class="dlegend">
+          <li id="lgUp"><span class="lg-sw lg-up" aria-hidden="true"><i></i><i></i><i></i></span><span><b>상향·하향 흐름</b> — 왼쪽 세 가닥(금·청자·하늘)은 세 학문이 5단을 나란히 오르는 길, 가운데 점선은 ⑤ 원칙이 ② 인지까지 내려와 ‘무엇으로 읽을지’를, ④ 기억의 ‘무엇을 남길지’를 다시 이끄는 길입니다.</span></li>
+          <li id="lgFb"><span class="lg-sw lg-fb" aria-hidden="true"></span><span><b>훈습·습성 되먹임</b> — 오른쪽 점선은 ④ 기억·습관에서 <b>③ 자아·방어(7식)를 경유</b>해 ② 인지·반응으로 되돌아오는 길입니다(④ ⇄ ③ → ② = 유식 훈습 8⇄7→6 · 성리 氣質之性 · 심리 암묵학습·신념).</span></li>
+        </ul>
+      </div>
+
+      <div class="ratios">
+        <div class="ratio r1"><b>선천 1:5</b><span>관찰 사실의 층 — 사람 감정 관찰에서 나온 비대칭</span><em class="rtag">에크먼 7대 감정 — 놀람 제외 1:5 / 긍정 포함 2:5</em></div>
+        <div class="ratio r2"><b>후천 3:1</b><span>설계 목표의 층 — 지향해 설계하는 평정 중심 리듬</span></div>
+      </div>
+      <p class="note">두 층은 섞지 않습니다 — 1:5는 관찰에서 나온 사실의 층, 3:1은 지향해 설계하는 목표의 층입니다. (참고) 1:1 대칭 균형은 두 층 사이를 견주는 기준점입니다. 왜 1:5인지는 ‘계보 지도’ 탭 맨 위 <b>에크먼 7대 감정 10초 빌드업</b> 박스에서 볼 수 있습니다.</p>
+      <p class="note"><b>에크먼 7대 감정 기준</b> — 긍정 기쁨(1) · 부정 슬픔·분노·공포·혐오·경멸(5) · 양면 전환 스위치 놀람(1). 놀람을 스위치로 빼면 <b>1:5</b>, 긍정 쪽에 붙여 세면 <b>2:5</b>. 기본 6종(초기 목록) / 경멸 포함 7종 기준(놀람 = 전환 스위치 1개 병기) — 초기 6종은 경멸 제외(1:4 + 스위치 1).</p>
+      <p class="bridge" id="loopBridge"><b>연결 다리 — 후천 8정</b> · ② 七情·R(반응)에서 ⑤ F(성찰)·후천 3:1로 바로 건너뛰지 않습니다. <span class="eq">선천 7정 + 자기보정(성찰) 1 = 후천 8정</span> — 반응 7채널에 자기보정 1채널을 더한 8채널 위에서 평정 중심의 리듬이 이루어집니다.</p>
+
+      <!-- 선천 관측 출발점 · 2001/2002 익명화 실증 노트 (v0.3) -->
+      <div class="emp" id="empCard">
+        <button class="emp-head" type="button" id="empHead" aria-expanded="false" aria-controls="empBody">
+          <span class="em-t"><b>선천 관측 출발점 — 2001/2002 익명화 실증 노트</b><span>국내 대학 교양 수강생 n=396(남 200·여 196) · 12요인 80문항 · &lt;표11&gt; 원본 인쇄 수치</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="emp-body" id="empBody" hidden>
+          <p><b>2001/2002년 국내 석사학위논문(익명화)</b> — 예비조사 약 710명(108문항) → 본조사 국내 대학 교양 수강 대학생 <b>n=396</b>(남 200 · 여 196), 5점 척도, <b>12요인 80문항</b> 채택 → 확인적 요인분석(Lisrel 8.51). 저자 실명·기관명·논문 말미의 헌정·인사말은 싣지 않습니다.</p>
+          <p class="emp-eq"><b>道</b> = 주관적 善 − 주관적 不善 · <b>德</b> = 객관적 善 − 객관적 不善 · <b>道德</b> = 道 + 德 = <b>至善</b></p>
+          <table class="emp-tbl">
+            <caption>&lt;표11&gt; 성별로 본 善·不善 &amp; 道·德 — 원본 인쇄 수치 그대로</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">남 (200)</th><th scope="col">여 (196)</th><th scope="col">유의</th></tr></thead>
+            <tbody>
+              <tr><td>주관적 善</td><td class="num">49.36±9.84</td><td class="num">47.77±10.36</td><td class="sig sy">p&lt;.05</td></tr>
+              <tr><td>주관적 不善</td><td class="num">40.01±11.13</td><td class="num">38.99±10.36</td><td class="sig">ns</td></tr>
+              <tr><td>객관적 善</td><td class="num">77.71±15.70</td><td class="num">74.69±16.40</td><td class="sig sy">p&lt;.05</td></tr>
+              <tr><td>객관적 不善</td><td class="num">50.38±15.86</td><td class="num">43.77±14.71</td><td class="sig sy">p&lt;.0001</td></tr>
+              <tr><td>道</td><td class="num">9.35</td><td class="num">8.77</td><td class="sig">ns</td></tr>
+              <tr><td>德</td><td class="num">23.31</td><td class="num">27.74</td><td class="sig">ns</td></tr>
+              <tr><td>道德</td><td class="num">33.16</td><td class="num">36.52</td><td class="sig">ns</td></tr>
+            </tbody>
+          </table>
+          <p class="emp-f"><b>F(1,395)</b> — 주관적 善 5.30 · 객관적 善 5.55 · 객관적 不善 15.78</p>
+          <p><b>정직한 각주</b> — 원본 인쇄표 그대로 옮겼고 임의로 고치지 않았습니다. 하위 평균 단순 차와 인쇄 수치가 다른 칸(德 남 27.33 vs 23.31 · 여 30.92 vs 27.74, 남 道德 32.66 vs 33.16), 문항 수 합계 표기(25 vs 24), F(1,395) 자유도 표기는 원본 인쇄본 그대로입니다. 국문 초록의 요약 문구와 본문 &lt;표11&gt; 결과(道·德·道德 모두 ns)가 다르다는 점도 그대로 적습니다.</p>
+          <p class="emp-b"><b>경계</b> — 이 연구는 선천 인간의 정서·도덕 관측 출발점일 뿐, <b>후천 3:1 설계 목표의 실증 증거가 아닙니다.</b></p>
+        </div>
+      </div>
+
+      <h2 class="sec-h" style="margin-top:18px">검증 로드맵 — 이론에서 실기기까지</h2>
+      <p class="sec-sub">지금 어디까지 왔고, 무엇이 아직 남았는지 숨김 없이 적습니다.</p>
+      <ol class="road">
+        <li>
+          <span class="rd-n" aria-hidden="true">1</span>
+          <div><div class="rd-t"><b>이론 계보</b><span class="rd-b b-theory">[이론 계보 초안]</span></div>
+          <p class="rd-d">세 학문의 원전을 대조해 5단 구조적 대응과 만남·선 긋기를 정리한 단계. 지금 이 화면이 여기에 해당합니다.</p></div>
+        </li>
+        <li>
+          <span class="rd-n" aria-hidden="true">2</span>
+          <div><div class="rd-t"><b>개념 모의</b><span class="rd-b b-sw">[SW 모의 검증 연계]</span></div>
+          <p class="rd-d">9식 구조에서 영감을 얻은 3트랙(감·진·합체)을 소프트웨어로 모의 검증한 단계. 실제 측정·임상 결과가 아닙니다.</p></div>
+        </li>
+        <li>
+          <span class="rd-n" aria-hidden="true">3</span>
+          <div><div class="rd-t"><b>실기기·임상 검증</b><span class="rd-b b-none">[실기기·임상 미실시]</span></div>
+          <p class="rd-d">센서·하드웨어 연동, 임상·종단 연구는 아직 하지 않았습니다. 다음 단계로 남아 있습니다.</p></div>
+        </li>
+      </ol>
+
+      <h2 class="sec-h" style="margin-top:18px">감(坎 ☵) · 진(震 ☳) · 합체 연결</h2>
+      <p class="sec-sub">9식 지도를 세 갈래 결로 나누어 보면 각 층이 어느 트랙에 붙는지 또렷해집니다.</p>
+      <div class="tracks">
+        <article class="trkcard k-gam">
+          <h3>감(坎 ☵) <small>물의 결</small></h3>
+          <p class="trk-k">흐름 · 복원력 · 균형</p>
+          <p class="tx">마음·감정 리듬 축 — 상황 해석과 즉각 반응(6식), 과반응 억제와 균형 복귀(7식), 경험 축적(8식), 평정심 기준(9식).</p>
+        </article>
+        <article class="trkcard k-jin">
+          <h3>진(震 ☳) <small>우레의 결</small></h3>
+          <p class="trk-k">안전 인터록 · 기억 경계 · 신선도</p>
+          <p class="tx">제어·안전 축 — 다섯 감각 입력의 신선도 확인(1~5식), 반응 한계(6식), 안전 인터록과 고착 방지(7식), 기억 보존·삭제 집행(8식), 최상위 비상정지(9식).</p>
+        </article>
+        <article class="trkcard k-hap">
+          <h3>합체(감 × 진)</h3>
+          <p class="trk-k">하나의 9식 지도</p>
+          <p class="tx">두 결을 겹쳐 입력 → 인지 → 자아/안전 → 기억 → 원칙 → 행동의 한 흐름으로 잇습니다. 우선순위는 안전 인터록 &gt; 원칙 &gt; 기억 — 7식(안전)과 9식(원칙)이 상충하면 안전이 먼저, 8식(기억)과 9식(원칙)이 상충하면 원칙이 먼저입니다. 하드웨어 비상정지는 마음 층을 무조건 우선합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════════ 탭 3 · 검증 질문 ══════════════ -->
+    <section class="panel" id="tab-ask" role="tabpanel" aria-labelledby="tb-ask" hidden>
+      <h2 class="sec-h">열린 질문 5가지</h2>
+      <p class="sec-sub">심리학의 엔진룸인 실험심리학(측정·검증 방법론)의 눈으로 앞으로 재고 검증해야 할 다섯 질문. 검증에 착수한 항목은 체크하고, 아이디어를 메모해 두세요.</p>
+
+      <div class="prog">
+        <div class="prog-row"><b>검증 착수</b><span id="progLab">0 / 5</span></div>
+        <div class="prog-track" role="progressbar" aria-label="검증 착수 진행률" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progBar"><span class="prog-fill" id="progFill"></span></div>
+      </div>
+
+      <ul class="qlist">
+        <li class="q" id="q1">
+          <label class="q-check" for="q1done">
+            <input type="checkbox" id="q1done" data-q="1">
+            <span class="q-num" aria-hidden="true">Q1</span>
+            <span class="q-title">조작적 정의 — 다섯 단의 관찰 가능한 지표는 각각 무엇인가?</span>
+          </label>
+          <p class="q-desc">다섯 단의 ‘관찰 가능한 지표’를 층마다 먼저 선언하고, 유식의 ‘훈습’, 성리의 ‘기질지성’, 심리학의 ‘암묵학습’을 자극·반응·시간의 변인으로 각각 옮겨 적어 대조한다. ② 인지·반응(R)을 반응 시간·정서 평정·생리 신호 중 무엇으로 정의하느냐에 따라 가설이 달라진다. 층별 지표는 자기보고·행동·생리 지표의 수렴 타당도로 확인한다.</p>
+          <label class="q-mlab" for="q1memo">개인 메모</label>
+          <textarea id="q1memo" data-q="1" rows="2" placeholder="떠오른 검증 아이디어·측정 지표를 적어 두세요"></textarea>
+          <div class="q-foot"><span class="q-saved" id="q1saved">저장됨</span></div>
+        </li>
+        <li class="q" id="q2">
+          <label class="q-check" for="q2done">
+            <input type="checkbox" id="q2done" data-q="2">
+            <span class="q-num" aria-hidden="true">Q2</span>
+            <span class="q-title">선천 1:5의 재현 &amp; 측정 지표 — 이 비대칭은 어떤 표본과 지표에서 재현되는가?</span>
+          </label>
+          <p class="q-desc">선천 1:5는 실제 표본에서 정서 빈도·강도·재인 민감도·생리 반응을 함께 측정할 때 재현되는지 본다. 에크먼 7대 감정 기준으로 놀람을 스위치로 빼면 1:5, 긍정 쪽에 붙여 세면 2:5다. 에크먼 기본정서 목록 자체가 문화·언어 보편성을 두고 논쟁 중이므로 — 기본 6종(초기 목록) / 경멸 포함 7종 기준(놀람 = 전환 스위치 1개 병기) — 어느 기준으로 센 비율인지 함께 보고하고, 문화 간 측정 동일성(invariance)을 확인한다. 지표마다 신뢰도와 수렴 타당도(자기보고·행동 과제·생리 지표)를 먼저 보고한다. ‘순환·연결’ 탭의 2001/2002 익명화 실증 노트는 선천 관측 출발점으로만 참고하고, 재현 표본은 새로 모은다.</p>
+          <label class="q-mlab" for="q2memo">개인 메모</label>
+          <textarea id="q2memo" data-q="2" rows="2" placeholder="측정 지표·과제 아이디어를 적어 두세요"></textarea>
+          <div class="q-foot"><span class="q-saved" id="q2saved">저장됨</span></div>
+        </li>
+        <li class="q" id="q3">
+          <label class="q-check" for="q3done">
+            <input type="checkbox" id="q3done" data-q="3">
+            <span class="q-num" aria-hidden="true">Q3</span>
+            <span class="q-title">후천 3:1 대조군 설계 — 3:1은 정말 이롭고, 한 층만 다른 두 조건을 어떻게 견줄 것인가?</span>
+          </label>
+          <p class="q-desc">후천 3:1은 설계 목표이지 검증된 법칙이 아니다 — 착각하면 확인 편향이 된다. 성찰 유무처럼 한 층만 바꾼 처치군과 대조군을 두고, 무작위 배정·눈가림·사전등록으로 교란을 줄인다. 무처치·1:1 대칭·주의 위약 대조군과 효과크기를 함께 보고, 선천 1:5(관찰 사실 층)와 후천 3:1(설계 목표 층)은 분리한 채 설계한다.</p>
+          <label class="q-mlab" for="q3memo">개인 메모</label>
+          <textarea id="q3memo" data-q="3" rows="2" placeholder="대조군·처치 조건을 적어 두세요"></textarea>
+          <div class="q-foot"><span class="q-saved" id="q3saved">저장됨</span></div>
+        </li>
+        <li class="q" id="q4">
+          <label class="q-check" for="q4done">
+            <input type="checkbox" id="q4done" data-q="4">
+            <span class="q-num" aria-hidden="true">Q4</span>
+            <span class="q-title">자기보고 밖 지표(③·④) — 자아방어와 암묵적 습관은 어떻게 드러나는가?</span>
+          </label>
+          <p class="q-desc">7식·8식에 해당하는 ③ 자아방어와 ④ 암묵적 습관은 대부분 자동적이어서 자기보고에서 빠진다. 암묵 연합 검사(IAT)·오류 후 지연(post-error slowing)·고착 과제(예: 위스콘신 카드 분류)로 조작화하고, 자기보고와의 괴리 자체를 측정한다. ③의 자아 연속성(어제의 나를 잇는 힘)은 자기보고로도 잡히지만, 그 양면(연속성 ↔ 고착)은 행동 과제와 함께 봐야 한다.</p>
+          <label class="q-mlab" for="q4memo">개인 메모</label>
+          <textarea id="q4memo" data-q="4" rows="2" placeholder="추적 기간·측정 주기 아이디어를 적어 두세요"></textarea>
+          <div class="q-foot"><span class="q-saved" id="q4saved">저장됨</span></div>
+        </li>
+        <li class="q" id="q5">
+          <label class="q-check" for="q5done">
+            <input type="checkbox" id="q5done" data-q="5">
+            <span class="q-num" aria-hidden="true">Q5</span>
+            <span class="q-title">훈습 고리 종단 변화 &amp; 학제간 선 긋기 — 며칠~몇 주의 변화를 어떻게 추적하고, 경계를 어디에 그을 것인가?</span>
+          </label>
+          <p class="q-desc">훈습 고리 8⇄7→6(④ ⇄ ③ → ②)은 하루 이틀 실험으로 보이지 않는다. 경험표집법(ESM)·일기법으로 며칠~몇 주 반복 측정해 개인 내 변화의 방향·유지·소멸을 보고, 사례 수가 적은 자가 실험은 ‘예비 관찰’로만 표기한다(실기기·임상 데이터는 아직 없다). 또 개념 대응은 영감과 가설의 출처일 뿐 동일시가 아니다 — 유식의 8식/9식, 성리학의 퇴계/율곡, 심리학의 기본정서/구성정서처럼 각 학문 안에도 갈래가 있으므로 어느 한쪽을 정설로 세우지 않고, 검증되지 않은 동일시(‘9식 = 신경망 층’ 같은)는 주장하지 않는다.</p>
+          <label class="q-mlab" for="q5memo">개인 메모</label>
+          <textarea id="q5memo" data-q="5" rows="2" placeholder="비교해도 되는 것·멈춰야 할 선을 적어 두세요"></textarea>
+          <div class="q-foot"><span class="q-saved" id="q5saved">저장됨</span></div>
+        </li>
+      </ul>
+
+      <div class="limits">
+        <h3>정직한 한계</h3>
+        <ul>
+          <li><b>[이론 계보 초안]</b> 세 학문을 ‘같다’고 동일시하지 않는다. 이 지도는 구조적 대응 지도이며, 각 학문의 고유한 질문과 경계를 지운 것이 아니다.</li>
+          <li><b>[SW 모의 검증 연계]</b> 9식 구조에서 영감을 얻은 3트랙(감·진·합체)의 개념 수준 소프트웨어 모의 검증과 이어진다 — 실측·임상 결과가 아니다.</li>
+          <li><b>[실기기·임상 미실시]</b> 센서·하드웨어 연동, 임상·종단 연구는 아직 하지 않았다.</li>
+          <li>전통 유식학의 정설은 8식이며, 9식(아마라식·무구식)은 진제 계통과 중국 불교에서 확장된 개념이다.</li>
+          <li>세 학문 모두 안에도 갈래가 있다 — 유식의 8식설/9식설, 성리학의 퇴계/율곡, 심리학의 기본정서/구성정서. 그래서 어느 한쪽을 정설로 세우지 않는다.</li>
+          <li>원전 인용은 대표 구절만 옮겼으며, 판본·역주·쪽수의 정밀 대조는 후속 검토가 필요하다.</li>
+          <li>에크먼 기본정서는 기본 6종(초기 목록) / 경멸 포함 7종 기준(놀람 = 전환 스위치 1개 병기)으로 적었다. 7대 감정은 긍정 기쁨(1) · 부정 슬픔·분노·공포·혐오·경멸(5) · 양면 전환 스위치 놀람(1) — 놀람 스위치 제외 1:5 / 긍정 포함 2:5.</li>
+          <li><b>익명화 실증 노트</b> — 2001/2002년 석사학위논문(익명화)의 수치는 선천 인간의 정서·도덕 관측 출발점이며, 후천 3:1 설계 목표의 실증 증거가 아니다. 원본 인쇄표의 수치·각주(단순 차 불일치·문항 수 표기·초록과 본문 표의 차이)를 그대로 옮겼다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <b>동본 · 홍익 · 공영</b>
+      <span>체크·메모는 이 미니앱의 저장 공간(localStorage)에만 보관되며 외부로 전송되지 않습니다.<br>유식학 · 성리학 · 심리학 통합계보 v0.3 — 마음의 철학과 측정의 계보 · 이론 계보 초안</span>
+    </footer>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="화면 전환">
+    <div class="tabbar-in">
+      <button class="tab" type="button" id="tb-map" role="tab" data-tab="map" aria-selected="true" aria-controls="tab-map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+        <span>계보 지도</span>
+      </button>
+      <button class="tab" type="button" id="tb-loop" role="tab" data-tab="loop" aria-selected="false" aria-controls="tab-loop" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18 3v4h-4"/><path d="M6 21v-4h4"/></svg>
+        <span>순환·연결</span>
+      </button>
+      <button class="tab" type="button" id="tb-ask" role="tab" data-tab="ask" aria-selected="false" aria-controls="tab-ask" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5"/><path d="m3 12 1.5 1.5L7 11"/><path d="m3 18 1.5 1.5L7 17"/></svg>
+        <span>검증 질문</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var app = document.getElementById('app');
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  function ssGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+  function ssSet(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
+
+  /* ── 탭 전환 ── */
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  function showTab(key, persist){
+    tabs.forEach(function(t){
+      var k = t.getAttribute('data-tab');
+      var on = (k === key);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById('tab-' + k);
+      if (p) p.hidden = !on;
+    });
+    if (persist) ssSet('tri.tab', key);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ showTab(t.getAttribute('data-tab'), true); });
+    t.addEventListener('keydown', function(e){
+      var i = tabs.indexOf(t), n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') n = tabs[0];
+      else if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n){ e.preventDefault(); showTab(n.getAttribute('data-tab'), true); n.focus(); }
+    });
+  });
+  var savedTab = ssGet('tri.tab');
+  showTab(savedTab && document.getElementById('tab-' + savedTab) ? savedTab : 'map');
+
+  /* ── 학문 렌즈 필터 ── */
+  var chips = [].slice.call(document.querySelectorAll('.lchip'));
+  var subs = [].slice.call(document.querySelectorAll('.lsub'));
+  subs.forEach(function(s){ s.dataset.allHtml = s.innerHTML; });
+  var LENS_NOTE = {
+    all: '세 학문을 5단으로 나란히 비교합니다. 카드를 눌러 각 층의 용어·만나는 지점·선 긋기를 펼쳐 보세요.',
+    yusik: '유식학 렌즈 — 고통과 집착(말나식)은 어떻게 생기고 정화되는가? 정설 8식과 9식 확장(아마라식)을 구분합니다.',
+    seongni: '성리학 렌즈 — 본성(性)과 마음(心)·감정(情)은 어떻게 조화를 이루며 도리를 따르는가(率性)?',
+    simri: '심리학 렌즈 — 간판은 심리학, 엔진룸은 실험심리학(측정·검증 방법론). 감각·기억·정서·자아 편향을 어떻게 조작적으로 정의하고 검증하는가?'
+  };
+  function setLens(key, persist){
+    if (!LENS_NOTE[key]) key = 'all';
+    app.setAttribute('data-lens', key);
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', c.getAttribute('data-lens') === key ? 'true' : 'false');
+    });
+    subs.forEach(function(s){
+      if (key === 'all') s.innerHTML = s.dataset.allHtml;
+      else s.textContent = s.getAttribute('data-' + key) || '';
+    });
+    var ln = document.getElementById('lensNote');
+    if (ln) ln.textContent = LENS_NOTE[key];
+    if (persist) ssSet('tri.lens', key);
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){ setLens(c.getAttribute('data-lens'), true); }); });
+  var savedLens = ssGet('tri.lens');
+  setLens(savedLens && LENS_NOTE[savedLens] ? savedLens : 'all');
+
+  /* ── 5단 계층 카드 펼침 ── */
+  [].slice.call(document.querySelectorAll('.lhead')).forEach(function(h){
+    h.addEventListener('click', function(){
+      var ex = h.getAttribute('aria-expanded') === 'true';
+      var body = document.getElementById(h.getAttribute('aria-controls'));
+      h.setAttribute('aria-expanded', ex ? 'false' : 'true');
+      if (body) body.hidden = ex;
+      var layer = h.closest('.layer');
+      if (layer) layer.classList.toggle('open', !ex);
+    });
+  });
+
+  /* ── 에크먼 7대 감정 빌드업 토글 (v0.3 · sessionStorage: tri.eck) ── */
+  var ECK_SAY = {
+    r15: '놀람을 스위치로 빼면 긍정 <b>1</b>(기쁨) : 부정 <b>5</b> = <b>1:5</b> — 놀람은 어느 쪽으로도 켜질 수 있는 스위치입니다.',
+    r25: '놀람을 긍정 쪽에 붙여 세면 긍정 <b>2</b>(기쁨+놀람) : 부정 <b>5</b> = <b>2:5</b> — 목록의 개수는 세는 법에 따라 이렇게 달라집니다.'
+  };
+  var eckBox = document.getElementById('eckBox'), eckLook = document.getElementById('eckLook');
+  function setEck(mode, persist){
+    if (mode !== 'r15' && mode !== 'r25') mode = 'r15';
+    if (!eckBox) return;
+    eckBox.setAttribute('data-eck', mode);
+    if (eckLook) eckLook.setAttribute('data-eck', mode);
+    var b1 = document.getElementById('eck1'), b2 = document.getElementById('eck2'), sur = document.getElementById('ekSur');
+    if (b1) b1.setAttribute('aria-pressed', mode === 'r15' ? 'true' : 'false');
+    if (b2) b2.setAttribute('aria-pressed', mode === 'r25' ? 'true' : 'false');
+    if (sur){
+      sur.classList.toggle('pos', mode === 'r25');
+      sur.setAttribute('aria-pressed', mode === 'r25' ? 'true' : 'false');
+    }
+    var say = document.getElementById('eckSay');
+    if (say) say.innerHTML = ECK_SAY[mode];
+    if (persist) ssSet('tri.eck', mode);
+  }
+  var eck1 = document.getElementById('eck1'), eck2 = document.getElementById('eck2'), ekSur = document.getElementById('ekSur');
+  if (eck1) eck1.addEventListener('click', function(){ setEck('r15', true); });
+  if (eck2) eck2.addEventListener('click', function(){ setEck('r25', true); });
+  if (ekSur) ekSur.addEventListener('click', function(){ setEck(eckBox.getAttribute('data-eck') === 'r25' ? 'r15' : 'r25', true); });
+  setEck(ssGet('tri.eck') || 'r15');
+
+  /* ── 선천 관측 출발점 · 2001/2002 익명화 실증 노트 접기/펼치기 ── */
+  var empHead = document.getElementById('empHead');
+  if (empHead){
+    empHead.addEventListener('click', function(){
+      var ex = empHead.getAttribute('aria-expanded') === 'true';
+      empHead.setAttribute('aria-expanded', ex ? 'false' : 'true');
+      var eb = document.getElementById('empBody');
+      if (eb) eb.hidden = ex;
+    });
+  }
+
+  /* ── 순환 고리 토글 ── */
+  function bindSwitch(swId, grpIds, lgId){
+    var sw = document.getElementById(swId);
+    var grps = grpIds.map(function(id){ return document.getElementById(id); });
+    var lg = document.getElementById(lgId);
+    if (!sw) return;
+    sw.addEventListener('click', function(){
+      var on = sw.getAttribute('aria-checked') === 'true';
+      sw.setAttribute('aria-checked', on ? 'false' : 'true');
+      grps.forEach(function(g){ if (g) g.classList.toggle('on', !on); });
+      if (lg) lg.classList.toggle('off', on);
+    });
+  }
+  bindSwitch('swUp', ['gUp', 'gDown'], 'lgUp');
+  bindSwitch('swFb', ['gFb'], 'lgFb');
+
+  /* ── 검증 질문 5가지 (localStorage: tri.q*.done / tri.q*.memo) ── */
+  var TOTAL = 5;
+  function refreshProg(){
+    var n = 0;
+    for (var i = 1; i <= TOTAL; i++){ if (lsGet('tri.q' + i + '.done') === '1') n++; }
+    var fill = document.getElementById('progFill');
+    var lab = document.getElementById('progLab');
+    var bar = document.getElementById('progBar');
+    if (fill) fill.style.width = (n / TOTAL * 100) + '%';
+    if (lab) lab.textContent = n + ' / ' + TOTAL;
+    if (bar) bar.setAttribute('aria-valuenow', String(n));
+  }
+  function flash(q){
+    var s = document.getElementById('q' + q + 'saved');
+    if (!s) return;
+    s.classList.add('show');
+    setTimeout(function(){ s.classList.remove('show'); }, 1500);
+  }
+  [].slice.call(document.querySelectorAll('input[type="checkbox"][data-q]')).forEach(function(cb){
+    var q = cb.getAttribute('data-q');
+    var card = cb.closest('.q');
+    if (lsGet('tri.q' + q + '.done') === '1') cb.checked = true;
+    function paint(){ if (card) card.classList.toggle('checked', cb.checked); }
+    paint();
+    cb.addEventListener('change', function(){
+      lsSet('tri.q' + q + '.done', cb.checked ? '1' : '0');
+      paint();
+      refreshProg();
+      flash(q);
+    });
+  });
+  [].slice.call(document.querySelectorAll('textarea[data-q]')).forEach(function(ta){
+    var q = ta.getAttribute('data-q');
+    var v = lsGet('tri.q' + q + '.memo');
+    if (v !== null) ta.value = v;
+    var timer = null;
+    ta.addEventListener('input', function(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){ lsSet('tri.q' + q + '.memo', ta.value); flash(q); }, 350);
+    });
+    ta.addEventListener('blur', function(){
+      clearTimeout(timer);
+      lsSet('tri.q' + q + '.memo', ta.value);
+    });
+  });
+  refreshProg();
+})();
+</script>
+</body>
+</html>
