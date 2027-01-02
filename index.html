@@ -249,6 +249,30 @@ button{font-family:inherit}
   :root:not([data-theme="dark"]) .flag{background:linear-gradient(152deg, rgba(45,165,155,.2) 0%, rgba(59,130,246,.14) 48%, rgba(224,185,95,.24) 100%), var(--card-2)}
 }
 
+/* ---------- 처음 오셨나요? 3분 코스 ---------- */
+.course{
+  margin:14px 0 0; padding:13px 13px 12px; border-radius:20px; min-width:0;
+  border:1px solid var(--gold-line); background:var(--card);
+  box-shadow:0 10px 26px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.course-head{display:flex; align-items:baseline; justify-content:space-between; gap:4px 10px; flex-wrap:wrap; margin:0 2px 9px}
+.course-head h2{margin:0; display:flex; align-items:center; gap:6px; font-family:var(--serif); font-weight:800; font-size:clamp(16px, 4.6vw, 19px); letter-spacing:.03em; line-height:1.3; color:var(--gold); word-break:keep-all}
+.course-sub{margin:0; font-size:12px; color:var(--ink-2); line-height:1.45; word-break:keep-all}
+.course-steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:7px}
+@media (min-width:700px){ .course-steps{grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px} }
+.course-steps li{display:flex; min-width:0}
+.step{
+  flex:1 1 auto; display:flex; align-items:center; gap:8px; min-width:0; min-height:46px; padding:8px 11px;
+  border-radius:14px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); text-decoration:none;
+  transition:transform .12s ease, border-color .2s ease;
+}
+.step:hover{border-color:var(--gold)}
+.step:active{transform:scale(.985)}
+.step-no{flex:none; display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--gold); color:var(--on-gold); font-size:12.5px; font-weight:800; line-height:1}
+.step-l{flex:1 1 auto; min-width:0; font-size:13.5px; font-weight:800; line-height:1.35; letter-spacing:.01em; word-break:keep-all; overflow-wrap:break-word}
+.step-l small{font-size:11.5px; font-weight:600; color:var(--ink-2); letter-spacing:0; white-space:nowrap}
+.step .arr{flex:none; color:var(--gold); font-size:12px; line-height:1}
+
 /* ---------- 여덟 전각 ---------- */
 .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin:30px 4px 12px; flex-wrap:wrap}
 .section-head h2{
@@ -380,6 +404,31 @@ button{font-family:inherit}
         <a class="btn ghost" href="#halls"><span aria-hidden="true">🏮</span><span data-ko="여덟 전각" data-en="Eight Halls">여덟 전각</span></a>
       </div>
     </div>
+  </section>
+
+  <!-- ================= 처음 오셨나요? 3분 코스 ================= -->
+  <section class="course" id="course" aria-labelledby="courseTitle">
+    <div class="course-head">
+      <h2 id="courseTitle"><span aria-hidden="true">🧭</span><span data-ko="처음 오셨나요? 3분 코스" data-en="New here? A 3-minute course">처음 오셨나요? 3분 코스</span></h2>
+      <p class="course-sub" data-ko="순서대로 눌러 보세요 — 3분이면 전체 그림이 잡힙니다." data-en="Tap in order — the whole picture in three minutes.">순서대로 눌러 보세요 — 3분이면 전체 그림이 잡힙니다.</p>
+    </div>
+    <ol class="course-steps">
+      <li><a class="step" href="mind/lab/">
+        <span class="step-no" aria-hidden="true">1</span>
+        <span class="step-l"><span data-ko="3:1 마음 실험실" data-en="3:1 Emotion Lab">3:1 마음 실험실</span> <small data-ko="(30초 체험)" data-en="(30-sec try)">(30초 체험)</small></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="step" href="mind/">
+        <span class="step-no" aria-hidden="true">2</span>
+        <span class="step-l"><span data-ko="3트랙 의식" data-en="3-Track Consciousness">3트랙 의식</span> <small data-ko="(비교)" data-en="(compare)">(비교)</small></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="step" href="mind/genealogy/">
+        <span class="step-no" aria-hidden="true">3</span>
+        <span class="step-l"><span data-ko="통합계보 v0.3" data-en="Integrated Genealogy v0.3">통합계보 v0.3</span> <small data-ko="(큰 지도)" data-en="(big map)">(큰 지도)</small></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+    </ol>
   </section>
 
   <!-- ================= 대표 프로젝트 (플래그십) ================= -->
